@@ -1,0 +1,7 @@
+This whole 3D chewing gum video was coded by Claude 🤯 Every wet stomach shader, sugar crystal and muscle wave is Three.js code, synced to an ElevenLabs voice and Foley on a HyperFrames timeline, then rendered locally to MP4. No Blender keyframes.
+
+Comment "GUM" and I'll send you the prompt 👇
+
+Built with: Claude Code, Three.js, HyperFrames (open source, by HeyGen), ElevenLabs
+
+#ai #claude #3d #threejs #learnontiktok
