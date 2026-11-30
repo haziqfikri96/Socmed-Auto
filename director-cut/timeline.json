@@ -5,10 +5,10 @@
   "fps": 30,
   "dur": 120.0,
   "clock": "voice",
-  "register": "kinetic",
+  "register": "editorial",
   "loop": false,
   "grid": "none",
-  "hookWaiver": "Structural match: the CTA follows the reference's slot (111.4 s); the hook text is on screen from frame 0.",
+  "hookWaiver": "The CTA is the closing comment box (111.4 s), as in the user's scene map; the hook text is on screen from frame 0.",
   "vo": {
    "status": "RENDERED",
    "file": "assets/dialogue.wav",
@@ -1579,30 +1579,29 @@
  ],
  "scenes": [
   {
-   "id": "A-hook",
-   "start": 0,
-   "end": 15.1,
-   "beats": {
-    "cut0": 0.1,
-    "cut1": 0.3,
-    "cut2": 0.4,
-    "cut3": 0.533,
-    "cut4": 2.7,
-    "cut5": 6.867,
-    "cut6": 6.967,
-    "cut7": 7.1,
-    "cut8": 7.867,
-    "cut9": 7.967,
-    "cut10": 10.967,
-    "cut11": 13.3,
-    "cut12": 13.433
-   },
+   "id": "hook",
+   "start": 0.0,
+   "end": 4.0,
+   "beats": {},
    "reads": [
     {
      "what": "I made this chewing gum video with Claude. You're wondering one thing.",
      "from": 0.0,
      "to": 4.496
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "trap",
+   "start": 4.0,
+   "end": 16.1,
+   "beats": {},
+   "reads": [
     {
      "what": "What's the prompt?",
      "from": 5.52,
@@ -1617,45 +1616,25 @@
      "what": "Type make a cool motion video, and Claude hands you slop.",
      "from": 11.34,
      "to": 14.584
-    }
-   ],
-   "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
-   }
-  },
-  {
-   "id": "B-directors",
-   "start": 15.1,
-   "end": 40.9,
-   "beats": {
-    "cut13": 15.1,
-    "cut14": 16.1,
-    "cut15": 17.2,
-    "cut16": 18.7,
-    "cut17": 20.3,
-    "cut18": 24.533,
-    "cut19": 24.733,
-    "cut20": 28.4,
-    "cut21": 32.133,
-    "cut22": 32.367,
-    "cut23": 32.467,
-    "cut24": 35.567,
-    "cut25": 37.8,
-    "cut26": 37.9,
-    "cut27": 38.0,
-    "cut28": 39.733,
-    "cut29": 39.867,
-    "cut30": 39.967,
-    "cut31": 40.667
-   },
-   "reads": [
+    },
     {
      "what": "The fix?",
      "from": 15.26,
      "to": 15.86
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "bento",
+   "start": 16.1,
+   "end": 32.48,
+   "beats": {},
+   "reads": [
     {
      "what": "Four directors.",
      "from": 16.2,
@@ -1690,12 +1669,38 @@
      "what": "you can build at this level, and the skills cost nothing.",
      "from": 29.474,
      "to": 32.341
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "unslop",
+   "start": 32.48,
+   "end": 35.14,
+   "beats": {},
+   "reads": [
     {
      "what": "One has twenty-three thousand GitHub stars.",
      "from": 32.68,
      "to": 34.954
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "director",
+   "start": 35.14,
+   "end": 40.0,
+   "beats": {},
+   "reads": [
     {
      "what": "And this breakdown?",
      "from": 35.24,
@@ -1710,33 +1715,25 @@
      "what": "Let's open it.",
      "from": 38.36,
      "to": 39.516
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "hyperframes",
+   "start": 40.0,
+   "end": 49.46,
+   "beats": {},
+   "reads": [
     {
      "what": "But first, one thing nobody puts in the tutorial,",
      "from": 40.1,
      "to": 42.768
-    }
-   ],
-   "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
-   }
-  },
-  {
-   "id": "C-no-magic-prompt",
-   "start": 40.9,
-   "end": 58.7,
-   "beats": {
-    "cut32": 40.9,
-    "cut33": 42.9,
-    "cut34": 43.0,
-    "cut35": 49.433,
-    "cut36": 55.5,
-    "cut37": 55.667,
-    "cut38": 58.567
-   },
-   "reads": [
+    },
     {
      "what": "because skip it, and none of this will work.",
      "from": 42.94,
@@ -1751,7 +1748,20 @@
      "what": "It never could.",
      "from": 48.34,
      "to": 49.36
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "opensource",
+   "start": 49.46,
+   "end": 58.22,
+   "beats": {},
+   "reads": [
     {
      "what": "And no, I'm not selling you a course.",
      "from": 49.56,
@@ -1766,28 +1776,25 @@
      "what": "What you get is better: the rules themselves.",
      "from": 55.74,
      "to": 58.194
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "checklist",
+   "start": 58.22,
+   "end": 88.86,
+   "beats": {},
+   "reads": [
     {
      "what": "And each file is more than instructions.",
      "from": 58.32,
      "to": 60.731
-    }
-   ],
-   "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
-   }
-  },
-  {
-   "id": "D-crew",
-   "start": 58.7,
-   "end": 76.97,
-   "beats": {
-    "cut39": 58.7,
-    "cut40": 76.967
-   },
-   "reads": [
+    },
     {
      "what": "It's a checklist Claude must pass before I see a frame.",
      "from": 61.26,
@@ -1812,32 +1819,7 @@
      "what": "captions, voice, sound, and the final measure.",
      "from": 74.18,
      "to": 76.861
-    }
-   ],
-   "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
-   }
-  },
-  {
-   "id": "E-notes",
-   "start": 76.97,
-   "end": 96.4,
-   "beats": {
-    "cut41": 80.5,
-    "cut42": 80.667,
-    "cut43": 82.433,
-    "cut44": 85.333,
-    "cut45": 85.433,
-    "cut46": 86.867,
-    "cut47": 86.967,
-    "cut48": 87.867,
-    "cut49": 87.967,
-    "cut50": 88.867,
-    "cut51": 96.267
-   },
-   "reads": [
+    },
     {
      "what": "Not one prompt. Four specialists in four small files.",
      "from": 77.24,
@@ -1857,7 +1839,20 @@
      "what": "Each draft, each check, each redo.",
      "from": 85.78,
      "to": 88.544
-    },
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "drafts",
+   "start": 88.86,
+   "end": 96.42,
+   "beats": {},
+   "reads": [
     {
      "what": "This gum video alone? Three renders.",
      "from": 89.06,
@@ -1880,18 +1875,16 @@
     }
    ],
    "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
    }
   },
   {
-   "id": "F-framework",
-   "start": 96.4,
-   "end": 108.53,
-   "beats": {
-    "cut52": 96.4
-   },
+   "id": "split",
+   "start": 96.42,
+   "end": 108.56,
+   "beats": {},
    "reads": [
     {
      "what": "Now those notes live inside the skills.",
@@ -1920,19 +1913,16 @@
     }
    ],
    "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
    }
   },
   {
-   "id": "G-cta",
-   "start": 108.53,
+   "id": "cta",
+   "start": 108.56,
    "end": 120.0,
-   "beats": {
-    "cut53": 108.533,
-    "cut54": 119.833
-   },
+   "beats": {},
    "reads": [
     {
      "what": "Four authors already solved the hard part for you.",
@@ -1956,79 +1946,29 @@
     }
    ],
    "transitionOut": {
-    "type": "cut on the reference cut",
-    "dur": 0,
-    "why": "beat-for-beat structural match"
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
    }
   }
  ],
  "cuts": [
-  0.1,
-  0.3,
-  0.4,
-  0.533,
-  2.7,
-  6.867,
-  6.967,
-  7.1,
-  7.867,
-  7.967,
-  10.967,
-  13.3,
-  13.433,
-  15.1,
+  4.0,
   16.1,
-  17.2,
-  18.7,
-  20.3,
-  24.533,
-  24.733,
-  28.4,
-  32.133,
-  32.367,
-  32.467,
-  35.567,
-  37.8,
-  37.9,
-  38.0,
-  39.733,
-  39.867,
-  39.967,
-  40.667,
-  40.9,
-  42.9,
-  43.0,
-  49.433,
-  55.5,
-  55.667,
-  58.567,
-  58.7,
-  76.967,
-  80.5,
-  80.667,
-  82.433,
-  85.333,
-  85.433,
-  86.867,
-  86.967,
-  87.867,
-  87.967,
-  88.867,
-  96.267,
-  96.4,
-  108.533,
-  119.833
+  32.48,
+  35.14,
+  40.0,
+  49.46,
+  58.22,
+  88.86,
+  96.42,
+  108.56
  ],
  "hero": {
-  "t": 101.12,
-  "what": "the four files lock into a frame around the Dev"
+  "t": 103.46,
+  "what": "the split card: 4 skill files vs your eye and feedback"
  },
- "silences": [
-  {
-   "from": 116.56,
-   "to": 117.08
-  }
- ],
+ "silences": [],
  "captions": [
   {
    "from": 0.0,
@@ -2311,8 +2251,8 @@
   {
    "id": "hook",
    "text": "Stop asking for the prompt",
-   "from": 0.55,
-   "to": 2.6,
+   "from": 0.2,
+   "to": 3.8,
    "role": "hook",
    "px": 88,
    "box": [
@@ -2326,15 +2266,9 @@
    "id": "slop",
    "text": "AI slop",
    "from": 14.327,
-   "to": 15.05,
+   "to": 16.05,
    "role": "term",
-   "px": 120,
-   "box": [
-    330,
-    470,
-    420,
-    140
-   ]
+   "px": 64
   },
   {
    "id": "cta",

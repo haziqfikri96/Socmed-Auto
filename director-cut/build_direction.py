@@ -1,9 +1,8 @@
-"""Direction for "Director's Cut" (beat-for-beat structural match of a measured reference, our own content).
-Shots start on the reference's measured cuts (reference/picture.json); hits sit on its loudest onsets and planned
-silences on its silences (reference/sound.json) where our voice is quiet. Writes direction.json (make_audio.py),
-direction.js (window.D) and timeline.json (video-director format: cuts = the reference's cuts).
+"""Direction for "I made this chewing gum video with Claude" (director-cut, v2 visual rebuild).
+Scenes follow the user's scene map, cued to the measured word timings of the cached Will takes (assets/lines.json).
+Writes direction.json (make_audio.py), direction.js (window.D) and timeline.json (video-director format).
 
-usage: python build_direction.py   (after make_dialogue.py)
+usage: python build_direction.py   (after make_dialogue.py; never re-voices: takes are cached by hash)
 """
 import json
 from pathlib import Path
@@ -11,83 +10,69 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 L = json.loads((HERE / "assets/lines.json").read_text())
 DUR = float((HERE / "lines.js").read_text().split("window.DUR = ")[1].split(";")[0])
-REFC = json.loads((HERE / "reference/picture.json").read_text())["cuts"]
-REFS = json.loads((HERE / "reference/sound.json").read_text())
 r = lambda x: round(x, 3)
 S = lambda i: L[i]["s"]
+E = lambda i: L[i]["e"]
 
 
-def W(i, word):
-    return next(w for w in L[i]["words"] if w["w"].lower().strip(".,?!:'\"").startswith(word.lower()))["s"]
+def W(i, word, nth=0):
+    hits = [w for w in L[i]["words"] if w["w"].lower().strip(".,?!:'\"").startswith(word.lower())]
+    return hits[nth]["s"]
 
 
-# ---- shot list: [start, type, params]; every reference cut starts a new shot ----
-# flash = a 3-4 frame accent/white frame between shots (the reference's cut clusters)
-T = {c: None for c in REFC}
-plan = {
-    0.1: ["flash", "white"], 0.3: ["gum", "punch"], 0.4: ["flash", "cyan"], 0.53: ["gum", "hold"],
-    2.7: ["slam", "wonder"], 6.87: ["flash", "white"], 6.97: ["flash", "cyan"], 7.1: ["slam", "wrong"],
-    7.87: ["flash", "white"], 7.97: ["stage", "alone"], 10.97: ["monitor", "terminal"],
-    13.3: ["flash", "magenta"], 13.43: ["slop", "full"], 15.1: ["slam", "fix"], 16.1: ["stage", "quill"],
-    17.2: ["stage", "cards"], 18.7: ["stage", "cardsClose"], 20.3: ["stage", "zap"], 24.53: ["flash", "white"],
-    24.73: ["monitor", "recursion"], 28.4: ["stage", "orbit"], 32.13: ["flash", "cyan"], 32.37: ["flash", "white"],
-    32.47: ["counter", "stars"], 35.57: ["slam", "guide"], 37.8: ["flash", "white"], 37.9: ["flash", "cyan"],
-    38.0: ["title", "open"], 39.73: ["flash", "white"], 39.87: ["flash", "cyan"], 39.97: ["slam", "first"],
-    40.67: ["flash", "white"], 40.9: ["stage", "dive"], 42.9: ["flash", "white"], 43.0: ["gum", "inside"],
-    49.43: ["monitor", "repos"], 55.5: ["flash", "white"], 55.67: ["pages", "rules"], 58.57: ["flash", "cyan"],
-    58.7: ["stage", "crew"], 76.97: ["slam", "specialists"], 80.5: ["flash", "white"], 80.67: ["stage", "dark"],
-    82.43: ["notes", "board"], 85.33: ["flash", "white"], 85.43: ["notes", "draft"], 86.87: ["flash", "cyan"],
-    86.97: ["notes", "check"], 87.87: ["flash", "white"], 87.97: ["notes", "redo"], 88.87: ["renders", "three"],
-    96.27: ["flash", "cyan"], 96.4: ["stage", "frame"], 108.53: ["stage", "cta"], 119.83: ["end", "black"],
-}
-plan = {min(REFC, key=lambda c: abs(c - k)): v for k, v in plan.items()}   # keys written at 2 decimals; snap to the measured 3-decimal cuts
-assert set(plan) == set(REFC), set(REFC) ^ set(plan)
-shots = [[0.0, "gum", "hook"]] + [[c, *plan[c]] for c in REFC]
-
+# scenes: [start, name, transition-in]
+scenes = [
+    [0.0, "hook", "none"], [4.0, "trap", "scale"], [r(S(5) - 0.1), "bento", "whip"], [r(S(12) - 0.2), "unslop", "whip"],
+    [r(S(13) - 0.1), "director", "scale"], [r(S(16) - 0.1), "hyperframes", "whip"], [r(S(20) - 0.1), "opensource", "scale"],
+    [r(S(23) - 0.1), "checklist", "whip"], [r(S(33) - 0.2), "drafts", "scale"], [r(S(37) - 0.1), "split", "whip"],
+    [r(S(42) - 0.1), "cta", "scale"],
+]
+roles = [w for w in L[27]["words"] + L[28]["words"] if w["w"].lower().strip(".,") not in ("and", "the", "measure")]
 cues = {
-    "slop": r(W(3, "slop")), "fixQ": S(4), "four": S(5), "loaded": S(7), "same": S(8),
-    "stars": S(12), "starsEnd": r(S(12) + 1.6), "open": S(15), "never": S(19), "github": r(W(21, "github")),
-    "instr": S(23), "check": S(24), "kb": S(25), "roles1": S(27), "roles2": S(28), "spec": S(29),
-    "n1": S(34), "n2": S(35), "n3": S(36), "renders": r(W(33, "three")),
-    "notesIn": S(37), "system": S(38), "most": S(39), "you": S(40), "topic": S(41), "authors": S(42),
-    "c1": S(43), "c1word": r(W(43, "director")), "c2": S(44), "c2word": r(W(44, "tutorial")), "desc": S(45),
+    "q1": S(1), "wrong": S(2), "alone": r(W(2, "alone")), "type": r(S(3) + 0.1), "typeEnd": r(W(3, "and") - 0.1), "slop": r(W(3, "slop")), "fix": S(4),
+    "four": S(5), "tiles": [r(S(6) + i * 1.0) for i in range(4)], "loaded": S(7), "same": S(8), "pip": S(9), "free": r(W(11, "skills")),
+    "stars": S(12), "starsEnd": r(S(12) + 1.7), "guide": S(14), "open": S(15),
+    "code": r(S(16) + 0.2), "render": r(W(17, "none")), "never": S(18),
+    "repos": r(W(21, "open")), "rules": S(22),
+    "check": S(24), "kb": S(25), "crew": r(W(26, "crew")), "items": [r(w["s"]) for w in roles], "spec": S(29),
+    "notShow": S(30), "notes": S(31), "draft": r(W(32, "draft")), "chk": r(W(32, "check")), "redo": r(W(32, "redo")),
+    "renders": r(W(33, "three")), "n1": S(34), "n2": S(35), "n3": S(36),
+    "notesIn": S(37), "system": S(38), "most": S(39), "you": S(40), "topic": r(W(41, "topic")), "eye": r(W(41, "eye")), "feedback": r(W(41, "feedback")),
+    "authors": S(42), "c1": S(43), "c1word": r(W(43, "director")), "c2": S(44), "c2word": r(W(44, "tutorial")), "desc": S(45),
 }
-# ---- sound: hits on the reference's loudest onsets, accents on our shots ----
-HITS = [6.28, 13.75, 15.28, 28.31, 54.82, 57.76, 60.61, 64.02, 83.67, 84.53, 101.12, 115.19]
-sfx = [["foley_sub_impact", 0.0, -5], ["foley_sub_impact", 6.28, -6], ["gm_stamp", 13.75, -7], ["ds_clapper", 15.28, -6],
-       ["qs_laser_zap", 28.31, -9], ["foley_ui_pop", 54.82, -10], ["sk_tactile_pop", 57.76, -10], ["foley_sub_impact", 60.61, -6],
-       ["sk_chime", 64.02, -12], ["gm_stamp", 83.67, -9], ["sk_tactile_pop", 84.53, -10], ["foley_sub_impact", 101.12, -6], ["sk_tactile_pop", 115.19, -9]]
-for c in REFC:
-    kind = plan[c][0]
-    if kind == "flash": sfx.append(["foley_whoosh", r(c + 0.05), -15])
-    elif kind in ("stage", "monitor", "notes"): sfx.append(["ob_key_click", r(c), -16])
-sfx += [["key_typing", 11.0, -17], ["key_typing", r(cues["c1word"] - 0.1), -16], ["key_typing", r(cues["c2word"] - 0.1), -16],
-        ["gm_stamp", r(cues["n1"]), -11], ["gm_stamp", r(cues["n2"]), -11], ["gm_stamp", r(cues["n3"]), -11],
-        ["qs_servo", r(cues["notesIn"]), -14], ["sparkle", r(cues["you"]), -15]]
+assert len(cues["items"]) == 8, [w["w"] for w in roles]
+# sound: whoosh on every scene change, clean UI pops on the beats that land (existing v3 Foley; nothing new generated)
+sfx = [["foley_sub_impact", 0.0, -6]]
+for a, n, tr in scenes[1:]:
+    sfx.append(["foley_whoosh" if tr == "whip" else "bts_soft_whoosh", r(a + 0.08), -14])
+sfx += [["sk_tactile_pop", cues["q1"], -12], ["gm_stamp", cues["wrong"], -9], ["key_typing", cues["type"], -16], ["sk_pops_up", r(cues["slop"] - 0.35), -12],
+        ["gm_stamp", cues["slop"], -8], ["sk_error_thud", r(cues["slop"] + 0.5), -14], ["ds_clapper", cues["four"], -7]]
+sfx += [["foley_ui_pop", c, -13] for c in cues["tiles"]] + [["sk_chime", cues["free"], -15], ["sk_scroll_ticks", r(cues["stars"] + 0.1), -17], ["sk_tactile_pop", cues["starsEnd"], -12],
+        ["sk_tactile_pop", cues["guide"], -13], ["key_typing", cues["code"], -17], ["scan_sweep", cues["render"], -16], ["foley_ui_pop", cues["repos"], -13], ["foley_ui_pop", cues["rules"], -13]]
+sfx += [["foley_ui_pop", c, -12] for c in cues["items"]] + [["sk_chime", cues["spec"], -13],
+        ["sk_tactile_pop", cues["draft"], -12], ["sk_tactile_pop", cues["chk"], -12], ["sk_tactile_pop", cues["redo"], -12],
+        ["gm_stamp", cues["n1"], -11], ["gm_stamp", cues["n2"], -11], ["gm_stamp", cues["n3"], -11],
+        ["qs_servo", cues["notesIn"], -14], ["foley_sub_impact", cues["you"], -7], ["sparkle", cues["topic"], -16],
+        ["key_typing", r(cues["c1word"] - 0.1), -16], ["sk_tactile_pop", r(cues["c1word"] + 0.75), -11], ["key_typing", r(cues["c2word"] - 0.1), -16], ["sk_tactile_pop", r(cues["c2word"] + 0.75), -11]]
 sfx.sort(key=lambda x: x[1])
-# planned silences: the reference's quiet gaps that also fall between our lines
-def voiced(a, b): return any(l["s"] < b and l["e"] > a for l in L)
-sil = [{"from": a, "to": b} for a, b in REFS["silences"] if b - a >= 0.4 and not voiced(a - 0.02, b + 0.02) and b < DUR - 0.2]
-out = {"DUR": DUR, "shots": shots, "cues": cues, "sfx": sfx, "silences": sil}
+out = {"DUR": DUR, "scenes": scenes, "cues": cues, "sfx": sfx}
 (HERE / "direction.json").write_text(json.dumps(out, indent=1))
 (HERE / "direction.js").write_text("window.D = " + json.dumps(out) + ";\n")
 
-# ---- timeline.json ----
-scen = []
-CH = [(0, 15.1, "A-hook"), (15.1, 40.9, "B-directors"), (40.9, 58.7, "C-no-magic-prompt"), (58.7, 76.97, "D-crew"), (76.97, 96.4, "E-notes"), (96.4, 108.53, "F-framework"), (108.53, DUR, "G-cta")]
-for a, b, n in CH:
-    scen.append({"id": n, "start": a, "end": b, "beats": {f"cut{k}": c for k, c in enumerate(REFC) if a <= c < b},
-                 "reads": [{"what": l["text"], "from": l["s"], "to": max(l["e"], l["s"] + 0.6)} for l in L if a <= l["s"] < b],
-                 "transitionOut": {"type": "cut on the reference cut", "dur": 0, "why": "beat-for-beat structural match"}})
-tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "register": "kinetic", "loop": False, "grid": "none",
-               "hookWaiver": "Structural match: the CTA follows the reference's slot (111.4 s); the hook text is on screen from frame 0.",
+ends = [s[0] for s in scenes[1:]] + [DUR]
+tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "register": "editorial", "loop": False, "grid": "none",
+               "hookWaiver": "The CTA is the closing comment box (111.4 s), as in the user's scene map; the hook text is on screen from frame 0.",
                "vo": {"status": "RENDERED", "file": "assets/dialogue.wav", "rateWps": None}},
       "vo": [{"id": f"L{i + 1}", "text": l["text"], "from": l["s"], "to": l["e"], "words": [{"w": w["w"], "t": w["s"]} for w in l["words"]]} for i, l in enumerate(L)],
-      "scenes": scen, "cuts": REFC, "hero": {"t": 101.12, "what": "the four files lock into a frame around the Dev"}, "silences": sil,
+      "scenes": [{"id": n, "start": a, "end": b, "beats": {}, "reads": [{"what": l["text"], "from": l["s"], "to": max(l["e"], l["s"] + 0.6)} for l in L if a <= l["s"] < b],
+                  "transitionOut": {"type": "scale-morph/whip into the next scene", "dur": 0.3, "why": "next beat of the story"}} for (a, n, _), b in zip(scenes, ends)],
+      "cuts": [s[0] for s in scenes[1:]],
+      "hero": {"t": cues["you"], "what": "the split card: 4 skill files vs your eye and feedback"},
+      "silences": [],
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
-      "texts": [{"id": "hook", "text": "Stop asking for the prompt", "from": 0.55, "to": 2.6, "role": "hook", "px": 88, "box": [150, 350, 780, 192]},
-                {"id": "slop", "text": "AI slop", "from": round(cues["slop"] + 0.3, 3), "to": 15.05, "role": "term", "px": 120, "box": [330, 470, 420, 140]},
-                {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": round(S(43) + 0.4, 3), "to": DUR - 0.3, "role": "cta", "px": 56, "box": [142, 266, 610, 68]}],
+      "texts": [{"id": "hook", "text": "Stop asking for the prompt", "from": 0.2, "to": 3.8, "role": "hook", "px": 88, "box": [150, 350, 780, 192]},
+                {"id": "slop", "text": "AI slop", "from": r(cues["slop"] + 0.3), "to": r(scenes[2][0] - 0.05), "role": "term", "px": 64},
+                {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": r(S(43) + 0.4), "to": DUR - 0.3, "role": "cta", "px": 56, "box": [142, 266, 610, 68]}],
       "terms": ["slop", "director", "skill"]}
 (HERE / "timeline.json").write_text(json.dumps(tl, indent=1))
-print(len(shots), "shots;", len(sfx), "sfx;", len(sil), "silences")
+print(len(scenes), "scenes;", len(sfx), "sfx; items at", cues["items"])
