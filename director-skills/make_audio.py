@@ -43,6 +43,12 @@ for name, at, g in D["sfx"]:
     if any(k in name for k in PEAKED):
         env = np.convolve(np.abs(s).max(1), np.ones(480) / 480, "same"); at -= np.argmax(env) / SR
     add(fx, s, at, db(g) * VPK)
+# planned silences (timeline.json): bed and effects drop out completely, so the payoff hit lands after real quiet
+gate = np.ones(N)
+for sil in json.loads((HERE / "timeline.json").read_text()).get("silences", []):
+    i0, i1, rmp = int(sil["from"] * SR), int(sil["to"] * SR), int(0.04 * SR)
+    gate[i0:i1] = 0; gate[max(0, i0 - rmp):i0] = np.minimum(gate[max(0, i0 - rmp):i0], np.linspace(1, 0, i0 - max(0, i0 - rmp)))
+bed *= gate[:, None]; fx *= gate[:, None]
 mix = bed * db(-20) * duck[:, None] + fx + dia * 1.0
 mix = mix / np.abs(mix).max() * 0.89
 fade = int(0.02 * SR); mix[:fade] *= np.linspace(0, 1, fade)[:, None]

@@ -27,7 +27,7 @@
       #hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
       .pill { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(19,22,29,0.94); border: 2px solid var(--line); border-radius: 28px; white-space: nowrap; opacity: 0; }
       #hook { top: 300px; padding: 20px 44px 24px; text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; letter-spacing: -0.01em; }
-      #hookCta { top: 536px; padding: 8px 28px 12px; border-radius: 18px; font-weight: 700; font-size: 48px; line-height: 60px; color: var(--text); }
+      #hookCta { top: 532px; padding: 8px 28px 12px; border-radius: 20px; font-weight: 700; font-size: 56px; line-height: 68px; color: var(--text); }
       #slopTerm { top: 1268px; padding: 8px 28px 12px; border-radius: 20px; font-weight: 800; font-size: 56px; line-height: 66px; }
       #dirTerm { position: absolute; left: 0; top: 0; padding: 8px 24px 12px; border-radius: 18px; background: rgba(19,22,29,0.94); border: 2px solid var(--line); font-weight: 800; font-size: 52px; line-height: 62px; white-space: nowrap; opacity: 0; }
       #card { position: absolute; left: 0; top: 0; padding: 12px 24px 12px 20px; border-radius: 14px; background: var(--ink-1); border: 2px solid var(--line); border-left: 8px solid var(--accent);
@@ -259,7 +259,7 @@
         CARDS.forEach(([name, sub, c]) => { if (shown || t < c - 0.05 || t > c + SLOT + 1.6) return; shown = true;
           cd.innerHTML = name + `<small>${sub}</small>`; const fly = expoOut((t - c) / SLOT), into = seg(t, c + SLOT + 1.1, c + SLOT + 1.6);
           const [qx, qy] = proj(bot.group.position.x, bot.group.position.y + 0.3, bot.group.position.z);
-          const x0 = -cd.offsetWidth - 40, y0 = 560, xs = 96, ys = 560;
+          const x0 = -cd.offsetWidth - 40, y0 = 700, xs = 96, ys = 700;
           const x = into > 0 ? lerp(xs, qx - 20, into) : lerp(x0, xs, fly), y = into > 0 ? lerp(ys, qy, into) : y0;
           cd.style.opacity = (fly > 0 ? 1 : 0) * (1 - into); cd.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(1 - 0.7 * into).toFixed(3)})`; });
         if (!shown) cd.style.opacity = 0;

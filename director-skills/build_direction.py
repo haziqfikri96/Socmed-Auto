@@ -87,10 +87,10 @@ tl = {
     "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
     "texts": [
         {"id": "hook", "text": "Stop asking for the prompt", "from": 0.0, "to": shots[1][0] - 0.3, "role": "hook", "px": 88, "box": [108, 322, 864, 196]},
-        {"id": "cta0", "text": "Comment \"DIRECTOR\" for the 4 skills", "from": 0.0, "to": shots[1][0] - 0.3, "role": "cta", "px": 48, "box": [190, 470, 700, 60]},
-        {"id": "slopTerm", "text": "AI slop", "from": C["slopTerm"], "to": C["freeze"] + 1.2, "role": "term", "px": 56},
+        {"id": "cta0", "text": "Comment \"DIRECTOR\" for the 4 skills", "from": 0.0, "to": shots[1][0] - 0.3, "role": "cta", "px": 56, "box": [250, 540, 580, 68]},
+        {"id": "slopTerm", "text": "AI slop", "from": C["slopTerm"], "to": C["freeze"] + 1.2, "role": "term", "px": 56, "box": [434, 1276, 212, 66]},
         {"id": "director", "text": "director", "from": C["clap"], "to": C["c1"] + 1.3, "role": "term", "px": 52},
-        {"id": "cta", "text": "Comment \"DIRECTOR\" · 4 free skills", "from": C["cta"], "to": DUR, "role": "cta", "px": 50},
+        {"id": "cta", "text": "Comment \"DIRECTOR\" · 4 free skills", "from": C["cta"], "to": DUR, "role": "cta", "px": 50, "box": [116, 284, 500, 60]},
     ],
     "terms": ["AI slop", "director", "skills"],
 }
