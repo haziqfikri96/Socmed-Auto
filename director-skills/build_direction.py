@@ -94,8 +94,8 @@ tl = {
     "texts": [
         {"id": "hook", "text": "Stop asking for the prompt", "from": 0.0, "to": shots[1][0] - 0.3, "role": "hook", "px": 88, "box": [108, 322, 864, 196]},
         {"id": "slopTerm", "text": "AI slop", "from": C["slopTerm"], "to": C["freeze"] + 1.2, "role": "term", "px": 56, "box": [434, 1276, 212, 66]},
-        {"id": "director", "text": "director", "from": C["clap"], "to": C["c1"] + 1.3, "role": "term", "px": 52},
-        {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": C["cta"], "to": DUR, "role": "cta", "px": 56, "box": [140, 300, 600, 68]},
+        {"id": "director", "text": "director", "from": C["clap"], "to": C["c1"] + 1.3, "role": "term", "px": 52, "box": [420, 1272, 240, 62]},
+        {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": round(C["back"] + 0.9, 3), "to": DUR, "role": "cta", "px": 56, "box": [142, 266, 610, 68]},
     ],
     "terms": ["AI slop", "director", "skills"],
 }
