@@ -18,7 +18,7 @@
     <style>
       /* Tokens (unslop pass): one tinted-ink neutral ramp, one accent (#00E5FF = "a skill is directing"), quiet chrome.
          TikTok safe zone: every text inside x 80–940, y 220–1620. */
-      :root { --ink-0: #0b0d12; --ink-1: #13161d; --ink-2: #1d212b; --line: rgba(232,236,245,0.14); --text: #eef1f6; --muted: rgba(238,241,246,0.58); --accent: #00E5FF; }
+      :root { --ink-0: #0b0d12; --ink-1: #13161d; --ink-2: #1d212b; --line: rgba(232,236,245,0.08); --text: #eef1f6; --muted: rgba(238,241,246,0.58); --accent: #00E5FF; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink-0); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; color: var(--text); background: var(--ink-0); }
@@ -26,11 +26,11 @@
       #hero { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 0 0; z-index: 1; border-radius: 0; }
       #hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
       .pill { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(19,22,29,0.94); border: 2px solid var(--line); border-radius: 28px; white-space: nowrap; opacity: 0; }
-      #hook { top: 300px; padding: 18px 44px 22px; text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; letter-spacing: -0.01em; }
-      #hookCta { top: 536px; padding: 8px 26px 10px; border-radius: 18px; font-weight: 700; font-size: 48px; line-height: 60px; color: var(--text); }
+      #hook { top: 300px; padding: 20px 44px 24px; text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; letter-spacing: -0.01em; }
+      #hookCta { top: 536px; padding: 8px 28px 12px; border-radius: 18px; font-weight: 700; font-size: 48px; line-height: 60px; color: var(--text); }
       #slopTerm { top: 1268px; padding: 8px 28px 12px; border-radius: 20px; font-weight: 800; font-size: 56px; line-height: 66px; }
-      #dirTerm { position: absolute; left: 0; top: 0; padding: 6px 22px 10px; border-radius: 18px; background: rgba(19,22,29,0.94); border: 2px solid var(--line); font-weight: 800; font-size: 52px; line-height: 62px; white-space: nowrap; opacity: 0; }
-      #card { position: absolute; left: 0; top: 0; padding: 10px 22px 12px 18px; border-radius: 14px; background: var(--ink-1); border: 2px solid var(--line); border-left: 8px solid var(--accent);
+      #dirTerm { position: absolute; left: 0; top: 0; padding: 8px 24px 12px; border-radius: 18px; background: rgba(19,22,29,0.94); border: 2px solid var(--line); font-weight: 800; font-size: 52px; line-height: 62px; white-space: nowrap; opacity: 0; }
+      #card { position: absolute; left: 0; top: 0; padding: 12px 24px 12px 20px; border-radius: 14px; background: var(--ink-1); border: 2px solid var(--line); border-left: 8px solid var(--accent);
         font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 48px; line-height: 58px; white-space: nowrap; opacity: 0; transform-origin: 0 50%; }
       #card small { display: block; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--muted); }
       #cta { top: 268px; left: 80px; transform: none; padding: 16px 36px 20px; text-align: left; font-weight: 800; font-size: 50px; line-height: 60px; }
@@ -39,7 +39,7 @@
       #endTerm b { color: var(--accent); font-weight: 800; }
       /* captions: one pill centred on y = 1450; the spoken word is full white, the rest muted (accent stays reserved) */
       #cap { position: absolute; left: 80px; width: 860px; top: 1405px; height: 90px; text-align: center; }
-      #cap .ch { display: inline-block; padding: 8px 26px 12px; border-radius: 22px; background: rgba(11,13,18,0.86); border: 2px solid var(--line); white-space: nowrap;
+      #cap .ch { display: inline-block; padding: 8px 28px 12px; border-radius: 22px; background: rgba(11,13,18,0.86); border: 2px solid var(--line); white-space: nowrap;
         font-size: 58px; line-height: 70px; font-weight: 800; color: var(--muted); }
       #cap .on { color: #ffffff; }
     </style>
@@ -49,7 +49,7 @@
       <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="35.69" data-track-index="0"></canvas>
       <video id="hero" class="clip" src="assets/gum-clip.mp4" data-start="28.45" data-duration="7.2" data-media-start="0" data-track-index="2" muted playsinline></video>
       <div id="hud" class="clip" data-start="0" data-duration="35.69" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
-        <div class="pill" id="hook">Stop asking for<br />the prompt.</div>
+        <div class="pill" id="hook">Stop asking for<br />the prompt</div>
         <div class="pill" id="hookCta">Comment "DIRECTOR"</div>
         <div class="pill" id="slopTerm">AI slop</div>
         <div id="dirTerm">the director</div>

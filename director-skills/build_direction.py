@@ -86,7 +86,7 @@ tl = {
     "silences": [{"from": round(E(6) + 0.03, 3), "to": round(C["hit"] - 0.02, 3)}],
     "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
     "texts": [
-        {"id": "hook", "text": "Stop asking for the prompt.", "from": 0.0, "to": shots[1][0] - 0.3, "role": "hook", "px": 88, "box": [108, 322, 864, 196]},
+        {"id": "hook", "text": "Stop asking for the prompt", "from": 0.0, "to": shots[1][0] - 0.3, "role": "hook", "px": 88, "box": [108, 322, 864, 196]},
         {"id": "cta0", "text": "Comment \"DIRECTOR\" for the 4 skills", "from": 0.0, "to": shots[1][0] - 0.3, "role": "cta", "px": 48, "box": [190, 470, 700, 60]},
         {"id": "slopTerm", "text": "AI slop", "from": C["slopTerm"], "to": C["freeze"] + 1.2, "role": "term", "px": 56},
         {"id": "director", "text": "director", "from": C["clap"], "to": C["c1"] + 1.3, "role": "term", "px": 52},
