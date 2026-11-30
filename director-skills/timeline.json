@@ -3,12 +3,12 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "dur": 35.69,
+  "dur": 35.52,
   "clock": "voice",
   "register": "editorial",
   "loop": false,
   "grid": "none",
-  "hookWaiver": null,
+  "hookWaiver": "The user asked for a clean hook banner with no CTA in 0-4 s; the CTA is the closing comment-box card (31-35.5 s).",
   "vo": {
    "status": "RENDERED",
    "file": "assets/dialogue.wav",
@@ -40,9 +40,9 @@
  "vo": [
   {
    "id": "L1",
-   "text": "Stop asking me for the prompt behind my gum video.",
+   "text": "Stop asking me for the prompt behind my chewing gum video.",
    "from": 0.05,
-   "to": 3.097,
+   "to": 3.26,
    "words": [
     {
      "w": "Stop",
@@ -54,11 +54,11 @@
     },
     {
      "w": "me",
-     "t": 0.97
+     "t": 1.01
     },
     {
      "w": "for",
-     "t": 1.09
+     "t": 1.13
     },
     {
      "w": "the",
@@ -74,363 +74,371 @@
     },
     {
      "w": "my",
-     "t": 2.05
+     "t": 2.09
+    },
+    {
+     "w": "chewing",
+     "t": 2.25
     },
     {
      "w": "gum",
-     "t": 2.29
+     "t": 2.57
     },
     {
      "w": "video.",
-     "t": 2.53
+     "t": 3.01
     }
    ]
   },
   {
    "id": "L2",
    "text": "Type one prompt, and Claude gives you this. Glowing gradients, emoji badges. AI slop.",
-   "from": 3.127,
-   "to": 10.4,
+   "from": 3.29,
+   "to": 10.562,
    "words": [
     {
      "w": "Type",
-     "t": 3.127
+     "t": 3.29
     },
     {
      "w": "one",
-     "t": 3.527
+     "t": 3.69
     },
     {
      "w": "prompt,",
-     "t": 3.767
+     "t": 3.93
     },
     {
      "w": "and",
-     "t": 4.567
+     "t": 4.73
     },
     {
      "w": "Claude",
-     "t": 4.727
+     "t": 4.89
     },
     {
      "w": "gives",
-     "t": 5.047
+     "t": 5.21
     },
     {
      "w": "you",
-     "t": 5.247
+     "t": 5.41
     },
     {
      "w": "this.",
-     "t": 5.367
+     "t": 5.53
     },
     {
      "w": "Glowing",
-     "t": 6.247
+     "t": 6.41
     },
     {
      "w": "gradients,",
-     "t": 6.727
+     "t": 6.89
     },
     {
      "w": "emoji",
-     "t": 7.927
+     "t": 8.09
     },
     {
      "w": "badges.",
-     "t": 8.247
+     "t": 8.41
     },
     {
      "w": "AI",
-     "t": 9.207
+     "t": 9.37
     },
     {
      "w": "slop.",
-     "t": 9.927
+     "t": 10.09
     }
    ]
   },
   {
    "id": "L3",
    "text": "The secret isn't the prompt. It's the director.",
-   "from": 10.73,
-   "to": 13.667,
+   "from": 10.892,
+   "to": 13.83,
    "words": [
     {
      "w": "The",
-     "t": 10.81
+     "t": 10.972
     },
     {
      "w": "secret",
-     "t": 11.17
+     "t": 11.332
     },
     {
      "w": "isn't",
-     "t": 11.45
+     "t": 11.612
     },
     {
      "w": "the",
-     "t": 11.77
+     "t": 11.932
     },
     {
      "w": "prompt.",
-     "t": 11.93
+     "t": 12.092
     },
     {
      "w": "It's",
-     "t": 12.81
+     "t": 12.972
     },
     {
      "w": "the",
-     "t": 13.01
+     "t": 13.172
     },
     {
      "w": "director.",
-     "t": 13.37
+     "t": 13.532
     }
    ]
   },
   {
    "id": "L4",
    "text": "Video-director plans every beat, and makes every fact carry a source.",
-   "from": 13.697,
-   "to": 18.37,
+   "from": 13.86,
+   "to": 18.533,
    "words": [
     {
      "w": "Video-director",
-     "t": 13.697
+     "t": 13.86
     },
     {
      "w": "plans",
-     "t": 14.577
+     "t": 14.74
     },
     {
      "w": "every",
-     "t": 15.057
+     "t": 15.22
     },
     {
      "w": "beat,",
-     "t": 15.537
+     "t": 15.7
     },
     {
      "w": "and",
-     "t": 16.097
+     "t": 16.26
     },
     {
      "w": "makes",
-     "t": 16.337
+     "t": 16.5
     },
     {
      "w": "every",
-     "t": 16.577
+     "t": 16.74
     },
     {
      "w": "fact",
-     "t": 16.977
+     "t": 17.14
     },
     {
      "w": "carry",
-     "t": 17.377
+     "t": 17.54
     },
     {
      "w": "a",
-     "t": 17.697
+     "t": 17.86
     },
     {
      "w": "source.",
-     "t": 17.857
+     "t": 18.02
     }
    ]
   },
   {
    "id": "L5",
    "text": "Unslop strips the AI look off every label.",
-   "from": 18.4,
-   "to": 21.379,
+   "from": 18.563,
+   "to": 21.541,
    "words": [
     {
      "w": "Unslop",
-     "t": 18.4
+     "t": 18.563
     },
     {
      "w": "strips",
-     "t": 18.96
+     "t": 19.123
     },
     {
      "w": "the",
-     "t": 19.44
+     "t": 19.603
     },
     {
      "w": "AI",
-     "t": 19.6
+     "t": 19.763
     },
     {
      "w": "look",
-     "t": 20.0
+     "t": 20.163
     },
     {
      "w": "off",
-     "t": 20.32
+     "t": 20.483
     },
     {
      "w": "every",
-     "t": 20.72
+     "t": 20.883
     },
     {
      "w": "label.",
-     "t": 21.04
+     "t": 21.203
     }
    ]
   },
   {
    "id": "L6",
    "text": "HyperFrames turns Three.js code into real frames.",
-   "from": 21.409,
-   "to": 25.151,
+   "from": 21.571,
+   "to": 25.314,
    "words": [
     {
      "w": "HyperFrames",
-     "t": 21.409
+     "t": 21.571
     },
     {
      "w": "turns",
-     "t": 22.249
+     "t": 22.411
     },
     {
      "w": "Three.js",
-     "t": 22.609
+     "t": 22.771
     },
     {
      "w": "code",
-     "t": 23.489
+     "t": 23.651
     },
     {
      "w": "into",
-     "t": 23.809
+     "t": 23.971
     },
     {
      "w": "real",
-     "t": 24.209
+     "t": 24.371
     },
     {
      "w": "frames.",
-     "t": 24.529
+     "t": 24.691
     }
    ]
   },
   {
    "id": "L7",
    "text": "And motionmaxxing checks every render before I see it.",
-   "from": 25.181,
-   "to": 28.391,
+   "from": 25.344,
+   "to": 28.553,
    "words": [
     {
      "w": "And",
-     "t": 25.181
+     "t": 25.344
     },
     {
      "w": "motionmaxxing",
-     "t": 25.421
+     "t": 25.584
     },
     {
      "w": "checks",
-     "t": 26.421
+     "t": 26.584
     },
     {
      "w": "every",
-     "t": 26.701
+     "t": 26.864
     },
     {
      "w": "render",
-     "t": 27.021
+     "t": 27.184
     },
     {
      "w": "before",
-     "t": 27.661
+     "t": 27.824
     },
     {
      "w": "I",
-     "t": 28.141
+     "t": 28.304
     },
     {
      "w": "see",
-     "t": 28.248
+     "t": 28.411
     },
     {
      "w": "it.",
-     "t": 28.421
+     "t": 28.584
     }
    ]
   },
   {
    "id": "L8",
    "text": "Same Claude. Different director.",
-   "from": 29.101,
-   "to": 31.231,
+   "from": 29.263,
+   "to": 31.394,
    "words": [
     {
      "w": "Same",
-     "t": 29.101
+     "t": 29.263
     },
     {
      "w": "Claude.",
-     "t": 29.501
+     "t": 29.663
     },
     {
      "w": "Different",
-     "t": 30.381
+     "t": 30.543
     },
     {
      "w": "director.",
-     "t": 30.981
+     "t": 31.143
     }
    ]
   },
   {
    "id": "L9",
-   "text": "Comment DIRECTOR, and I'll send you all four skills. Free.",
-   "from": 31.261,
-   "to": 34.886,
+   "text": "Comment DIRECTOR, and I'll send you all four skills for free.",
+   "from": 31.424,
+   "to": 34.719,
    "words": [
     {
      "w": "Comment",
-     "t": 31.261
+     "t": 31.424
     },
     {
      "w": "DIRECTOR,",
-     "t": 31.861
+     "t": 31.944
     },
     {
      "w": "and",
-     "t": 32.461
+     "t": 32.584
     },
     {
      "w": "I'll",
-     "t": 32.541
+     "t": 32.704
     },
     {
      "w": "send",
-     "t": 32.781
+     "t": 32.944
     },
     {
      "w": "you",
-     "t": 32.941
+     "t": 33.104
     },
     {
      "w": "all",
-     "t": 33.181
+     "t": 33.384
     },
     {
      "w": "four",
-     "t": 33.421
+     "t": 33.584
     },
     {
-     "w": "skills.",
-     "t": 33.661
+     "w": "skills",
+     "t": 33.824
     },
     {
-     "w": "Free.",
-     "t": 34.701
+     "w": "for",
+     "t": 34.224
+    },
+    {
+     "w": "free.",
+     "t": 34.464
     }
    ]
   }
@@ -439,14 +447,14 @@
   {
    "id": "hook",
    "start": 0,
-   "end": 10.63,
+   "end": 10.792,
    "beats": {
-    "enter": 3.767,
-    "slop": 5.367,
-    "glow": 6.247,
-    "badges": 7.927,
-    "slopTerm": 9.207,
-    "freeze": 10.4
+    "enter": 3.93,
+    "slop": 5.53,
+    "glow": 6.41,
+    "badges": 8.09,
+    "slopTerm": 9.37,
+    "freeze": 10.562
    },
    "cueRef": {
     "enter": "L2.prompt",
@@ -462,8 +470,8 @@
     },
     {
      "what": "slop on the monitor",
-     "from": 5.367,
-     "to": 10.4
+     "from": 5.53,
+     "to": 10.562
     }
    ],
    "transitionOut": {
@@ -475,11 +483,11 @@
   },
   {
    "id": "turn",
-   "start": 10.63,
-   "end": 13.697,
+   "start": 10.792,
+   "end": 13.86,
    "beats": {
-    "quillIn": 11.17,
-    "clap": 13.37
+    "quillIn": 11.0,
+    "clap": 13.532
    },
    "cueRef": {
     "clap": "L3.director"
@@ -487,8 +495,8 @@
    "reads": [
     {
      "what": "Quill + clapper",
-     "from": 11.17,
-     "to": 13.697
+     "from": 11.0,
+     "to": 13.86
     }
    ],
    "transitionOut": {
@@ -500,17 +508,17 @@
   },
   {
    "id": "skills",
-   "start": 13.697,
-   "end": 28.931,
+   "start": 13.86,
+   "end": 29.093,
    "beats": {
-    "grid": 14.577,
-    "facts": 16.977,
-    "strip": 18.96,
-    "clean": 21.04,
-    "code": 23.489,
-    "frames": 24.209,
-    "checks": 26.421,
-    "ck3": 27.661
+    "grid": 14.93,
+    "facts": 17.14,
+    "strip": 19.633,
+    "clean": 21.203,
+    "code": 23.651,
+    "frames": 24.371,
+    "checks": 26.584,
+    "ck3": 27.824
    },
    "cueRef": {
     "grid": "L4.plans",
@@ -521,23 +529,23 @@
    "reads": [
     {
      "what": "video-director card + grid",
-     "from": 13.697,
-     "to": 18.4
+     "from": 13.86,
+     "to": 18.563
     },
     {
      "what": "unslop card + clean frame",
-     "from": 18.4,
-     "to": 21.409
+     "from": 18.563,
+     "to": 21.571
     },
     {
      "what": "hyperframes card + 3D",
-     "from": 21.409,
-     "to": 25.181
+     "from": 21.571,
+     "to": 25.344
     },
     {
      "what": "motionmaxxing card + checks",
-     "from": 25.181,
-     "to": 28.441
+     "from": 25.344,
+     "to": 28.603
     }
    ],
    "transitionOut": {
@@ -549,10 +557,10 @@
   },
   {
    "id": "hero",
-   "start": 28.931,
-   "end": 31.261,
+   "start": 29.093,
+   "end": 31.424,
    "beats": {
-    "hit": 28.931
+    "hit": 29.093
    },
    "cueRef": {
     "hit": "pause before L8"
@@ -560,24 +568,24 @@
    "reads": [
     {
      "what": "real gum footage",
-     "from": 28.931,
-     "to": 31.261
+     "from": 29.093,
+     "to": 31.424
     }
    ],
    "transitionOut": {
-    "type": "hard cut",
-    "dur": 0,
-    "why": "back to the desk for the same prompt, done right",
+    "type": "pull back",
+    "dur": 0.6,
+    "why": "the gum shrinks back into the monitor as the camera pulls out to the closing stage",
     "bridge": "monitor"
    }
   },
   {
    "id": "end",
-   "start": 31.261,
-   "end": 35.69,
+   "start": 31.424,
+   "end": 35.52,
    "beats": {
-    "cta": 31.861,
-    "free": 34.701
+    "cta": 31.944,
+    "free": 34.464
    },
    "cueRef": {
     "cta": "L9.DIRECTOR"
@@ -585,78 +593,76 @@
    "reads": [
     {
      "what": "CTA pill",
-     "from": 31.861,
-     "to": 35.69
+     "from": 31.944,
+     "to": 35.52
     }
    ]
   }
  ],
- "cuts": [
-  31.261
- ],
+ "cuts": [],
  "hero": {
-  "t": 28.931,
+  "t": 29.093,
   "what": "the monitor opens into the real gum footage"
  },
  "silences": [
   {
-   "from": 28.421,
-   "to": 28.911
+   "from": 28.583,
+   "to": 29.073
   }
  ],
  "captions": [
   {
    "from": 0.05,
-   "to": 3.097,
-   "text": "Stop asking me for the prompt behind my gum video.",
+   "to": 3.26,
+   "text": "Stop asking me for the prompt behind my chewing gum video.",
    "src": "vo:L1"
   },
   {
-   "from": 3.127,
-   "to": 10.4,
+   "from": 3.29,
+   "to": 10.562,
    "text": "Type one prompt, and Claude gives you this. Glowing gradients, emoji badges. AI slop.",
    "src": "vo:L2"
   },
   {
-   "from": 10.73,
-   "to": 13.667,
+   "from": 10.892,
+   "to": 13.83,
    "text": "The secret isn't the prompt. It's the director.",
    "src": "vo:L3"
   },
   {
-   "from": 13.697,
-   "to": 18.37,
+   "from": 13.86,
+   "to": 18.533,
    "text": "Video-director plans every beat, and makes every fact carry a source.",
    "src": "vo:L4"
   },
   {
-   "from": 18.4,
-   "to": 21.379,
+   "from": 18.563,
+   "to": 21.541,
    "text": "Unslop strips the AI look off every label.",
    "src": "vo:L5"
   },
   {
-   "from": 21.409,
-   "to": 25.151,
+   "from": 21.571,
+   "to": 25.314,
    "text": "HyperFrames turns Three.js code into real frames.",
    "src": "vo:L6"
   },
   {
-   "from": 25.181,
-   "to": 28.391,
+   "from": 25.344,
+   "to": 28.553,
    "text": "And motionmaxxing checks every render before I see it.",
    "src": "vo:L7"
   },
   {
-   "from": 29.101,
-   "to": 31.231,
+   "from": 29.263,
+   "to": 31.394,
    "text": "Same Claude. Different director.",
    "src": "vo:L8"
   },
   {
-   "from": 31.261,
-   "to": 34.886,
-   "text": "Comment DIRECTOR, and I'll send you all four skills. Free.",
+   "from": 31.424,
+   "to": 34.719,
+   "text": "Comment DIRECTOR, and I'll send you all four skills for free.",
    "src": "vo:L9"
   }
  ],
@@ -665,7 +671,7 @@
    "id": "hook",
    "text": "Stop asking for the prompt",
    "from": 0.0,
-   "to": 10.33,
+   "to": 10.491999999999999,
    "role": "hook",
    "px": 88,
    "box": [
@@ -676,24 +682,10 @@
    ]
   },
   {
-   "id": "cta0",
-   "text": "Comment \"DIRECTOR\" for the 4 skills",
-   "from": 0.0,
-   "to": 10.33,
-   "role": "cta",
-   "px": 56,
-   "box": [
-    250,
-    540,
-    580,
-    68
-   ]
-  },
-  {
    "id": "slopTerm",
    "text": "AI slop",
-   "from": 9.207,
-   "to": 11.6,
+   "from": 9.37,
+   "to": 11.761999999999999,
    "role": "term",
    "px": 56,
    "box": [
@@ -706,23 +698,23 @@
   {
    "id": "director",
    "text": "director",
-   "from": 13.37,
-   "to": 14.997,
+   "from": 13.532,
+   "to": 15.16,
    "role": "term",
    "px": 52
   },
   {
    "id": "cta",
-   "text": "Comment \"DIRECTOR\" \u00b7 4 free skills",
-   "from": 31.861,
-   "to": 35.69,
+   "text": "Comment \"DIRECTOR\"",
+   "from": 31.944,
+   "to": 35.52,
    "role": "cta",
-   "px": 50,
+   "px": 56,
    "box": [
-    116,
-    284,
-    500,
-    60
+    140,
+    300,
+    600,
+    68
    ]
   }
  ],

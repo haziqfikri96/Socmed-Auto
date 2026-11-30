@@ -17,54 +17,71 @@
     </script>
     <style>
       /* Tokens (unslop pass): one tinted-ink neutral ramp, one accent (#00E5FF = "a skill is directing"), quiet chrome.
-         TikTok safe zone: every text inside x 80–940, y 220–1620. */
-      :root { --ink-0: #0b0d12; --ink-1: #13161d; --ink-2: #1d212b; --line: rgba(232,236,245,0.08); --text: #eef1f6; --muted: rgba(238,241,246,0.58); --accent: #00E5FF; }
+         Safe zone: every text inside x 100–980, y 220–1620. */
+      :root { --ink-0: #0a0d14; --ink-1: #13161d; --ink-2: #1d212b; --ink-3: #2a2e39; --line: rgba(232,236,245,0.08); --text: #eef1f6; --muted: rgba(238,241,246,0.58); --accent: #00E5FF; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink-0); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; color: var(--text); background: var(--ink-0); }
       #three { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; z-index: 0; }
-      #hero { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 0 0; z-index: 1; border-radius: 0; }
+      #hero { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 0 0; z-index: 1; }
       #hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
       .pill { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(19,22,29,0.94); border: 2px solid var(--line); border-radius: 28px; white-space: nowrap; opacity: 0; }
       #hook { top: 300px; padding: 20px 44px 24px; text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; letter-spacing: -0.01em; }
-      #hookCta { top: 532px; padding: 8px 28px 12px; border-radius: 20px; font-weight: 700; font-size: 56px; line-height: 68px; color: var(--text); }
       #slopTerm { top: 1268px; padding: 8px 28px 12px; border-radius: 20px; font-weight: 800; font-size: 56px; line-height: 66px; }
       #dirTerm { position: absolute; left: 0; top: 0; padding: 8px 24px 12px; border-radius: 18px; background: rgba(19,22,29,0.94); border: 2px solid var(--line); font-weight: 800; font-size: 52px; line-height: 62px; white-space: nowrap; opacity: 0; }
-      #card { position: absolute; left: 0; top: 0; padding: 12px 24px 12px 20px; border-radius: 14px; background: var(--ink-1); border: 2px solid var(--line); border-left: 8px solid var(--accent);
-        font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 48px; line-height: 58px; white-space: nowrap; opacity: 0; transform-origin: 0 50%; }
-      #card small { display: block; font-size: 24px; line-height: 30px; font-weight: 500; color: var(--muted); }
-      #cta { top: 268px; left: 80px; transform: none; padding: 16px 36px 20px; text-align: left; font-weight: 800; font-size: 50px; line-height: 60px; }
-      #cta span { display: block; font-weight: 600; font-size: 34px; line-height: 44px; color: var(--muted); margin-top: 4px; }
-      #endTerm { position: absolute; left: 0; top: 0; padding: 8px 16px; border-radius: 12px; background: rgba(11,13,18,0.86); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px; color: var(--text); white-space: nowrap; opacity: 0; }
-      #endTerm b { color: var(--accent); font-weight: 800; }
+      /* skill cards: always centred inside x 100–980, then zapped into the monitor */
+      #card { position: absolute; left: 0; top: 0; padding: 12px 28px 16px 24px; border-radius: 16px; background: var(--ink-1); border: 2px solid var(--line); border-left: 8px solid var(--accent);
+        font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 52px; line-height: 62px; white-space: nowrap; opacity: 0; transform-origin: 50% 50%; }
+      #card small { display: block; font-family: 'Montserrat', sans-serif; font-size: 30px; line-height: 38px; font-weight: 600; color: var(--muted); }
+      #beam { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #ring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 4px solid var(--accent); opacity: 0; }
+      /* closing: a TikTok-style comment box */
+      #cbox { position: absolute; left: 110px; top: 236px; width: 860px; padding: 28px 32px 32px; border-radius: 28px; background: rgba(19,22,29,0.95); border: 2px solid var(--line); opacity: 0; }
+      #cbox .h1 { font-weight: 800; font-size: 56px; line-height: 68px; }
+      #cbox .h2 { font-weight: 600; font-size: 40px; line-height: 52px; color: var(--muted); margin-top: 4px; }
+      #cbox .posted { display: flex; align-items: center; gap: 16px; height: 0; overflow: hidden; margin-top: 0; }
+      #cbox .posted .who { font: 600 30px 'Montserrat'; color: var(--muted); }
+      #cbox .posted .msg { font: 800 40px 'Montserrat'; color: var(--text); }
+      #cbox .input { margin-top: 24px; height: 96px; border-radius: 48px; background: var(--ink-3); display: flex; align-items: center; padding: 0 12px 0 16px; gap: 16px; }
+      #cbox .av { width: 64px; height: 64px; border-radius: 32px; background: #0b0d12; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font: 900 30px 'Montserrat'; color: var(--text); }
+      #cbox .txt { flex: 1; font: 700 44px 'Montserrat'; color: var(--text); white-space: nowrap; }
+      #cbox .txt.ph { color: var(--muted); font-weight: 600; }
+      #cbox .caret { display: inline-block; width: 4px; height: 44px; background: var(--accent); vertical-align: -6px; margin-left: 4px; }
+      #cbox .send { width: 72px; height: 72px; border-radius: 36px; background: var(--ink-2); display: flex; align-items: center; justify-content: center; font: 900 40px 'Montserrat'; color: var(--muted); }
+      #cbox .send.on { background: var(--accent); color: #04121c; }
       /* captions: one pill centred on y = 1450; the spoken word is full white, the rest muted (accent stays reserved) */
-      #cap { position: absolute; left: 80px; width: 860px; top: 1405px; height: 90px; text-align: center; }
+      #cap { position: absolute; left: 80px; width: 920px; top: 1405px; height: 90px; text-align: center; }
       #cap .ch { display: inline-block; padding: 8px 28px 12px; border-radius: 22px; background: rgba(11,13,18,0.86); border: 2px solid var(--line); white-space: nowrap;
         font-size: 58px; line-height: 70px; font-weight: 800; color: var(--muted); }
       #cap .on { color: #ffffff; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="director-skills" data-start="0" data-duration="35.69" data-width="1080" data-height="1920" data-fps="30">
-      <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="35.69" data-track-index="0"></canvas>
-      <video id="hero" class="clip" src="assets/gum-clip.mp4" data-start="28.45" data-duration="7.2" data-media-start="0" data-track-index="2" muted playsinline></video>
-      <div id="hud" class="clip" data-start="0" data-duration="35.69" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="root" data-composition-id="director-skills" data-start="0" data-duration="35.52" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="35.52" data-track-index="0"></canvas>
+      <video id="hero" class="clip" src="assets/gum-clip.mp4" data-start="28.35" data-duration="7.17" data-media-start="0" data-track-index="2" muted playsinline></video>
+      <div id="hud" class="clip" data-start="0" data-duration="35.52" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
         <div class="pill" id="hook">Stop asking for<br />the prompt</div>
-        <div class="pill" id="hookCta">Comment "DIRECTOR"</div>
         <div class="pill" id="slopTerm">AI slop</div>
         <div id="dirTerm">the director</div>
+        <svg id="beam" viewBox="0 0 1080 1920"><line id="beamL" x1="0" y1="0" x2="0" y2="0" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" opacity="0" /></svg>
+        <div id="ring"></div>
         <div id="card"></div>
-        <div id="endTerm"></div>
-        <div class="pill" id="cta">Comment "DIRECTOR"<span>for all 4 free skills</span></div>
+        <div id="cbox">
+          <div class="h1">Comment "DIRECTOR"</div>
+          <div class="h2">Get all 4 skills free 👇</div>
+          <div class="posted"><span class="av">S</span><span><span class="who">shichi.ai</span><br /><span class="msg">DIRECTOR</span></span></div>
+          <div class="input"><span class="av">S</span><span class="txt ph" id="cbText">Add comment…</span><span class="send" id="cbSend">↑</span></div>
+        </div>
         <div id="cap"></div>
       </div>
-      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="35.69" data-track-index="10" data-volume="1"></audio>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="35.52" data-track-index="10" data-volume="1"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 35.69 }, 0);
+      tl.to({}, { duration: 35.52 }, 0);
       window.__timelines["director-skills"] = tl;
       tl.seek(0);
     </script>
@@ -75,7 +92,7 @@
       import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
       import { createDev, createBot } from "./characters.js";
 
-      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, SLOT = D.SLOT, DRAFT = !!window.HF_DRAFT;
+      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
       const $ = (id) => document.getElementById(id);
       const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
       const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -83,48 +100,60 @@
       const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
       const backOut = (x, c1 = 1.7) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
       const lerp = (a, b, k) => a + (b - a) * k;
+      const lerp3 = (A, B, k) => A.map((v, i) => lerp(v, B[i], k));
       const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
       const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-      const CARDS = [["video-director", "plans every beat · sources every fact", C.c1], ["unslop", "strips the AI look", C.c2], ["hyperframes", "code → real frames", C.c3], ["motionmaxxing", "checks every render", C.c4]];
+      // [name, what it does, card appears, Quill zaps it into the monitor]
+      const CARDS = [["video-director", "plans every beat", C.c1, C.z1], ["unslop", "strips the AI look", C.c2, C.z2], ["hyperframes", "code → real frames", C.c3, C.z3], ["motionmaxxing", "checks every render", C.c4, C.z4]];
 
-      /* ---------- renderer: a dark director's stage, warm key, no bloom (quiet chrome) ---------- */
+      /* ---------- renderer + studio: ink stage, cyan perspective floor grid, rim light, light shafts ---------- */
       const W = DRAFT ? 540 : 1080, H = DRAFT ? 960 : 1920;
       const renderer = new THREE.WebGLRenderer({ canvas: $("three"), antialias: !DRAFT, preserveDrawingBuffer: true });
       renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0d12);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0d14); scene.fog = new THREE.Fog(0x0a0d14, 7, 17);
       const pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
       const camera = new THREE.PerspectiveCamera(36, 1080 / 1920, 0.05, 100);
-      scene.add(new THREE.HemisphereLight(0xdfe6f5, 0x0b0d12, 0.7));
-      const key = new THREE.SpotLight(0xffe2c2, 60, 22, 0.55, 0.6, 1.3); key.position.set(-2.4, 5.2, 4.6); key.target.position.set(0, 1.2, 0); scene.add(key, key.target);
-      const fill = new THREE.DirectionalLight(0x9fb4ff, 0.6); fill.position.set(3, 2, 3); scene.add(fill);
+      scene.add(new THREE.HemisphereLight(0xdfe6f5, 0x0a0d14, 0.65));
+      const key = new THREE.SpotLight(0xffe2c2, 55, 22, 0.6, 0.6, 1.3); key.position.set(-2.4, 5.2, 4.6); key.target.position.set(0, 1.2, 0); scene.add(key, key.target);
+      const rimL = new THREE.DirectionalLight(0x5fe9ff, 1.8); rimL.position.set(-2.5, 3.5, -4); scene.add(rimL);
+      const rimR = new THREE.DirectionalLight(0x8fa8ff, 1.2); rimR.position.set(3, 2.5, -3.5); scene.add(rimR);
       function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; }
-      // floor: dark boards with a soft pool of light under the monitor
-      const floorTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#0c0e13"; g.fillRect(0, 0, w, h); const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, "rgba(255,226,194,0.16)"); gr.addColorStop(1, "rgba(255,226,194,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        for (let x = 0; x < w; x += 64) { g.fillStyle = "rgba(255,255,255,0.025)"; g.fillRect(x, 0, 2, h); } });
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.85 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-      const wallTex = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#07080c"); gr.addColorStop(0.7, "#12151c"); gr.addColorStop(1, "#0c0e13"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshBasicMaterial({ map: wallTex })); wall.position.set(0, 4, -3); scene.add(wall);
+      const gridTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(0,229,255,0.9)"; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); });
+      gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(24, 24); gridTex.anisotropy = 8;
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshStandardMaterial({ color: 0x0d1118, roughness: 0.55, metalness: 0.2, emissive: 0x00e5ff, emissiveIntensity: 0.22, emissiveMap: gridTex }));
+      floor.rotation.x = -Math.PI / 2; scene.add(floor);
+      const fadeA = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, "#000"); gr.addColorStop(0.25, "#000"); gr.addColorStop(1, "#fff"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const floorFade = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: 0x0a0d14, alphaMap: fadeA, transparent: true, depthWrite: false })); floorFade.rotation.x = -Math.PI / 2; floorFade.position.y = 0.002; scene.add(floorFade);
+      const wallTex = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#07090e"); gr.addColorStop(0.62, "#111826"); gr.addColorStop(0.78, "#16233a"); gr.addColorStop(1, "#0a0d14"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(24, 10), new THREE.MeshBasicMaterial({ map: wallTex, fog: false })); wall.position.set(0, 4.6, -5); scene.add(wall);
+      // soft volumetric light shafts from the rig above the monitor
+      const shaftTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(140,220,255,0.55)"); gr.addColorStop(1, "rgba(140,220,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const shafts = [[-0.7, -0.25], [1.1, 0.2]].map(([x, rz]) => { const m = new THREE.Mesh(new THREE.ConeGeometry(1.1, 5.2, 32, 1, true), new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }));
+        m.position.set(x, 3.4, -1.6); m.rotation.z = rz; scene.add(m); return m; });
 
-      /* ---------- the constant: a 9:16 studio monitor ---------- */
+      /* ---------- the constant: a 9:16 holographic studio monitor ---------- */
       const MON = { x: 0.2, y: 1.75, z: 0, w: 0.984, h: 1.75 };
       const scr = document.createElement("canvas"); scr.width = 540; scr.height = 960; const sg = scr.getContext("2d");
       const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
       const monitor = new THREE.Group(); monitor.position.set(MON.x, MON.y, MON.z); scene.add(monitor);
-      const bezel = new THREE.Mesh(new RoundedBoxGeometry(MON.w + 0.08, MON.h + 0.08, 0.06, 3, 0.03), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.4, metalness: 0.3 })); bezel.position.z = -0.032; monitor.add(bezel);
+      const bezel = new THREE.Mesh(new RoundedBoxGeometry(MON.w + 0.08, MON.h + 0.08, 0.06, 3, 0.03), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.35, metalness: 0.4 })); bezel.position.z = -0.032; monitor.add(bezel);
+      const edge = new THREE.Mesh(new THREE.PlaneGeometry(MON.w + 0.11, MON.h + 0.11), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.35 })); edge.position.z = -0.07; monitor.add(edge);
       const screen = new THREE.Mesh(new THREE.PlaneGeometry(MON.w, MON.h), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false })); screen.position.z = 0.001; monitor.add(screen);
-      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, MON.y - MON.h / 2, 12), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.5 })); stand.position.set(0, -(MON.y) / 2 - MON.h / 4 + 0.02, -0.06); monitor.add(stand);
+      const standH = MON.y - MON.h / 2;
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, standH, 12), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.5 })); stand.position.set(0, -MON.h / 2 - standH / 2, -0.06); monitor.add(stand);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.03, 32), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.4, metalness: 0.4 })); foot.position.set(0, -MON.y + 0.015, -0.06); monitor.add(foot);
 
-      /* ---------- cast: the Dev at a keyboard, Quill the director with a clapperboard ---------- */
+      /* ---------- cast: the Dev at a keyboard, Quill the director with a mini clapperboard ---------- */
       const dev = createDev(THREE); dev.group.position.set(-0.62, 0, 0.9); dev.group.rotation.y = 0.38; scene.add(dev.group);
       const desk = new THREE.Group(); desk.position.set(-0.5, 0, 1.18); desk.rotation.y = 0.38; scene.add(desk);
       { const m = new THREE.MeshStandardMaterial({ color: 0x1b1f28, roughness: 0.6 }); const top = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.3), m); top.position.y = 0.5; desk.add(top);
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), m); leg.position.y = 0.25; desk.add(leg);
         const kb = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.025, 0.14, 2, 0.008), new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: 0.5 })); kb.position.set(0, 0.53, 0.02); desk.add(kb); }
       const bot = createBot(THREE); bot.group.scale.setScalar(1.25); scene.add(bot.group);
-      const clapper = new THREE.Group(); bot.group.add(clapper); clapper.position.set(0.36, 0.3, 0.12);
-      const slate = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.015), new THREE.MeshStandardMaterial({ map: canvasTex(256, 172, (g, w, h) => { g.fillStyle = "#111318"; g.fillRect(0, 0, w, h); g.fillStyle = "#eef1f6"; g.font = "800 30px Montserrat"; g.fillText("SHICHI.AI", 18, 70); g.font = "600 22px JetBrains Mono"; g.fillStyle = "rgba(238,241,246,0.6)"; g.fillText("scene 1", 18, 118); g.fillText("take 1", 150, 118); }), roughness: 0.6 }));
+      const clapper = new THREE.Group(); bot.group.add(clapper); clapper.position.set(0.1, 0.62, 0.02); clapper.rotation.z = -0.25; clapper.scale.setScalar(0.62);   // worn on the head, tilted
+      const slate = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.015), new THREE.MeshStandardMaterial({ map: canvasTex(256, 172, (g, w, h) => { g.fillStyle = "#111318"; g.fillRect(0, 0, w, h); g.fillStyle = "#eef1f6"; g.font = "800 30px Montserrat"; g.fillText("SHICHI.AI", 18, 70); g.font = "600 22px JetBrains Mono"; g.fillStyle = "rgba(238,241,246,0.6)"; g.fillText("scene 1", 18, 118); g.fillText("take 2", 150, 118); }), roughness: 0.6 }));
       clapper.add(slate);
       const armPivot = new THREE.Group(); armPivot.position.set(-0.15, 0.105, 0); clapper.add(armPivot);
       const stripes = canvasTex(256, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#111318" : "#eef1f6"; g.beginPath(); g.moveTo(i * 32, h); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 48, 0); g.lineTo(i * 32 + 32, h); g.fill(); } });
@@ -138,9 +167,8 @@
       function star(x, y, s) { sg.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? s * 0.25 : s; sg.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } sg.closePath(); sg.fill(); }
       function drawScreen(t) {
         const g = sg, w = 540, h = 960;
-        const tf = Math.min(t, C.freeze);                                  // the slop stops moving when the director arrives
+        const tf = Math.min(t, C.freeze);
         const slopK = seg(t, C.slop, C.slop + 0.35), clean = seg(t, C.strip, C.clean), gridK = seg(t, C.grid, C.grid + 0.8);
-        // background: terminal ink -> slop gradient -> quiet tinted ink
         g.fillStyle = "#0d1016"; g.fillRect(0, 0, w, h);
         if (slopK > 0) {
           g.globalAlpha = slopK * (1 - clean); const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#6d28d9"); gr.addColorStop(0.55, "#c026d3"); gr.addColorStop(1, "#ec4899"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -156,17 +184,14 @@
           if (t >= C.enter) { g.fillStyle = "rgba(238,241,246,0.6)"; g.font = fontJ(500, 28); g.fillText("● thinking" + ".".repeat(1 + Math.floor((t - C.enter) * 3) % 3), 34, 426); }
           g.globalAlpha = 1;
         }
-        // grid (video-director): 6 columns snap the layout
         if (gridK > 0) { g.strokeStyle = `rgba(0,229,255,${0.22 * gridK})`; g.lineWidth = 2; for (let i = 0; i <= 6; i++) { const x = 30 + i * 80; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h * gridK); g.stroke(); } }
         if (slopK > 0) {
-          // title: centred glowing gradient text -> snapped to the grid -> quiet solid type
           const tx = lerp(w / 2, 30, gridK), align = gridK > 0.5 ? "left" : "center", ty = lerp(430, 150, gridK);
           g.textAlign = align; g.font = fontM(900, lerp(86, 64, gridK));
           if (clean < 1) { const tg = g.createLinearGradient(0, ty - 120, 0, ty + 40); tg.addColorStop(0, "#fff7ae"); tg.addColorStop(1, "#ff7ad9"); g.fillStyle = tg; g.shadowColor = "rgba(255,170,255,0.9)"; g.shadowBlur = 30 * (1 - clean); g.globalAlpha = slopK * (1 - clean);
             g.fillText("AMAZING", tx, ty - 50); g.fillText("VIDEO", tx, ty + 40); g.shadowBlur = 0; }
           if (clean > 0) { g.globalAlpha = clean; g.fillStyle = "#eef1f6"; g.font = fontM(800, 58); g.fillText("Does gum stay", tx, ty - 46); g.fillText("for 7 years?", tx, ty + 22); }
           g.globalAlpha = 1; g.textAlign = "left";
-          // emoji badges + sparkles (the slop specimen), peeled off by unslop
           BADGES.forEach(([txt, bx, by, rot], i) => { const on = seg(t, C.badges + i * 0.12, C.badges + i * 0.12 + 0.25); if (on <= 0) return;
             const peel = seg(t, C.strip + i * 0.25, C.strip + i * 0.25 + 0.6); if (peel >= 1) return;
             const sx = lerp(bx, 30 + i * 160, gridK), sy = lerp(by, 600, gridK) + 400 * peel * peel, pulse = 1 + 0.06 * Math.sin(tf * 6 + i);
@@ -175,16 +200,14 @@
             g.fillStyle = "#fff"; g.font = fontM(800, 30); g.textAlign = "center"; g.fillText(txt, 0, 11); g.restore(); g.textAlign = "left"; });
           g.fillStyle = "#fff"; SPARK.forEach(([x, y, ph, s]) => { const a = slopK * (1 - clean) * Math.max(0, Math.sin(tf * 3 + ph)); if (a <= 0.01) return; g.globalAlpha = a; star(x, y, s); }); g.globalAlpha = 1;
         }
-        // video-director: beat timeline + sourced facts
-        if (t >= C.beat - 0.1 && t < C.c3 + 0.4) { const k = seg(t, C.beat - 0.1, C.beat + 0.4) * (1 - seg(t, C.c3, C.c3 + 0.4)); g.globalAlpha = k;
+        if (t >= C.beat - 0.1 && t < C.z3 + 0.4) { const k = seg(t, C.beat - 0.1, C.beat + 0.4) * (1 - seg(t, C.z3, C.z3 + 0.4)); g.globalAlpha = k;
           g.fillStyle = "rgba(238,241,246,0.12)"; g.fillRect(30, 860, 480, 6); for (let i = 0; i < 9; i++) { g.fillStyle = i % 3 === 0 ? "#00E5FF" : "rgba(238,241,246,0.55)"; g.fillRect(30 + i * 58, 848, 4, 30); }
           g.fillStyle = "rgba(238,241,246,0.6)"; g.font = fontJ(500, 20); g.fillText("timeline.json", 30, 836); g.globalAlpha = 1; }
-        if (t >= C.facts - 0.1 && t < C.c3 + 0.4) { const k = seg(t, C.facts - 0.1, C.facts + 0.3) * (1 - seg(t, C.c3, C.c3 + 0.4)); g.globalAlpha = k; g.font = fontJ(700, 26);
+        if (t >= C.facts - 0.1 && t < C.z3 + 0.4) { const k = seg(t, C.facts - 0.1, C.facts + 0.3) * (1 - seg(t, C.z3, C.z3 + 0.4)); g.globalAlpha = k; g.font = fontJ(700, 26);
           [["claim", "source ✓"], ["claim", "source ✓"]].forEach(([a, b], i) => { g.fillStyle = "rgba(29,33,43,0.95)"; rr(30, 680 + i * 62, 480, 52, 10); g.fill(); g.fillStyle = "rgba(238,241,246,0.75)"; g.fillText("FACTS.md · " + a, 46, 714 + i * 62); g.fillStyle = "#00E5FF"; g.fillText(b, 372, 714 + i * 62); });
           g.globalAlpha = 1; }
-        // hyperframes: three.js code -> wireframe gum -> a real rendered frame
-        if (t >= C.c3 + SLOT) { const k = seg(t, C.c3 + SLOT, C.c3 + SLOT + 0.3); g.globalAlpha = k; g.fillStyle = "rgba(19,22,29,0.96)"; rr(30, 290, 480, 166, 12); g.fill();
-          const code = ["const gum = new THREE.Mesh(", "  chewed, wetMucosa);", "scene.add(gum);", "render(t);"], cn = clamp((t - C.c3 - SLOT) / 1.4, 0, 1) * code.join("").length;
+        if (t >= C.z3) { const k = seg(t, C.z3, C.z3 + 0.3); g.globalAlpha = k; g.fillStyle = "rgba(19,22,29,0.96)"; rr(30, 290, 480, 166, 12); g.fill();
+          const code = ["const gum = new THREE.Mesh(", "  chewed, wetMucosa);", "scene.add(gum);", "render(t);"], cn = clamp((t - C.z3) / 1.1, 0, 1) * code.join("").length;
           g.font = fontJ(500, 25); let used = 0; code.forEach((ln, i) => { const s = ln.slice(0, Math.max(0, Math.floor(cn - used))); used += ln.length; g.fillStyle = i === 0 ? "#7dd3fc" : "rgba(238,241,246,0.8)"; g.fillText(s, 46, 330 + i * 34); });
           const wf = seg(t, C.code, C.code + 0.3), real = seg(t, C.frames, C.frames + 0.5), cx = 270, cy = 610, R = 120;
           if (wf > 0) { g.globalAlpha = wf * (1 - real); g.strokeStyle = "#00E5FF"; g.lineWidth = 1.5; const sp = t * 0.8;
@@ -194,29 +217,38 @@
             const ball = g.createRadialGradient(cx - 40, cy - 44, 10, cx, cy, R); ball.addColorStop(0, "#ffd0d8"); ball.addColorStop(0.35, "#e85d75"); ball.addColorStop(1, "#7a1e2c"); g.fillStyle = ball; g.beginPath(); g.arc(cx, cy, R * (1 + 0.02 * Math.sin(t * 5)), 0, Math.PI * 2); g.fill();
             g.fillStyle = "rgba(255,255,255,0.75)"; g.beginPath(); g.ellipse(cx - 46, cy - 52, 26, 14, -0.5, 0, Math.PI * 2); g.fill(); }
           g.globalAlpha = 1; }
-        // motionmaxxing + video-director QA: a scan, then measured checks
         if (t >= C.checks - 0.05) { const sc = clamp((t - C.checks) / 0.9, 0, 1); if (sc < 1) { g.fillStyle = "rgba(0,229,255,0.85)"; g.fillRect(0, sc * h, w, 4); }
           [["hook by 3 s", C.ck1], ["loudness −14 LUFS", C.ck2], ["no flash frames", C.ck3]].forEach(([lbl, at], i) => { const k = seg(t, at, at + 0.2); if (k <= 0) return; g.globalAlpha = k;
             g.fillStyle = "rgba(19,22,29,0.96)"; rr(30, 764 + i * 64, 480, 54, 10); g.fill(); g.fillStyle = "#00E5FF"; g.font = fontM(900, 32); g.fillText("✓", 46, 802 + i * 64);
             g.fillStyle = "#eef1f6"; g.font = fontJ(700, 28); g.fillText(lbl, 88, 801 + i * 64); g.globalAlpha = 1; }); }
-        // the freeze: the slop greys out while the director takes over
         const fz = seg(t, C.freeze, C.freeze + 0.3) * (1 - seg(t, C.strip - 0.2, C.strip + 0.4)); if (fz > 0) { g.fillStyle = `rgba(11,13,18,${0.38 * fz})`; g.fillRect(0, 0, w, h); }
+        const zap = Math.max(...CARDS.map(([, , , z]) => bell(t, z + 0.3, z + 0.6))); if (zap > 0) { g.fillStyle = `rgba(0,229,255,${0.18 * zap})`; g.fillRect(0, 0, w, h); }
         scrTex.needsUpdate = true;
       }
+
+      /* ---------- camera path: push-ins and angle changes, frontal whenever the hero video maps onto the monitor ---------- */
+      const CAM = [
+        [0, [0.05, 1.6, 6.4], [0.05, 1.6, 0]], [C.slop - 0.5, [0.0, 1.62, 6.1], [0.1, 1.62, 0]],
+        [C.badges + 0.6, [0.4, 1.45, 5.0], [0.2, 1.72, 0]], [C.freeze, [0.35, 1.45, 5.0], [0.2, 1.75, 0]],
+        [C.quillIn + 0.5, [-0.7, 1.15, 5.7], [0.45, 2.25, 0]], [C.clap + 0.2, [-0.55, 1.3, 5.9], [0.4, 2.05, 0]],
+        [C.z1 + 0.4, [0.6, 1.9, 5.6], [0.2, 1.85, 0]], [C.c2, [0.5, 1.85, 5.4], [0.2, 1.8, 0]],
+        [C.z2 + 0.4, [-0.4, 1.7, 5.5], [0.2, 1.8, 0]], [C.c3, [-0.35, 1.7, 5.4], [0.2, 1.8, 0]],
+        [C.z3 + 0.4, [0.35, 1.75, 5.05], [0.2, 1.8, 0]], [C.c4, [0.3, 1.75, 5.0], [0.2, 1.8, 0]],
+        [C.z4 + 0.4, [-0.15, 1.8, 5.3], [0.2, 1.8, 0]], [C.monVideo - 0.1, [0.2, 1.78, 5.6], [0.2, 1.78, 0]],
+        [C.back, [0.2, 1.78, 5.6], [0.2, 1.78, 0]], [C.back + 0.9, [0.1, 1.55, 7.4], [0.1, 1.5, 0]], [DUR, [0.05, 1.55, 7.2], [0.1, 1.5, 0]],
+      ];
+      function camAt(t) { let i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++; const [a, pa, la] = CAM[i], [b, pb, lb] = CAM[i + 1], k = smooth((t - a) / (b - a)); return [lerp3(pa, pb, k), lerp3(la, lb, k)]; }
 
       /* ---------- per frame ---------- */
       const _v = new THREE.Vector3();
       const proj = (x, y, z) => { _v.set(x, y, z).project(camera); return [(_v.x + 1) / 2 * 1080, (1 - _v.y) / 2 * 1920]; };
       const talkAt = (t) => { for (const l of LINES) for (const w of l.words) if (t >= w.s && t < w.e) return 0.35 + 0.45 * Math.abs(Math.sin((t - w.s) * 22)); return 0; };
-      const QUILL_REST = [0.8, 2.5, 0.25], QUILL_END = [0.85, 2.42, 0.3];
+      const QUILL_REST = [0.85, 2.45, 0.3], QUILL_END = [1.02, 1.05, 0.55];
       function renderAt(t) {
         drawScreen(t);
-        // camera: slow push toward the monitor while the skills work; wide again at the end
-        const push = seg(t, C.c1 - 0.5, C.zoomA) * (1 - seg(t, C.back - 0.01, C.back));
-        const drift = [0.012 * Math.sin(t * 0.9), 0.01 * Math.sin(t * 1.3 + 1)];
-        camera.position.set(lerp(0.05, 0.2, push) + drift[0], lerp(1.6, 1.78, push) + drift[1], lerp(6.4, 5.7, push) - 0.2 * seg(t, 0, C.freeze) * (1 - push));
-        camera.lookAt(lerp(0.05, 0.2, push), lerp(1.6, 1.78, push), 0); camera.updateMatrixWorld();
-        // the Dev: types, shrugs at the slop, looks up at the director, reacts, types again
+        const [cp, cl] = camAt(t), dr = [0.012 * Math.sin(t * 0.9), 0.01 * Math.sin(t * 1.3 + 1)];
+        camera.position.set(cp[0] + dr[0], cp[1] + dr[1], cp[2]); camera.lookAt(cl[0] + dr[0] * 0.4, cl[1] + dr[1] * 0.4, cl[2]); camera.updateMatrixWorld();
+        shafts.forEach((m, i) => (m.material.opacity = 0.13 + 0.03 * Math.sin(t * 0.7 + i * 2)));
         let pose = "idle", expr = "neutral";
         if (t < C.enter + 0.2) { pose = "typing"; expr = "curious"; }
         else if (t < C.slopTerm) { pose = "shrug"; expr = "unimpressed"; }
@@ -224,59 +256,60 @@
         else if (t < C.c1) { pose = "point"; expr = "hopeful"; }
         else if (t < C.frames) { pose = "chinThink"; expr = "curious"; }
         else if (t < C.back) { pose = "amazed"; expr = "amazed"; }
-        else if (t < C.back + 0.5) { pose = "typing"; expr = "curious"; }
-        else { pose = t < C.cta ? "cheer" : "thumbBack"; expr = "happy"; }
+        else { pose = t < C.cta ? "wave" : "thumbBack"; expr = "happy"; }
         dev.pose(pose); dev.group.position.y = pose === "typing" ? 0.01 * Math.abs(Math.sin(t * 14)) : 0;
         dev.face({ expr, talk: talkAt(t), blink: (t % 3.1) < 0.12 ? 1 : 0, t });
-        // Quill: drops in on "secret", claps on "director", catches each card, points at the fix
-        const inK = backOut((t - C.quillIn) / 0.7, 1.4), endK = seg(t, C.back - 0.01, C.back);
-        const qp = [lerp(QUILL_REST[0], QUILL_END[0], endK), lerp(QUILL_REST[1] + 3.2, QUILL_REST[1], inK) * (1 - endK) + QUILL_END[1] * endK, lerp(QUILL_REST[2], QUILL_END[2], endK)];
-        let gesture = "none", gk = 0, mood = "neutral";
-        if (t >= C.clap) mood = "proud";
-        CARDS.forEach(([, , c]) => { const k = bell(t, c + SLOT - 0.1, c + SLOT + 1.6); if (k > gk) { gk = k; gesture = "point"; } });
-        if (t >= C.checks) mood = "happy"; if (t >= C.back) { gesture = "cheer"; gk = seg(t, C.cta, C.cta + 0.3); mood = "excited"; }
-        const catchK = Math.max(...CARDS.map(([, , c]) => bell(t, c + SLOT - 0.05, c + SLOT + 0.25)));
-        bot.group.position.set(qp[0], qp[1] + 0.06 * catchK, qp[2]); bot.group.rotation.y = -0.35; bot.group.visible = t >= C.quillIn - 0.05;
+        // Quill swoops down from above at 11 s, claps on "director", zaps each card, then joins the closing stage
+        const sw = clamp((t - C.quillIn) / 0.9, 0, 1), swE = backOut(sw, 1.2), endK = seg(t, C.back + 0.1, C.back + 1.0);
+        const swoop = [lerp(QUILL_REST[0] + 1.6, QUILL_REST[0], swE), lerp(QUILL_REST[1] + 3.0, QUILL_REST[1], swE) - 0.55 * Math.sin(Math.PI * sw), QUILL_REST[2]];
+        const qp = lerp3(swoop, QUILL_END, endK);
+        let gesture = "none", gk = 0, mood = t >= C.clap ? "proud" : "excited";
+        CARDS.forEach(([, , c, z]) => { const k = bell(t, z - 0.25, z + 0.35); if (k > gk) { gk = k; gesture = "point"; } });
+        if (t >= C.checks) mood = "happy"; if (t >= C.back) { gesture = "point"; gk = seg(t, C.back + 0.6, C.back + 1.0); mood = "excited"; }
+        const zapK = Math.max(...CARDS.map(([, , , z]) => bell(t, z - 0.05, z + 0.3)));
+        bot.group.position.set(qp[0], qp[1] - 0.05 * zapK, qp[2]); bot.group.rotation.set(0, -0.35 - 0.25 * endK, -0.6 * Math.sin(Math.PI * sw) * (1 - sw * 0.3)); bot.group.visible = t >= C.quillIn - 0.05;
         bot.face({ mood, blink: (t % 2.7) < 0.1 ? 1 : 0, talk: 0, t }); bot.update(t, gesture, gk);
-        clapper.visible = t < C.c1 + 0.6; clapper.scale.setScalar(1 - seg(t, C.c1 + 0.2, C.c1 + 0.6));
         armPivot.rotation.z = t < C.clap ? 0.55 : lerp(0, 0.06, bell(t, C.clap, C.clap + 0.18));
         renderer.render(scene, camera);
         hud(t);
       }
 
-      /* ---------- HUD (unslop pass: tinted neutrals, one accent, no glow, no emoji labels) ---------- */
-      const place = (el, x, y, op, sc = 1) => { const w = el.offsetWidth, h = el.offsetHeight; const cx = clamp(x, 80 + w / 2, 940 - w / 2), cy = clamp(y, 240 + h / 2, 1600 - h / 2);
-        el.style.opacity = op; el.style.transform = `translate(${(cx - w / 2).toFixed(1)}px, ${(cy - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)})`; };
+      /* ---------- HUD ---------- */
+      const SAFE = [100, 980];
+      const place = (el, x, y, op, sc = 1) => { const w = el.offsetWidth, h = el.offsetHeight; const cx = clamp(x, SAFE[0] + w / 2, SAFE[1] - w / 2), cy = clamp(y, 240 + h / 2, 1600 - h / 2);
+        el.style.opacity = op; el.style.transform = `translate(${(cx - w / 2).toFixed(1)}px, ${(cy - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)})`; return [cx, cy]; };
       const monRect = () => { const [x0, y0] = proj(MON.x - MON.w / 2, MON.y + MON.h / 2, MON.z), [x1, y1] = proj(MON.x + MON.w / 2, MON.y - MON.h / 2, MON.z); return [x0, y0, x1 - x0, y1 - y0]; };
       function hud(t) {
-        const hk = $("hook"), hOn = t < D.shots[1][0] - 0.3 ? 1 - seg(t, D.shots[1][0] - 0.6, D.shots[1][0] - 0.3) : 0;
-        hk.style.opacity = hOn; $("hookCta").style.opacity = hOn;
+        const hk = $("hook"), hOn = t < D.shots[1][0] - 0.3 ? 1 - seg(t, D.shots[1][0] - 0.6, D.shots[1][0] - 0.3) : 0; hk.style.opacity = hOn;
         const st = $("slopTerm"), sOn = t >= C.slopTerm && t < C.c1 ? seg(t, C.slopTerm, C.slopTerm + 0.15) * (1 - seg(t, C.quillIn + 1.2, C.quillIn + 1.5)) : 0;
         st.style.opacity = sOn; st.style.transform = `translateX(-50%) scale(${sOn ? (1.12 - 0.12 * expoOut((t - C.slopTerm) / 0.25)).toFixed(3) : 1})`;
-        { const [qx, qy] = proj(bot.group.position.x, bot.group.position.y - 0.05, bot.group.position.z); place($("dirTerm"), qx - 40, qy + 120, t >= C.clap && t < C.c1 + 1.3 ? seg(t, C.clap, C.clap + 0.15) * (1 - seg(t, C.c1 + 1.0, C.c1 + 1.3)) : 0); }
-        // skill cards fly in from the left and click into Quill
-        const cd = $("card"); let shown = false;
-        CARDS.forEach(([name, sub, c]) => { if (shown || t < c - 0.05 || t > c + SLOT + 1.6) return; shown = true;
-          cd.innerHTML = name + `<small>${sub}</small>`; const fly = expoOut((t - c) / SLOT), into = seg(t, c + SLOT + 1.1, c + SLOT + 1.6);
-          const [qx, qy] = proj(bot.group.position.x, bot.group.position.y + 0.3, bot.group.position.z);
-          const x0 = -cd.offsetWidth - 40, y0 = 700, xs = 96, ys = 700;
-          const x = into > 0 ? lerp(xs, qx - 20, into) : lerp(x0, xs, fly), y = into > 0 ? lerp(ys, qy, into) : y0;
-          cd.style.opacity = (fly > 0 ? 1 : 0) * (1 - into); cd.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(1 - 0.7 * into).toFixed(3)})`; });
-        if (!shown) cd.style.opacity = 0;
-        // the hero video: inside the monitor, then the whole phone, then back in the monitor for the ending
-        const hv = $("hero"), [mx, my, mw, mh] = monRect(), zk = expoOut((t - C.zoomA) / (C.full - C.zoomA)), full = t >= C.zoomA && t < C.back ? zk : 0;
+        const [qx, qy] = proj(bot.group.position.x, bot.group.position.y + 0.45, bot.group.position.z);
+        place($("dirTerm"), 540, 1300, t >= C.clap && t < C.c1 + 1.3 ? seg(t, C.clap, C.clap + 0.15) * (1 - seg(t, C.c1 + 1.0, C.c1 + 1.3)) : 0);
+        // skill cards pop up centred (inside x 100–980); Quill's beam zaps each one into the monitor
+        const cd = $("card"), [mx, my, mw, mh] = monRect(), mcx = mx + mw / 2, mcy = my + mh * 0.45; let shown = false;
+        CARDS.forEach(([name, sub, c, z]) => { if (shown || t < c - 0.05 || t > z + 0.45) return; shown = true;
+          cd.innerHTML = name + `<small>${sub}</small>`; const pop = backOut((t - c) / 0.3, 1.6), fly = smooth((t - z - 0.05) / 0.35);
+          const x = lerp(420, mcx, fly), y = lerp(380, mcy, fly);
+          place(cd, x, y, (t >= c ? 1 : 0) * (1 - seg(t, z + 0.3, z + 0.42)), Math.max(0.05, (0.85 + 0.15 * pop) * (1 - 0.8 * fly)));
+          const bm = bell(t, z - 0.12, z + 0.22), bl = $("beamL"); bl.setAttribute("x1", (qx - 70).toFixed(0)); bl.setAttribute("y1", (qy + 150).toFixed(0)); bl.setAttribute("x2", x.toFixed(0)); bl.setAttribute("y2", y.toFixed(0)); bl.setAttribute("opacity", bm.toFixed(3)); });
+        if (!shown) { cd.style.opacity = 0; $("beamL").setAttribute("opacity", 0); }
+        const rk = Math.max(...CARDS.map(([, , , z]) => (t > z + 0.3 && t < z + 0.8 ? (t - z - 0.3) / 0.5 : -1))), ring = $("ring");
+        if (rk >= 0) { ring.style.opacity = (1 - rk).toFixed(3); ring.style.transform = `translate(${mcx.toFixed(1)}px, ${mcy.toFixed(1)}px) scale(${(0.6 + 3.2 * expoOut(rk)).toFixed(3)})`; } else ring.style.opacity = 0;
+        // hero video: monitor -> full screen -> pulled back into the monitor for the closing stage
+        const hv = $("hero"), zk = expoOut((t - C.zoomA) / (C.full - C.zoomA)), out = smooth((t - C.back) / 0.6), full = t >= C.zoomA ? zk * (1 - out) : 0;
         const x = lerp(mx, 0, full), y = lerp(my, 0, full), sw = lerp(mw, 1080, full) / 1080, sh = lerp(mh, 1920, full) / 1920;
-        hv.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sw.toFixed(4)}, ${sh.toFixed(4)})`;
-        hv.style.borderRadius = full > 0.98 ? "0" : `${(8 / sw).toFixed(1)}px`;
-        // ending: the same prompt, typed again; this time it's directed
-        const et = $("endTerm"); if (t >= C.back) { const prompt = "make a cool motion video", n = Math.floor(clamp((t - C.back) / 0.45, 0, 1) * prompt.length);
-          et.innerHTML = "&gt; " + prompt.slice(0, n) + (t > C.back + 0.5 ? "  <b>✓ 4 skills</b>" : ""); place(et, mx + mw / 2, my + mh - 40, 1); } else et.style.opacity = 0;
-        const ct = $("cta"), cOn = t >= C.cta ? seg(t, C.cta, C.cta + 0.15) : 0; ct.style.opacity = cOn; ct.style.transform = `scale(${cOn ? (1.1 - 0.1 * expoOut((t - C.cta) / 0.3)).toFixed(3) : 1})`; ct.style.transformOrigin = "0 50%";
+        hv.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sw.toFixed(4)}, ${sh.toFixed(4)})`; hv.style.borderRadius = full > 0.98 ? "0" : `${(8 / sw).toFixed(1)}px`;
+        // closing: the comment box types DIRECTOR and posts it
+        const cb = $("cbox"), cOn = seg(t, C.back + 0.5, C.back + 0.8); cb.style.opacity = cOn; cb.style.transform = `translateY(${(24 * (1 - cOn)).toFixed(1)}px)`;
+        const word = "DIRECTOR", n = Math.floor(clamp((t - C.cta) / 0.6, 0, 1) * word.length), sent = t >= C.cta + 0.75, txt = $("cbText");
+        if (n === 0 || sent) { txt.className = "txt ph"; txt.innerHTML = "Add comment…"; } else { txt.className = "txt"; txt.innerHTML = word.slice(0, n) + '<span class="caret"></span>'; }
+        $("cbSend").className = "send" + (n === word.length && !sent ? " on" : "");
+        const pk = seg(t, C.cta + 0.75, C.cta + 1.05), po = cb.querySelector(".posted"); po.style.height = (92 * pk).toFixed(1) + "px"; po.style.marginTop = (20 * pk).toFixed(1) + "px"; po.style.opacity = pk;
         // captions
         let li = 0; while (li < LINES.length - 1 && t >= LINES[li + 1].s - 0.05) li++;
         const L = LINES[li], on = t >= L.s - 0.03 && t < L.e + 0.1; $("cap").style.opacity = on ? 1 : 0;
         if (on) { const ws = L.words, chunks = [[]];
-          ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n, i) => n + ws[i].w.length + 1, 0);
+          ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n2, i) => n2 + ws[i].w.length + 1, 0);
             if (cur.length && len + w.w.length > 18) { chunks.push([]); cur = chunks[chunks.length - 1]; }
             cur.push(j); if (/[.,!?:]$/.test(w.w) || cur.length >= 3) chunks.push([]); });
           let act = ws.findIndex((w) => t < w.e); if (act < 0) act = ws.length - 1;
