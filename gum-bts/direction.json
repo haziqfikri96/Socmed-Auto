@@ -1,0 +1,77 @@
+{
+ "DUR": 17.96,
+ "shots": [
+  [
+   0,
+   "hook"
+  ],
+  [
+   4.165,
+   "shader"
+  ],
+  [
+   9.862,
+   "timeline"
+  ],
+  [
+   14.521,
+   "render"
+  ]
+ ],
+ "cues": {
+  "splash": 0.39,
+  "fizz": 5.487,
+  "cta": 10.5,
+  "squeeze": 11.48,
+  "termOff": 15.5,
+  "loop": 17.71,
+  "cut": 17.835
+ },
+ "sfx": [
+  [
+   "foley_sub_impact",
+   0.0,
+   -6
+  ],
+  [
+   "gm_acid_splash",
+   0.39,
+   -8
+  ],
+  [
+   "foley_whoosh",
+   4.265,
+   -10
+  ],
+  [
+   "gm_fizz",
+   5.487,
+   -11
+  ],
+  [
+   "foley_ui_pop",
+   10.139,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   10.5,
+   -11
+  ],
+  [
+   "gm_squeeze",
+   11.48,
+   -10
+  ],
+  [
+   "ob_key_click",
+   14.571,
+   -10
+  ],
+  [
+   "bts_air_whip",
+   17.835,
+   -10
+  ]
+ ]
+}

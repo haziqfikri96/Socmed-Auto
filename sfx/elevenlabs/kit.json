@@ -48,6 +48,209 @@
     "prompt_influence": 0.7,
     "lufs": -16
   },
+  "qs_jet_whoosh": {
+    "seconds": 0.8,
+    "prompt": "Small jetpack thruster whoosh, a quick burst of compressed air rushing past, clean and airy, no metallic ring, dry, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "qs_laser_zap": {
+    "seconds": 0.6,
+    "prompt": "Short bright laser zap, a quick electric energy blast with a crisp crackle, punchy and clean, dry, no reverb tail, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_gulp_drop": {
+    "seconds": 0.6,
+    "prompt": "Single wet cartoon throat gulp, a soft rubbery gum blob swallowed with a quick downward plop, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_acid_splash": {
+    "seconds": 0.7,
+    "prompt": "Small thick liquid splash, a soft blob dropping into a bubbling pool with a short gloopy plunk, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_fizz": {
+    "seconds": 1.2,
+    "prompt": "Bright effervescent fizz, a sugar tablet dissolving in liquid with tiny crackling bubbles, clean and close, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_boing": {
+    "seconds": 0.5,
+    "prompt": "Short rubbery cartoon boing, a springy elastic ball bouncing once, tight and playful, dry close-mic foley, no reverb, no metallic ring, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_squeeze": {
+    "seconds": 0.8,
+    "prompt": "Soft wet squish, a rubbery tube squeezed by a slow muscle push, squelchy and close, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_stamp": {
+    "seconds": 0.5,
+    "prompt": "Firm rubber stamp slamming onto paper on a desk, a punchy thump with a crisp tap, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "gm_bubble_pop": {
+    "seconds": 0.5,
+    "prompt": "Crisp bubblegum bubble pop, a stretched gum bubble bursting with a bright snap, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "qs_servo": {
+    "seconds": 0.5,
+    "prompt": "Tiny robot servo motor whirr, a quick precise mechanical twist, clean and close, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_tactile_pop": {
+    "seconds": 0.5,
+    "prompt": "Crisp tactile pop, a firm plastic button snapping into place, short bright transient, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_scroll_ticks": {
+    "seconds": 0.7,
+    "prompt": "Rapid soft scroll-wheel ticks, a mouse wheel spun quickly with tiny clean detents, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_error_thud": {
+    "seconds": 0.5,
+    "prompt": "Soft muted error thud, a padded low knock like a gentle wrong-answer bump, warm and short, dry close-mic, no reverb, no distortion, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_mouse_click": {
+    "seconds": 0.5,
+    "prompt": "Single crisp computer mouse click, clean plastic left-button press, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_chime": {
+    "seconds": 0.6,
+    "prompt": "Bright clean success chime, two quick rising glass bell notes, light and cheerful, dry, no reverb tail, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_typing": {
+    "seconds": 1.2,
+    "prompt": "Fast crisp mechanical keyboard typing burst, quick tactile keystrokes in an even rhythm, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "sk_pops_up": {
+    "seconds": 0.8,
+    "prompt": "Three quick ascending soft UI pops, small rounded bubbles rising in pitch one after another, clean and subtle, dry close-mic, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ob_scan_hum": {
+    "seconds": 2.0,
+    "prompt": "Subtle soft digital scanner hum, gentle electronic sweep tone with a light warm buzz, clean and smooth, no music, no beeps, no metallic ringing",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ob_key_click": {
+    "seconds": 0.5,
+    "prompt": "Single crisp mechanical keyboard keystroke, one clean tactile key press, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_veg_slice": {
+    "seconds": 0.6,
+    "prompt": "Crisp chef knife slicing through a fresh juicy onion on a wooden cutting board, sharp wet crunch, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_gas_burst": {
+    "seconds": 0.7,
+    "prompt": "Punchy fizzy gas burst, a soda bottle cap popped open with a quick rush of bright carbonated bubbles, clear and loud, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_bubble_pops": {
+    "seconds": 0.8,
+    "prompt": "Rapid cluster of small cartoon bubble pops, quick bright plip sounds in a fast burst, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_alarm_ding": {
+    "seconds": 0.6,
+    "prompt": "Subtle cute alarm bell ding, small brass desk bell struck twice quickly, bright and clean, dry close-mic, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_water_splash": {
+    "seconds": 0.8,
+    "prompt": "Small clean water splash, a few drops of water hitting a glossy surface, bright wet droplets, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ot_frost_chime": {
+    "seconds": 0.6,
+    "prompt": "Frosty icy chime, tiny glass bell tapped once with a cold sparkly ring, bright and clean, dry close-mic, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "pa_sonar_ping": {
+    "seconds": 0.6,
+    "prompt": "Crisp clean telemetry sonar ping, single bright electronic beep from a spacecraft radio, short tight decay, dry close-mic, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "pa_wave_sweep": {
+    "seconds": 1.2,
+    "prompt": "Soft smooth wave sweep, gentle warm air pressure swell passing slowly by, clean and natural, no metallic resonance, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "pa_shimmer": {
+    "seconds": 0.8,
+    "prompt": "Delicate crystalline shimmer, tiny glass chimes brushed once, bright sparkling high frequencies, dry close-mic foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "pa_reactor_hum": {
+    "seconds": 3.0,
+    "prompt": "Warm low steady reactor hum, soft electrical transformer drone with gentle low rumble, smooth and even, no music, no metallic ringing",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
   "bts_air_whip": {
     "seconds": 0.5,
     "prompt": "Short clean air whip, thin bamboo stick swished fast through the air, tight natural swish, dry close-mic foley, no metallic tail, no reverb, one-shot",
@@ -174,6 +377,10 @@
   "ui_click": {
     "seconds": 0.5,
     "prompt": "Crisp modern UI click pop, short clean digital tap, satisfying"
+  },
+  "kids_bed": {
+    "seconds": 20.0,
+    "prompt": "Playful upbeat kids science background music loop, bouncy pizzicato strings and light marimba, cheerful and curious, steady tempo, no vocals, no drums"
   },
   "science_pulse": {
     "seconds": 30.0,

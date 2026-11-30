@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="lines.js"></script>
+    <script src="direction.js"></script>
+    <script src="render-mode.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      /* TikTok safe zone for this video: x 80–940, y 220–1620 */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #080B12; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; color: #fff; }
+      #three { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #hud { position: absolute; inset: 0; pointer-events: none; }
+      #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(160,250,255,0.95), rgba(0,229,255,0.35) 40%, rgba(8,11,18,0) 75%); opacity: 0; }
+      #smear { position: absolute; inset: 0; opacity: 0;
+        background: repeating-radial-gradient(circle at 50% 45%, rgba(0,229,255,0) 0 60px, rgba(0,229,255,0.12) 60px 90px, rgba(0,229,255,0) 90px 160px); }
+      #cap { position: absolute; left: 80px; width: 860px; top: 1415px; height: 90px; text-align: center; }
+      #cap .ch { display: inline-block; padding: 8px 26px 12px; border-radius: 20px; background: rgba(6,10,18,0.82); border: 2px solid rgba(0,229,255,0.28); white-space: nowrap;
+        font-size: 56px; line-height: 68px; font-weight: 900; color: #fff; }
+      #cap .on { color: #00E5FF; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="claude-skills" data-start="0" data-duration="29.07" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="29.07" data-track-index="0"></canvas>
+      <div id="hud" class="clip" data-start="0" data-duration="29.07" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+        <div id="smear"></div><div id="flash"></div><div id="cap"></div>
+      </div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="29.07" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 29.07 }, 0);
+      window.__timelines["claude-skills"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { createBot } from "./characters.js";
+      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const seg = (t, a, b) => smooth((t - a) / (b - a));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
+      const backOut = (x, c1 = 1.9) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const lerp3 = (A, B, k) => A.map((v, i) => lerp(v, B[i], k));
+      const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
+      const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const SH = D.shots.map((s) => s[0]), shotOf = (t) => { let i = 0; while (i < SH.length - 1 && t >= SH[i + 1]) i++; return D.shots[i][1]; };
+
+      /* ---------- renderer: obsidian lab ---------- */
+      const W = DRAFT ? 540 : 1080, H = DRAFT ? 960 : 1920;
+      const renderer = new THREE.WebGLRenderer({ canvas: $("three"), antialias: !DRAFT, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x080b12); scene.fog = new THREE.FogExp2(0x080b12, 0.035);
+      const camera = new THREE.PerspectiveCamera(38, 1080 / 1920, 0.05, 120);
+      const composer = new EffectComposer(renderer); composer.setSize(W, H); composer.addPass(new RenderPass(scene, camera));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.32, 0.4, 0.97)); composer.addPass(new OutputPass());
+      function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); if (draw) draw(g, w, h); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return { c, g, tx }; }
+      const glow = canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,255,255,0.5)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }).tx;
+
+      // lights: cool key, cyan + violet rims
+      scene.add(new THREE.HemisphereLight(0x9fb6ff, 0x05070c, 0.5));
+      const key = new THREE.DirectionalLight(0xe8f4ff, 1.6); key.position.set(2, 5, 6); scene.add(key);
+      const rimC = new THREE.PointLight(0x00e5ff, 40, 14, 2); rimC.position.set(-3, 3, -2); scene.add(rimC);
+      const rimV = new THREE.PointLight(0x7a5cff, 30, 14, 2); rimV.position.set(3.5, 2, -3); scene.add(rimV);
+
+      // glowing perspective floor grid
+      const gridT = canvasTex(512, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = "rgba(0,229,255,0.9)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, h - 3);
+        g.strokeStyle = "rgba(0,229,255,0.25)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); });
+      gridT.tx.wrapS = gridT.tx.wrapT = THREE.RepeatWrapping; gridT.tx.repeat.set(30, 30);
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshBasicMaterial({ map: gridT.tx, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+      floor.rotation.x = -Math.PI / 2; floor.position.y = -1.6; scene.add(floor);
+      const floorGlow = new THREE.Mesh(new THREE.CircleGeometry(7, 48), new THREE.MeshBasicMaterial({ map: glow, color: 0x00a8c0, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+      floorGlow.rotation.x = -Math.PI / 2; floorGlow.position.y = -1.59; scene.add(floorGlow);
+      // volumetric light shafts (additive gradient planes)
+      const shaftT = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.5, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = "destination-in"; const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, "rgba(0,0,0,0.9)"); v.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = v; g.fillRect(0, 0, w, h); }).tx;
+      const shafts = [[-2.6, 0x00e5ff], [2.4, 0x7a5cff], [0.2, 0x00e5ff]].map(([x, c], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 9), new THREE.MeshBasicMaterial({ map: shaftT, color: c, transparent: true, opacity: 0.09, depthWrite: false, blending: THREE.AdditiveBlending }));
+        m.position.set(x, 2.8, -4 - i); m.rotation.z = 0.2 - i * 0.2; scene.add(m); return m; });
+      // dust motes
+      const R0 = rng(5), NM = 420, mPos = new Float32Array(NM * 3), mSeed = [];
+      for (let i = 0; i < NM; i++) mSeed.push([(R0() - 0.5) * 16, R0() * 8 - 1.6, (R0() - 0.5) * 22 - 2, R0() * 6.28]);
+      const motesGeo = new THREE.BufferGeometry(); motesGeo.setAttribute("position", new THREE.BufferAttribute(mPos, 3));
+      scene.add(new THREE.Points(motesGeo, new THREE.PointsMaterial({ color: 0xbff8ff, size: DRAFT ? 0.035 : 0.03, transparent: true, opacity: 0.6, depthWrite: false })));
+      // light rings the camera flies through
+      const rings = [15.5, 12.5].map((z) => { const r = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.06, 12, 128), new THREE.MeshBasicMaterial({ color: 0x00e5ff, fog: false })); r.position.set(0, 1.1, z); scene.add(r); return r; });
+
+      /* ---------- Quill ---------- */
+      const bot = createBot(THREE); scene.add(bot.group); bot.group.scale.setScalar(1.9);
+      const trail = Array.from({ length: 16 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0x00e5ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); scene.add(s); return s; });
+
+      /* ---------- holographic panels (canvas-textured glass) ---------- */
+      function panel(w, h, px, opts = {}) {
+        const ct = canvasTex(Math.round(px * w / h), px);
+        const g = new THREE.Group();
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: opts.tint || 0x0b1a2a, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }));
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: ct.tx, transparent: true, depthWrite: false, side: THREE.DoubleSide })); face.position.z = 0.005;
+        const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h)), new THREE.LineBasicMaterial({ color: opts.edge || 0x00e5ff, transparent: true }));
+        g.add(glass, face, edge); scene.add(g);
+        return { g, ct, glass, face, edge, w, h, set(o) { glass.material.opacity = 0.55 * o; face.material.opacity = o; edge.material.opacity = o; g.visible = o > 0.01; } };
+      }
+      const txt = (g, s, x, y, size, col, weight = 900, font = "Montserrat") => { g.font = `${weight} ${size}px ${font}`; g.fillStyle = col; g.fillText(s, x, y); };
+      // shot 1: terminal with the kinetic headline
+      const hook = panel(2.9, 1.95, 600); hook.g.position.set(-0.05, 1.75, 0); hook.g.rotation.y = 0.12;
+      // shot 2: README stack + red timer
+      const slabs = []; const SLAB = ["README.md", "GITHUB", "INSTALLATION.md", "README.md", "GEMINI.md", "README.md"];
+      SLAB.forEach((name, i) => { const lab = canvasTex(512, 128, (g, w, h) => { g.fillStyle = "#1c2230"; g.fillRect(0, 0, w, h); g.strokeStyle = name === "README.md" ? "#ff5a5a" : "#3a4458"; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+          g.font = "800 56px JetBrains Mono"; g.fillStyle = name === "README.md" ? "#ffb0b0" : "#c8d2e4"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(name, w / 2, h / 2 + 2); }).tx;
+        const side = new THREE.MeshStandardMaterial({ color: 0x232a38, roughness: 0.55, metalness: 0.4 }), front = new THREE.MeshStandardMaterial({ map: lab, roughness: 0.5, metalness: 0.2, emissive: 0xffffff, emissiveMap: lab, emissiveIntensity: 0.35 });
+        const m = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.5, 0.9), [side, side, side, side, front, side]); scene.add(m); slabs.push([m, i, (i % 2 ? 1 : -1) * (0.06 + 0.04 * i)]); });
+      const timerRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 10, 96), new THREE.MeshBasicMaterial({ color: 0xff3b3b })); slabs[5][0].add(timerRing);   // red oval around the top README.md slab
+      const timer = panel(1.9, 0.48, 160, { edge: 0xff3b3b, tint: 0x2a0b0b });
+      // shot 3: crystal bookmark + zap beam + text
+      const bmShape = new THREE.Shape(); bmShape.moveTo(-0.5, 0.75); bmShape.lineTo(0.5, 0.75); bmShape.lineTo(0.5, -0.75); bmShape.lineTo(0, -0.38); bmShape.lineTo(-0.5, -0.75); bmShape.lineTo(-0.5, 0.75);
+      const bookmark = new THREE.Mesh(new THREE.ExtrudeGeometry(bmShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3 }),
+        new THREE.MeshPhysicalMaterial({ color: 0x7ff3ff, roughness: 0.05, metalness: 0.1, transmission: 0.6, thickness: 0.4, ior: 1.6, clearcoat: 1, emissive: 0x00a8c0, emissiveIntensity: 0.5, iridescence: 0.8 }));
+      bookmark.geometry.center(); scene.add(bookmark);
+      const bmGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0x00e5ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(bmGlow);
+      const zap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), new THREE.MeshBasicMaterial({ color: 0x9ffcff })); scene.add(zap);
+      const saveP = panel(2.8, 1.25, 420, { tint: 0x081420 });
+      // shot 4: two tilted glass consoles + emerald orb + beam
+      const conTop = panel(3.0, 1.15, 420); const conBot = panel(3.0, 1.55, 520, { edge: 0x7a9cff });
+      const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 3), new THREE.MeshPhysicalMaterial({ color: 0x2bff9a, emissive: 0x18d97a, emissiveIntensity: 1.2, roughness: 0.15, clearcoat: 1 })); scene.add(orb);
+      const orbGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0x2bff9a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(orbGlow);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true })); scene.add(beam);
+      // shot 5: three neon badges
+      const badges = ["No browsing", "No guessing", "Right skill, every time"].map((s) => { const p = panel(2.6, 0.46, 150, { tint: 0x06202a });
+        const g = p.ct.g, w = p.ct.c.width, h = p.ct.c.height; g.clearRect(0, 0, w, h); g.textBaseline = "middle"; txt(g, "✦", 30, h / 2 + 4, 70, "#00E5FF");
+        let fs = 70; g.font = `900 ${fs}px Montserrat`; while (g.measureText(s).width > w - 160 && fs > 40) { fs -= 2; g.font = `900 ${fs}px Montserrat`; } txt(g, s, 120, h / 2 + 4, fs, "#e9feff"); p.ct.tx.needsUpdate = true; return p; });
+      // shot 6: CTA card
+      const cta = panel(3.0, 1.5, 480);
+      { const g = cta.ct.g, w = cta.ct.c.width, h = cta.ct.c.height; g.textAlign = "center"; g.textBaseline = "middle"; txt(g, "Comment", w / 2, h * 0.24, 110, "#ffffff"); txt(g, '"SKILL" 👇', w / 2, h * 0.5, 120, "#00E5FF");
+        g.fillStyle = "#00E5FF"; const bw = 640, bh = 96; g.beginPath(); g.roundRect(w / 2 - bw / 2, h * 0.78 - bh / 2, bw, bh, 48); g.fill(); txt(g, "Follow @Shichi.AI", w / 2, h * 0.78 + 4, 58, "#04121c", 800); cta.ct.tx.needsUpdate = true; }
+
+      /* ---------- per-frame drawing of the live panels ---------- */
+      function drawHook(t) {
+        const p = hook, g = p.ct.g, w = p.ct.c.width, h = p.ct.c.height; g.clearRect(0, 0, w, h);
+        [["#ff5f57", 30], ["#febc2e", 62], ["#28c840", 94]].forEach(([c, x]) => { g.fillStyle = c; g.beginPath(); g.arc(x, 34, 11, 0, 7); g.fill(); });
+        txt(g, "claude-skills — zsh", 124, 44, 26, "#7fa8c0", 700, "JetBrains Mono");
+        const lines = [["Stop installing", "#ffffff", -0.2], ["Claude Skills", "#00E5FF", C.h2], ["manually.", "#ffffff", C.h3]];
+        g.textAlign = "center"; g.textBaseline = "middle";
+        lines.forEach(([s, col, t0], i) => { if (t < t0) return; const k = backOut((t - t0) / 0.28); g.save(); g.translate(w / 2, 170 + i * 128); g.scale(1.5 - 0.5 * k, 1.5 - 0.5 * k); txt(g, s, 0, 0, 112, col); g.restore(); });
+        if (t >= C.h4) { g.globalAlpha = seg(t, C.h4, C.h4 + 0.25); txt(g, "one command → the exact skill", w / 2, 540, 40, "#9fe9f5", 800, "JetBrains Mono"); g.globalAlpha = 1; }
+        g.textAlign = "left"; p.ct.tx.needsUpdate = true;
+      }
+      function drawSave(t) {
+        const p = saveP, g = p.ct.g, w = p.ct.c.width, h = p.ct.c.height; g.clearRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "middle";
+        [["Save this", "#ffffff", C.save, 96, 0.26], ["before you forget", "#00E5FF", C.forget - 0.25, 78, 0.52], ["Find Skills", "#ffffff", C.name, 120, 0.82]].forEach(([s, col, t0, sz, y]) => {
+          if (t < t0) return; const k = backOut((t - t0) / 0.28); g.save(); g.translate(w / 2, h * y); g.scale(1.4 - 0.4 * k, 1.4 - 0.4 * k); txt(g, s, 0, 0, sz, col); g.restore(); });
+        g.textAlign = "left"; p.ct.tx.needsUpdate = true;
+      }
+      function drawConsoles(t) {
+        { const g = conTop.ct.g, w = conTop.ct.c.width, h = conTop.ct.c.height; g.clearRect(0, 0, w, h); g.textBaseline = "alphabetic"; txt(g, "zsh", 30, 50, 30, "#7fa8c0", 700, "JetBrains Mono");
+          const cmd = "npx skills add vercel-labs/skills", n = Math.floor(clamp((t - C.cmd0) / (C.cmd1 - C.cmd0), 0, 1) * cmd.length);
+          txt(g, "$", 30, 170, 52, "#28c840", 800, "JetBrains Mono"); txt(g, cmd.slice(0, n) + (t < C.cmd1 + 0.1 && t % 0.4 < 0.2 ? "▍" : ""), 80, 170, 52, "#e8f6ff", 800, "JetBrains Mono");
+          if (t >= C.cmd1 + 0.1) txt(g, "✓ Installed find-skills", 30, 290, 54, "#5dffa8", 800, "JetBrains Mono"); conTop.ct.tx.needsUpdate = true; }
+        { const g = conBot.ct.g, w = conBot.ct.c.width, h = conBot.ct.c.height; g.clearRect(0, 0, w, h); g.textBaseline = "alphabetic"; txt(g, "✳ Claude Code", 30, 52, 32, "#b9c8ff", 800, "JetBrains Mono");
+          g.strokeStyle = "#7a9cff"; g.lineWidth = 3; g.beginPath(); g.roundRect(w - 260, 18, 230, 52, 26); g.stroke(); txt(g, "Sonnet 4.6", w - 238, 54, 28, "#b9c8ff", 800, "JetBrains Mono");
+          const q = "Is there a skill for 3D video?", n = Math.floor(clamp((t - C.ask0) / (C.ask1 - C.ask0), 0, 1) * q.length);
+          txt(g, ">", 30, 160, 50, "#00E5FF", 800, "JetBrains Mono"); txt(g, q.slice(0, n) + (t < C.ask1 && t >= C.ask0 - 0.3 && t % 0.4 < 0.2 ? "▍" : ""), 76, 160, 50, "#ffffff", 800, "JetBrains Mono");
+          if (t >= C.search) { const st = "✓ searched" + (t >= C.verify ? " · ✓ verified" : "") + (t >= C.install ? " · ✓ installed" : "");
+            txt(g, st, 30, 270, 38, "#8fe6c0", 700, "JetBrains Mono"); g.globalAlpha = seg(t, C.search, C.search + 0.25); txt(g, "✓ Found: hyperframes-core", 30, 370, 54, "#5dffa8", 800, "JetBrains Mono"); txt(g, "931K installs", 30, 450, 44, "#c8f7d6", 700, "JetBrains Mono"); g.globalAlpha = 1; }
+          conBot.ct.tx.needsUpdate = true; }
+      }
+
+      /* ---------- camera direction ---------- */
+      function camAt(t, shot) {
+        if (shot === "hook") { const k = expoOut(t / 2.4); return [[lerp(0.2, 0.1, k), lerp(1.3, 1.2, k), lerp(20, 9.6, k)], [0, 1.1, 0]]; }
+        if (shot === "github") { const u = (t - SH[1]) / (SH[2] - SH[1]), a = lerp(-0.35, 0.4, smooth(u)); return [[Math.sin(a) * 11.5, lerp(2.2, 2.9, u), Math.cos(a) * 11.5], [0, 2.45, 0]]; }
+        if (shot === "save") { const u = (t - SH[2]) / (SH[3] - SH[2]); return [[lerp(0.5, 0.15, u), lerp(1.4, 1.2, u), lerp(9.8, 9.0, u)], [0, 1.15, 0]]; }
+        if (shot === "demo") { const u = (t - SH[3]) / (SH[4] - SH[3]); return [[lerp(-0.7, 0.6, u), lerp(1.4, 1.2, u), lerp(9.6, 9.0, u)], [0, 1.2, 0]]; }
+        if (shot === "checks") { const u = (t - SH[4]) / (SH[5] - SH[4]); return [[lerp(0.9, -0.6, u), 1.3, 9.0], [0, 1.2, 0]]; }
+        const u = (t - SH[5]) / (C.loop - SH[5]); return [[lerp(0.5, 0.1, u), 1.3, lerp(9.4, 8.8, u)], [0, 1.25, 0]];
+      }
+
+      const V = (x, y, z) => new THREE.Vector3(x, y, z), BADGE_Y = [1.62, 0.96, 0.3], BM = V(-0.2, 2.45, 0.3), CON_HIT = V(0.95, 1.35, 0.6);
+      function orbitAt(t) { const a = 0.35 + (t - SH[2] - 0.55) * 2.3; return V(BM.x + 1.3 * Math.cos(a), 2.5 + 0.15 * Math.sin(2 * a), BM.z + 0.95 * Math.sin(a)); }
+      function quillState(t) {      // position, orientation, size, pose and mood of Quill at time t
+        const q = { p: V(1.0, 0.15, 1.0), yaw: -0.35, roll: 0, pitch: 0, s: 1.3, squash: 0, gest: "none", mood: "happy" };
+        const looping = t >= C.loop, shot = looping ? "cta" : shotOf(Math.max(0, t));
+        if (shot === "hook") {                       // rockets in from deep space and banks beside the terminal
+          const k = expoOut((t + 0.12) / 1.25); q.p = V(lerp(-0.4, 1.0, k), lerp(2.9, 0.15, k) + 0.08 * Math.sin(t * 3), lerp(-9, 1.0, k));   // launches from deep behind the terminal toward camera
+          q.roll = 0.7 * (1 - k) * Math.sin(t * 5 + 1); q.pitch = -0.35 * (1 - k); q.gest = t > C.h4 ? "point" : "wave"; q.mood = t < 1.0 ? "wide" : "cheeky";
+        } else if (shot === "github") {             // scrambles under the falling README stack, squashed, stressed
+          const k = expoOut((t - SH[1]) / 0.45), land = seg(t, SH[1] + 0.3, SH[1] + 1.4);
+          q.p = V(lerp(1.0, 0.32 * Math.sin((t - SH[1]) * 4.2), k), lerp(0.15, 0.6, k), lerp(1.0, 0.25, k)); q.s = 1.25;
+          q.squash = 0.16 * land; q.mood = land > 0.4 ? "wince" : "wide"; q.gest = t > C.painful - 0.6 ? "shrug" : (land > 0.4 ? "cover" : "none");
+          q.yaw = -0.3 + 0.5 * Math.sin((t - SH[1]) * 4.2 + 1.2); q.roll = 0.12 * Math.sin(t * 9) * land;
+        } else if (shot === "save") {               // laser-blasts up through the stack, then orbits the bookmark
+          const blast = expoOut((t - SH[2]) / 0.4), o = seg(t, SH[2] + 0.4, SH[2] + 0.75);
+          const up = V(0.1, lerp(0.6, 3.1, blast), lerp(0.25, 0.7, blast)); q.p = up.lerp(orbitAt(t), o); q.s = 1.05;
+          q.pitch = -0.6 * (1 - o) * blast; q.gest = t < SH[2] + 0.45 ? "point" : "cheer"; q.mood = "cheeky"; q.yaw = -0.35 - 1.2 * o * Math.sin(0.35 + (t - SH[2] - 0.55) * 2.3);
+        } else if (shot === "demo") {               // types the command, catches the skill orb, beams it into Claude Code
+          const toTop = expoOut((t - SH[3]) / 0.4), tap = t >= C.cmd0 && t < C.cmd1 ? 0.05 * Math.abs(Math.sin((t - C.cmd0) * 20)) : 0;
+          let p = orbitAt(SH[3]).lerp(V(1.3, 2.35 - tap, 0.75), toTop);
+          if (t >= C.cmd1) { const c = expoOut((t - C.cmd1 - 0.1) / 0.35); p = p.lerp(V(1.15 + 0.22 * Math.sin((t - C.cmd1) * 3), 3.2 + 0.06 * Math.sin(t * 4), 0.6), c); }
+          if (t >= C.search) { const b = expoOut((t - C.search) / 0.4); p = p.lerp(V(1.35, 1.95, 0.85), b); }
+          q.p = p; q.s = 0.95; q.gest = t < C.cmd1 ? "point" : (t < C.search ? "cheer" : "point"); q.mood = t < C.cmd1 ? "happy" : "cheeky"; q.yaw = -0.8 + 0.2 * Math.sin(t * 2);
+        } else if (shot === "checks") {              // zips to each badge as it pops, then a 360 spin
+          let p = V(1.35, 1.95, 0.85); [C.c1, C.c2, C.c3].forEach((t0, i) => { if (t >= t0 - 0.15) p = p.lerp(V(-1.42, BADGE_Y[i] + 0.05, 0.75), expoOut((t - t0 + 0.15) / 0.3)); });
+          q.p = p.add(V(0, 0.05 * Math.sin(t * 4), 0)); q.s = 0.85; q.gest = t > C.c3 ? "cheer" : "point"; q.mood = "happy";
+          q.yaw = 0.5 + Math.PI * 2 * seg(t, C.c3 + 0.25, C.c3 + 1.05);
+        } else {                                    // CTA: flies up beside the card, flips, then dives into the lens
+          const k = expoOut((t - SH[5]) / 0.45); q.p = V(1.35, 1.95, 0.85).lerp(V(1.2, 0.5 + 0.06 * Math.sin(t * 3), 1.25), k); q.s = 1.05;
+          q.pitch = Math.PI * 2 * seg(t, C.cta + 0.3, C.cta + 1.1); q.gest = "wave"; q.mood = "cheeky"; q.yaw = -0.45;
+          if (looping) { const z = Math.pow(seg(t, C.loop, DUR), 1.4); q.p = q.p.lerp(camera.position.clone().add(V(0.05, -0.05, -0.9)), z); q.s = lerp(1.05, 1.6, z); q.pitch = 0; q.yaw = -0.2; q.mood = "wide"; }
+        }
+        return q;
+      }
+
+      function renderAt(t) {
+        const looping = t >= C.loop, shot = looping ? "hook" : shotOf(t);
+        const ht = looping ? t - DUR : t;
+        let [pos, tgt] = camAt(shot === "hook" ? Math.max(0, ht) : t, shot);
+        if (looping) { const k = seg(t, C.loop, DUR); pos = lerp3([0.1, 1.3, 8.8], [0.2, 1.3, 20], k); tgt = [0, lerp(1.25, 1.1, k), 0]; }   // whip-dolly through a ring back to the opening pose
+        camera.position.set(...pos); camera.lookAt(...tgt); camera.updateMatrixWorld();
+        // environment motion
+        for (let i = 0; i < NM; i++) { const [x, y, z, ph] = mSeed[i]; mPos[i * 3] = x + Math.sin(t * 0.3 + ph) * 0.3; mPos[i * 3 + 1] = ((y + 1.6 + t * 0.08 + ph) % 8) - 1.6; mPos[i * 3 + 2] = z; } motesGeo.attributes.position.needsUpdate = true;
+        rings.forEach((r, i) => { r.rotation.z = t * 0.4 * (i ? -1 : 1); r.visible = shot === "hook"; });
+        shafts.forEach((m, i) => { m.material.opacity = 0.07 + 0.03 * Math.sin(t * 0.8 + i * 2); });
+        gridT.tx.offset.y = -t * 0.08;
+        // Quill: hero animation, thruster trail, mouth synced to the voice
+        const q = quillState(t);
+        bot.group.position.copy(q.p); bot.group.scale.set(q.s * (1 + q.squash), q.s * (1 - q.squash), q.s * (1 + q.squash)); bot.group.rotation.set(q.pitch, q.yaw, q.roll);
+        const word = LINES.some((L) => L.words.some((w) => t >= w.s && t < w.e - 0.03));
+        bot.face({ mood: q.mood, blink: (t % 3.1) < 0.12 ? 1 : 0, talk: word ? 0.35 + 0.4 * Math.abs(Math.sin(t * 23)) : 0 }); bot.update(t, q.gest, 1);
+        const sp = q.p.distanceTo(quillState(t - 0.03).p) / 0.03;
+        trail.forEach((s, k) => { const qq = quillState(t - (k + 1) * 0.028); s.position.copy(qq.p).add(V(0, -0.15 * qq.s, -0.05)); const sz = 0.32 * qq.s * (1 - k / 16); s.scale.set(sz, sz, 1);
+          s.material.opacity = clamp((sp - 0.6) / 4, 0, 1) * 0.55 * (1 - k / 16); });
+        // shot 1 panel (also present behind the loop whip, so the cut lands on the same frame)
+        const hOn = shot === "hook"; hook.set(hOn ? 1 : 0); if (hOn) drawHook(looping ? -0.1 : t);
+        hook.g.position.y = 1.75 + 0.04 * Math.sin(t * 1.5);
+        // shot 2: stack drops onto Quill, wobbles; zapped away at the save cue
+        const gOn = shot === "github" || (shot === "save" && t < SH[2] + 0.9);
+        slabs.forEach(([m, i, tilt]) => { m.visible = gOn; if (!gOn) return; const land = expoOut((t - SH[1] - 0.15 - i * 0.18) / 0.5), base = 1.4 + i * 0.52;
+          let y = lerp(base + 6, base, land), x = Math.sin(t * 2 + i) * 0.03, rz = tilt * Math.sin(t * 1.7 + i) * 0.4, rx = 0, z = 0;
+          if (shot === "save") { const e = expoOut((t - SH[2] - 0.05) / 0.7); x += (i % 2 ? 1 : -1) * e * (3 + i * 0.4); y += e * (2 + i * 0.3); z -= e * 3; rz += e * (i % 2 ? 2 : -2); rx = e * 2; }
+          m.position.set(x, y, z); m.rotation.set(rx, 0.12 * Math.sin(i), rz); });
+        const tOn = shot === "github" && t >= C.thirty, rOn = shot === "github" && t >= C.readme; timerRing.visible = rOn; timer.set(tOn ? seg(t, C.thirty, C.thirty + 0.2) : 0);
+        { const k = backOut((t - C.readme) / 0.3), pu = 1 + 0.05 * Math.sin(t * 9); timerRing.position.set(0, 0, 0.5); timerRing.rotation.set(0, 0, -0.06); timerRing.scale.set(1.32 * k * pu, 0.38 * k * pu, 1); } timer.g.position.set(0, 4.85 + 0.6, 0.2); timer.g.rotation.y = Math.sin(t * 2) * 0.5;
+        if (tOn) { const g = timer.ct.g, w = timer.ct.c.width, h = timer.ct.c.height; g.clearRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "middle"; let fs = 86; g.font = `900 ${fs}px Montserrat`; while (g.measureText("⏱ 30 MIN WASTED").width > w - 40) { fs -= 2; g.font = `900 ${fs}px Montserrat`; } txt(g, "⏱ 30 MIN WASTED", w / 2, h / 2 + 4, fs, "#ff6b6b"); g.textAlign = "left"; timer.ct.tx.needsUpdate = true; }
+        // shot 3: zap + crystal bookmark + save text
+        const sOn = shot === "save"; zap.visible = sOn && t < SH[2] + 0.45;
+        if (zap.visible) { const a = q.p.clone().add(V(0, 0.45 * q.s, 0)), b = new THREE.Vector3(0, 3.6, 0); zap.position.copy(a).add(b).multiplyScalar(0.5); zap.scale.set(1 + Math.sin(t * 60), a.distanceTo(b), 1 + Math.sin(t * 60)); zap.lookAt(b); zap.rotateX(Math.PI / 2); }
+        bookmark.visible = bmGlow.visible = sOn; if (sOn) { const k = expoOut((t - SH[2] - 0.2) / 0.5); bookmark.position.set(-0.2, 2.35, 0.3); bookmark.scale.setScalar(Math.max(0.01, k * (1 + 0.08 * bell(t, C.save, C.save + 0.3)))); bookmark.rotation.set(0.15, t * 1.4, 0.08);
+          bmGlow.position.copy(bookmark.position); bmGlow.scale.setScalar(2.6 * k); bmGlow.material.opacity = 0.35 + 0.15 * Math.sin(t * 5); }
+        saveP.set(sOn ? seg(t, C.save - 0.1, C.save + 0.1) : 0); saveP.g.position.set(0, 0.55, 0.6); if (sOn) drawSave(t);
+        // shot 4: tilted consoles, orb, beam
+        const dOn = shot === "demo", dk = dOn ? expoOut((t - SH[3]) / 0.5) : 0;
+        conTop.set(dOn ? dk : 0); conBot.set(dOn ? expoOut((t - SH[3] - 0.15) / 0.5) : 0);
+        conTop.g.position.set(0, lerp(3.3, 2.55, dk), 0); conTop.g.rotation.set(0.12, 0.28, -0.03);
+        conBot.g.position.set(0, lerp(-0.1, 0.65, dk), 0.35); conBot.g.rotation.set(-0.1, -0.22, 0.02);
+        if (dOn) drawConsoles(t);
+        const oOn = dOn && t >= C.cmd1 + 0.1, ok = oOn ? backOut((t - C.cmd1 - 0.1) / 0.35) : 0; orb.visible = orbGlow.visible = oOn;
+        { const spawn = V(0.85, 3.5 + 0.06 * Math.sin(t * 3), 0.4), held = q.p.clone().add(V(-0.35, 0.42, 0.15)), caught = expoOut((t - C.cmd1 - 0.25) / 0.3), sent = t >= C.search ? expoOut((t - C.search) / 0.35) : 0;
+          orb.position.copy(spawn.lerp(held, caught).lerp(CON_HIT, sent)); orb.scale.setScalar(Math.max(0.01, ok * (1 - 0.75 * sent))); } orb.rotation.set(t, t * 1.3, 0); orbGlow.position.copy(orb.position); orbGlow.scale.setScalar(1.3 * ok);
+        const bOn = dOn && t >= C.search && t < C.install + 0.6; beam.visible = bOn; if (bOn) { const a = q.p.clone().add(V(-0.2, 0.3 * q.s, 0.1)), b = CON_HIT.clone(), e = expoOut((t - C.search) / 0.25), bb = a.clone().lerp(b, e);
+          beam.position.copy(a).add(bb).multiplyScalar(0.5); beam.scale.set(1, Math.max(0.001, a.distanceTo(bb)), 1); beam.lookAt(bb); beam.rotateX(Math.PI / 2); beam.material.opacity = 0.7 + 0.3 * Math.sin(t * 20); }
+        // shot 5: badges
+        const kOn = shot === "checks";
+        badges.forEach((p, i) => { const t0 = [C.c1, C.c2, C.c3][i], k = kOn && t >= t0 ? expoOut((t - t0) / 0.35) : 0; p.set(k); p.g.position.set(lerp(2.6, 0, k), 1.62 - i * 0.66 + 0.04 * Math.sin(t * 2 + i), 0.3); p.g.rotation.y = -0.18 + 0.05 * Math.sin(t * 1.5 + i); p.g.scale.setScalar(0.8 + 0.2 * backOut((t - t0) / 0.35)); });
+        // shot 6: CTA card pulse
+        const cOn = shot === "cta"; cta.set(cOn ? seg(t, C.cta, C.cta + 0.2) : 0); cta.g.position.set(0, 1.85, 0.2); cta.g.rotation.y = 0.1 * Math.sin(t * 1.2);
+        cta.g.scale.setScalar(cOn ? (0.85 + 0.15 * backOut((t - C.cta) / 0.35) + 0.02 * Math.sin(t * 6)) : 1);
+        composer.render();
+        const sm = Math.max(...SH.slice(1).map((a) => bell(t, a - 0.06, a + 0.24)), bell(t, C.loop, DUR + 0.02));
+        $("smear").style.opacity = sm.toFixed(3); $("flash").style.opacity = (0.92 * seg(t, DUR - 0.16, DUR - 0.02)).toFixed(3);   // Quill hits the lens: flash, then frame 1
+        captions(t, looping);
+      }
+      const SAY = (w) => w.replace(/^N-P-X/, "npx").replace(/^SKILL/, '"SKILL"');
+      function captions(t, looping) {
+        let li = 0; while (li < LINES.length - 1 && t >= LINES[li + 1].s - 0.05) li++;
+        const L = LINES[li], on = t >= L.s - 0.03 && t < L.e && !looping; $("cap").style.opacity = on ? 1 : 0; if (!on) return;
+        const ws = L.words, chunks = [[]];
+        ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n, i) => n + ws[i].w.length + 1, 0);
+          if (cur.length && len + w.w.length > 20) { chunks.push([]); cur = chunks[chunks.length - 1]; }
+          cur.push(j); if (/[.,!?:]$/.test(w.w) || cur.length >= 3) chunks.push([]); });
+        let act = ws.findIndex((w) => t < w.e); if (act < 0) act = ws.length - 1;
+        const ch = chunks.find((c) => c.includes(act)) || chunks[0];
+        $("cap").innerHTML = '<span class="ch">' + ch.map((j) => `<span class="${j === act && t >= ws[j].s ? "on" : ""}">${SAY(ws[j].w)}</span>`).join(" ") + "</span>";
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      const root = window.__timelines["claude-skills"];
+      root.eventCallback("onUpdate", () => renderAt(root.time()));
+      renderAt(root.time() || 0);
+    </script>
+  </body>
+</html>
