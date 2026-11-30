@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="lines.js"></script>
+    <script src="direction.js"></script>
+    <script src="render-mode.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      /* Tokens (unslop pass): tinted-ink neutrals, one accent (#00E5FF = "a skill is directing"); safe zone x 100–980, y 220–1620 */
+      :root { --ink-0: #0a0d14; --ink-1: #13161d; --ink-2: #1d212b; --ink-3: #2a2e39; --line: rgba(232,236,245,0.08); --text: #eef1f6; --muted: rgba(238,241,246,0.58); --accent: #00E5FF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink-0); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; color: var(--text); background: var(--ink-0); }
+      #three { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
+      .gum { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; z-index: 1; }
+      #fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+      #hud { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+      #hook { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); padding: 20px 44px 24px; border-radius: 28px; background: rgba(19,22,29,0.94); border: 2px solid var(--line);
+        text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; white-space: nowrap; opacity: 0; }
+      #cbox { position: absolute; left: 110px; top: 236px; width: 860px; padding: 28px 32px 32px; border-radius: 28px; background: rgba(19,22,29,0.95); border: 2px solid var(--line); opacity: 0; }
+      #cbox .h1 { font-weight: 800; font-size: 56px; line-height: 68px; }
+      #cbox .h2 { font-weight: 600; font-size: 40px; line-height: 52px; color: var(--muted); margin-top: 4px; }
+      #cbox .posted { overflow: hidden; height: 0; }
+      #cbox .row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+      #cbox .who { font: 600 28px 'Montserrat'; color: var(--muted); display: block; }
+      #cbox .msg { font: 800 40px 'Montserrat'; color: var(--text); }
+      #cbox .input { margin-top: 24px; height: 96px; border-radius: 48px; background: var(--ink-3); display: flex; align-items: center; padding: 0 12px 0 16px; gap: 16px; }
+      #cbox .av { width: 64px; height: 64px; border-radius: 32px; background: #0b0d12; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font: 900 30px 'Montserrat'; color: var(--text); flex: none; }
+      #cbox .txt { flex: 1; font: 700 44px 'Montserrat'; color: var(--text); white-space: nowrap; }
+      #cbox .txt.ph { color: var(--muted); font-weight: 600; }
+      #cbox .caret { display: inline-block; width: 4px; height: 44px; background: var(--accent); vertical-align: -6px; margin-left: 4px; }
+      #cbox .send { width: 72px; height: 72px; border-radius: 36px; background: var(--ink-2); display: flex; align-items: center; justify-content: center; font: 900 40px 'Montserrat'; color: var(--muted); flex: none; }
+      #cbox .send.on { background: var(--accent); color: #04121c; }
+      #cbox .foot { margin-top: 20px; font: 600 34px 'Montserrat'; color: var(--muted); height: 0; overflow: hidden; }
+      #cap { position: absolute; left: 80px; width: 920px; top: 1405px; height: 90px; text-align: center; }
+      #cap .ch { display: inline-block; padding: 8px 28px 12px; border-radius: 22px; background: rgba(11,13,18,0.86); border: 2px solid var(--line); white-space: nowrap; font-size: 58px; line-height: 70px; font-weight: 800; color: var(--muted); }
+      #cap .on { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="director-cut" data-start="0" data-duration="120" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="0"></canvas>
+      <video id="gumA" class="gum clip" src="assets/gum-clip.mp4" data-start="0" data-duration="2.7" data-media-start="0.6" data-track-index="2" muted playsinline></video>
+      <video id="gumB" class="gum clip" src="assets/gum-clip.mp4" data-start="43.0" data-duration="6.43" data-media-start="0.4" data-track-index="3" muted playsinline></video>
+      <canvas id="fx" class="clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="4"></canvas>
+      <div id="hud" class="clip" data-start="0" data-duration="120" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+        <div id="hook">Stop asking for<br />the prompt</div>
+        <div id="cbox">
+          <div class="h1">Comment "DIRECTOR"</div>
+          <div class="h2">Get all 4 skills free 👇</div>
+          <div class="posted" id="post1"><div class="row"><span class="av">S</span><span><span class="who">shichi.ai</span><span class="msg">DIRECTOR</span></span></div></div>
+          <div class="posted" id="post2"><div class="row"><span class="av">S</span><span><span class="who">shichi.ai</span><span class="msg">TUTORIAL</span></span></div></div>
+          <div class="input"><span class="av">S</span><span class="txt ph" id="cbText">Add comment…</span><span class="send" id="cbSend">↑</span></div>
+          <div class="foot" id="cbFoot">Links are in the description ↓</div>
+        </div>
+        <div id="cap"></div>
+      </div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="120" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 120 }, 0);
+      window.__timelines["director-cut"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+      import { createDev, createBot } from "./characters.js";
+
+      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const seg = (t, a, b) => smooth((t - a) / (b - a));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
+      const backOut = (x, c1 = 1.7) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const lerp3 = (A, B, k) => A.map((v, i) => lerp(v, B[i], k));
+      const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
+      const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const SH = D.shots;
+      const shotAt = (t) => { let i = 0; while (i < SH.length - 1 && t >= SH[i + 1][0]) i++; return [SH[i][1], SH[i][2], SH[i][0], SH[i + 1] ? SH[i + 1][0] : DUR]; };
+      const SKILLS = [["video-director", "plans every beat"], ["unslop", "strips the AI look"], ["hyperframes", "code → real frames"], ["motionmaxxing", "checks every render"]];
+
+      /* ================= 3D studio (as in director-skills, plus four skill-file cards and a live feed) ================= */
+      const W = DRAFT ? 540 : 1080, H = DRAFT ? 960 : 1920;
+      const renderer = new THREE.WebGLRenderer({ canvas: $("three"), antialias: !DRAFT, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0d14); scene.fog = new THREE.Fog(0x0a0d14, 7, 17);
+      const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
+      const camera = new THREE.PerspectiveCamera(36, 1080 / 1920, 0.05, 100);
+      const hemi = new THREE.HemisphereLight(0xdfe6f5, 0x0a0d14, 0.65); scene.add(hemi);
+      const key = new THREE.SpotLight(0xffe2c2, 55, 22, 0.6, 0.6, 1.3); key.position.set(-2.4, 5.2, 4.6); key.target.position.set(0, 1.2, 0); scene.add(key, key.target);
+      const rimL = new THREE.DirectionalLight(0x5fe9ff, 1.8); rimL.position.set(-2.5, 3.5, -4); scene.add(rimL);
+      const rimR = new THREE.DirectionalLight(0x8fa8ff, 1.2); rimR.position.set(3, 2.5, -3.5); scene.add(rimR);
+      function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; }
+      const gridTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(0,229,255,0.9)"; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); });
+      gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(24, 24); gridTex.anisotropy = 8;
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshStandardMaterial({ color: 0x0d1118, roughness: 0.55, metalness: 0.2, emissive: 0x00e5ff, emissiveIntensity: 0.22, emissiveMap: gridTex })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+      const fadeA = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, "#000"); gr.addColorStop(0.25, "#000"); gr.addColorStop(1, "#fff"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const floorFade = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: 0x0a0d14, alphaMap: fadeA, transparent: true, depthWrite: false })); floorFade.rotation.x = -Math.PI / 2; floorFade.position.y = 0.002; scene.add(floorFade);
+      const wallTex = canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#07090e"); gr.addColorStop(0.62, "#111826"); gr.addColorStop(0.78, "#16233a"); gr.addColorStop(1, "#0a0d14"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(24, 10), new THREE.MeshBasicMaterial({ map: wallTex, fog: false })); wall.position.set(0, 4.6, -5); scene.add(wall);
+      const shaftTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(140,220,255,0.55)"); gr.addColorStop(1, "rgba(140,220,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const shafts = [[-0.7, -0.25], [1.1, 0.2]].map(([x, rz]) => { const m = new THREE.Mesh(new THREE.ConeGeometry(1.1, 5.2, 32, 1, true), new THREE.MeshBasicMaterial({ map: shaftTex, transparent: true, opacity: 0.15, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false })); m.position.set(x, 3.4, -1.6); m.rotation.z = rz; scene.add(m); return m; });
+      // monitor
+      const MON = { x: 0.2, y: 1.75, z: 0, w: 0.984, h: 1.75 };
+      const scr = document.createElement("canvas"); scr.width = 540; scr.height = 960; const sg = scr.getContext("2d");
+      const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
+      const feed = new THREE.WebGLRenderTarget(270, 480); feed.texture.colorSpace = THREE.SRGBColorSpace;
+      const monitor = new THREE.Group(); monitor.position.set(MON.x, MON.y, MON.z); scene.add(monitor);
+      const bezel = new THREE.Mesh(new RoundedBoxGeometry(MON.w + 0.08, MON.h + 0.08, 0.06, 3, 0.03), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.35, metalness: 0.4 })); bezel.position.z = -0.032; monitor.add(bezel);
+      const edge = new THREE.Mesh(new THREE.PlaneGeometry(MON.w + 0.11, MON.h + 0.11), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.35 })); edge.position.z = -0.07; monitor.add(edge);
+      const screenMat = new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false });
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(MON.w, MON.h), screenMat); screen.position.z = 0.001; monitor.add(screen);
+      const standH = MON.y - MON.h / 2;
+      const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, standH, 12), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.5 })); stand.position.set(0, -MON.h / 2 - standH / 2, -0.06); monitor.add(stand);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.03, 32), new THREE.MeshStandardMaterial({ color: 0x15181f, roughness: 0.4, metalness: 0.4 })); foot.position.set(0, -MON.y + 0.015, -0.06); monitor.add(foot);
+      // cast
+      const dev = createDev(THREE); dev.group.position.set(-0.62, 0, 0.9); dev.group.rotation.y = 0.38; scene.add(dev.group);
+      const desk = new THREE.Group(); desk.position.set(-0.5, 0, 1.18); desk.rotation.y = 0.38; scene.add(desk);
+      { const m = new THREE.MeshStandardMaterial({ color: 0x1b1f28, roughness: 0.6 }); const top = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.3), m); top.position.y = 0.5; desk.add(top);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), m); leg.position.y = 0.25; desk.add(leg);
+        const kb = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.025, 0.14, 2, 0.008), new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: 0.5 })); kb.position.set(0, 0.53, 0.02); desk.add(kb); }
+      const bot = createBot(THREE); bot.group.scale.setScalar(1.25); scene.add(bot.group);
+      const clapper = new THREE.Group(); bot.group.add(clapper); clapper.position.set(0.1, 0.62, 0.02); clapper.rotation.z = -0.25; clapper.scale.setScalar(0.62);
+      clapper.add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.015), new THREE.MeshStandardMaterial({ map: canvasTex(256, 172, (g, w, h) => { g.fillStyle = "#111318"; g.fillRect(0, 0, w, h); g.fillStyle = "#eef1f6"; g.font = "800 30px Montserrat"; g.fillText("SHICHI.AI", 18, 70); g.font = "600 22px JetBrains Mono"; g.fillStyle = "rgba(238,241,246,0.6)"; g.fillText("director's cut", 18, 118); }), roughness: 0.6 })));
+      const armPivot = new THREE.Group(); armPivot.position.set(-0.15, 0.105, 0); clapper.add(armPivot);
+      const stripes = canvasTex(256, 32, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#111318" : "#eef1f6"; g.beginPath(); g.moveTo(i * 32, h); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 48, 0); g.lineTo(i * 32 + 32, h); g.fill(); } });
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.016), new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.6 })); arm.position.x = 0.15; armPivot.add(arm);
+      // four skill-file cards (3D)
+      const cards = SKILLS.map(([n, sub]) => { const tex = canvasTex(620, 200, (g, w, h) => { g.fillStyle = "#13161d"; g.fillRect(0, 0, w, h); g.fillStyle = "#00E5FF"; g.fillRect(0, 0, 14, h);
+          g.fillStyle = "#eef1f6"; g.font = "800 52px 'JetBrains Mono'"; g.fillText(n, 40, 92); g.fillStyle = "rgba(238,241,246,0.6)"; g.font = "600 32px Montserrat"; g.fillText(sub, 40, 150); });
+        const m = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.2, 0.02, 2, 0.01), [0, 0, 0, 0, 1, 0].map((k) => (k ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshStandardMaterial({ color: 0x13161d, roughness: 0.4 }))));
+        scene.add(m); m.visible = false; return m; });
+      const cam2 = new THREE.PerspectiveCamera(36, 1080 / 1920, 0.05, 100); cam2.position.set(0.05, 1.6, 6.4); cam2.lookAt(0.05, 1.6, 0);
+
+      /* ================= monitor content (2D, per frame) ================= */
+      const fontM = (wgt, px) => `${wgt} ${px}px Montserrat`, fontJ = (wgt, px) => `${wgt} ${px}px "JetBrains Mono"`;
+      const IMG = {}; ["v1", "v2", "final"].forEach((n) => { const im = new Image(); im.src = `assets/renders/${n}.jpg`; IMG[n] = im; });
+      function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+      function drawMonitor(kind, t, a) {
+        const g = sg, w = 540, h = 960; g.fillStyle = "#0d1016"; g.fillRect(0, 0, w, h);
+        if (kind === "terminal") {
+          g.fillStyle = "rgba(238,241,246,0.45)"; g.font = fontJ(500, 22); g.fillText("~/shichi.ai", 34, 230); g.fillStyle = "#eef1f6"; g.font = fontJ(700, 30); g.fillText("$ claude", 34, 296);
+          const p = "make a cool motion video", n = Math.floor(clamp((t - 11.45) / 1.3, 0, 1) * p.length); g.font = fontJ(700, 34); g.fillText("> " + p.slice(0, n), 34, 362);
+          if (Math.floor(t * 2.4) % 2 === 0) { const x = 34 + g.measureText("> " + p.slice(0, n)).width + 4; g.fillRect(x, 334, 16, 34); }
+        } else if (kind === "gum" && IMG.final.complete) g.drawImage(IMG.final, 0, 0, w, h);
+        else if (kind === "skills") { g.fillStyle = "#eef1f6"; g.font = fontM(800, 52); g.fillText("Claude", 40, 200); g.fillStyle = "rgba(238,241,246,0.6)"; g.font = fontM(600, 34); g.fillText("+ skills loaded", 40, 250);
+          SKILLS.forEach(([n], i) => { const k = seg(t, 20.5 + i * 0.75, 20.8 + i * 0.75); if (k <= 0) return; g.globalAlpha = k; g.fillStyle = "#1d212b"; rrect(g, 40, 300 + i * 92, 460, 72, 12); g.fill(); g.fillStyle = "#00E5FF"; g.fillRect(40, 300 + i * 92, 8, 72);
+            g.fillStyle = "#eef1f6"; g.font = fontJ(700, 32); g.fillText(n, 66, 346 + i * 92); g.globalAlpha = 1; }); }
+        else if (kind === "repos") { const R = [["win4r/video-director", "MIT"], ["heydamir/unslop", "CC BY 4.0"], ["heygen-com/hyperframes", "Apache 2.0"], ["Tejashmakwana/motionmaxxing", "Apache 2.0"]];
+          g.fillStyle = "#eef1f6"; g.font = fontM(800, 46); g.fillText("Open source", 40, 190); g.fillStyle = "rgba(238,241,246,0.6)"; g.font = fontM(600, 30); g.fillText("on GitHub, free to use", 40, 236);
+          R.forEach(([n, l], i) => { const k = seg(t, C.github - 0.6 + i * 0.25, C.github - 0.3 + i * 0.25); if (k <= 0) return; g.globalAlpha = k; g.fillStyle = "#1d212b"; rrect(g, 30, 290 + i * 120, 480, 100, 12); g.fill();
+            g.fillStyle = "#eef1f6"; g.font = fontJ(700, n.length > 22 ? 22 : 26); g.fillText(n, 50, 334 + i * 120); g.fillStyle = "#00E5FF"; g.font = fontJ(700, 22); g.fillText(l, 50, 370 + i * 120); g.globalAlpha = 1; }); }
+        else if (kind === "frame") { const k = seg(t, C.most, C.most + 1.2); g.fillStyle = "#13161d"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(0,229,255,0.22)"; g.fillRect(0, h * (1 - 0.75 * k), w, h * 0.75 * k);
+          g.fillStyle = "#eef1f6"; g.font = fontM(800, 52); g.fillText("the system", 40, 430); g.fillStyle = "rgba(238,241,246,0.6)"; g.font = fontM(600, 28); g.fillText("plans · strips · renders · checks", 40, 476); }
+        else if (kind === "cta" && IMG.final.complete) g.drawImage(IMG.final, 0, 0, w, h);
+        scrTex.needsUpdate = true;
+      }
+
+      /* ================= 2D effects layer: slams, flashes, slop, counter, pages, notes, renders ================= */
+      const fx = $("fx"), fg = fx.getContext("2d");
+      const wordsOf = (i) => LINES[i].words;
+      function slamWords(i, t, y, size, opt = {}) {   // a line's words appear on their spoken times, centred lines, wrapped
+        let ws = wordsOf(i).filter((w) => t >= w.s - 0.04); const maxW = 860; if (!ws.length) return;
+        { let cut = 0; ws.forEach((w, j) => { if (/[.?!]$/.test(w.w) && j < ws.length - 1) cut = j + 1; }); ws = ws.slice(cut); }   // only the sentence being spoken
+        fg.font = fontM(900, size); fg.textAlign = "center"; const rows = [[]];
+        ws.forEach((w) => { const cur = rows[rows.length - 1]; const test = [...cur, w].map((x) => x.w).join(" "); if (cur.length && fg.measureText(test).width > maxW) rows.push([w]); else cur.push(w); });
+        rows.forEach((row, ri) => { const yy = y + ri * size * 1.08; const line = row.map((x) => x.w).join(" "); const last = row[row.length - 1], k = expoOut((t - last.s + 0.04) / 0.16);
+          fg.save(); fg.translate(540, yy); const s = ri === rows.length - 1 ? 1.12 - 0.12 * k : 1; fg.scale(s, s); fg.fillStyle = opt.color || "#eef1f6"; fg.fillText(line, 0, 0); fg.restore(); });
+        fg.textAlign = "left";
+      }
+      function ink(col = "#0a0d14") { fg.fillStyle = col; fg.fillRect(0, 0, 1080, 1920); }
+      function pill(txt, x, y, size, op = 1) { fg.globalAlpha = op; fg.font = fontM(800, size); const w = fg.measureText(txt).width + 64, h = size * 1.35; fg.fillStyle = "rgba(19,22,29,0.94)"; rrect(fg, x - w / 2, y - h / 2, w, h, 22); fg.fill();
+        fg.strokeStyle = "rgba(232,236,245,0.08)"; fg.lineWidth = 2; fg.stroke(); fg.fillStyle = "#eef1f6"; fg.textAlign = "center"; fg.fillText(txt, x, y + size * 0.35); fg.textAlign = "left"; fg.globalAlpha = 1; }
+      const R9 = rng(9), SPARK = Array.from({ length: 22 }, () => [R9() * 1080, R9() * 1920, R9() * 6.28, 10 + R9() * 18]);
+      function star(x, y, s) { fg.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? s * 0.25 : s; fg.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } fg.closePath(); fg.fill(); }
+      function drawSlop(t) {   // the AI-slop specimen (the only place these tells are allowed)
+        const gr = fg.createLinearGradient(0, 0, 1080, 1920); gr.addColorStop(0, "#6d28d9"); gr.addColorStop(0.55, "#c026d3"); gr.addColorStop(1, "#ec4899"); fg.fillStyle = gr; fg.fillRect(0, 0, 1080, 1920);
+        const b = fg.createRadialGradient(760 + 50 * Math.sin(t * 1.7), 620, 0, 760, 620, 520); b.addColorStop(0, "rgba(255,230,255,0.85)"); b.addColorStop(1, "rgba(255,230,255,0)"); fg.fillStyle = b; fg.fillRect(0, 0, 1080, 1920);
+        fg.textAlign = "center"; fg.font = fontM(900, 170); const tg = fg.createLinearGradient(0, 640, 0, 980); tg.addColorStop(0, "#fff7ae"); tg.addColorStop(1, "#ff7ad9"); fg.fillStyle = tg; fg.shadowColor = "rgba(255,170,255,0.9)"; fg.shadowBlur = 50;
+        fg.fillText("AMAZING", 540, 820); fg.fillText("VIDEO", 540, 990); fg.shadowBlur = 0;
+        [["✨ NEW", 300, 1200, -0.12], ["🚀 FAST", 760, 1290, 0.1], ["🔥 VIRAL", 420, 1400, -0.05]].forEach(([txt, x, y, r], i) => { fg.save(); fg.translate(x, y); fg.rotate(r); const p = 1 + 0.06 * Math.sin(t * 6 + i); fg.scale(p, p);
+          fg.fillStyle = "rgba(255,255,255,0.22)"; rrect(fg, -170, -56, 340, 112, 56); fg.fill(); fg.strokeStyle = "rgba(255,255,255,0.85)"; fg.lineWidth = 5; fg.stroke(); fg.fillStyle = "#fff"; fg.font = fontM(800, 56); fg.fillText(txt, 0, 20); fg.restore(); });
+        fg.fillStyle = "#fff"; SPARK.forEach(([x, y, ph, s]) => { const a = Math.max(0, Math.sin(t * 3 + ph)); if (a < 0.02) return; fg.globalAlpha = a; star(x, y, s); }); fg.globalAlpha = 1; fg.textAlign = "left";
+        const k = t >= C.slop - 0.05 ? backOut((t - C.slop + 0.05) / 0.25, 2.2) : 0;   // "AI slop" stamp on the word
+        if (k > 0) { fg.save(); fg.translate(540, 560); fg.rotate(-0.08); fg.scale(1.6 - 0.6 * k, 1.6 - 0.6 * k); fg.fillStyle = "rgba(10,13,20,0.92)"; rrect(fg, -330, -90, 660, 180, 26); fg.fill(); fg.strokeStyle = "#eef1f6"; fg.lineWidth = 8; fg.stroke();
+          fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 120); fg.textAlign = "center"; fg.fillText("AI slop", 0, 42); fg.restore(); fg.textAlign = "left"; }
+      }
+      function drawCounter(t) {
+        ink(); const k = clamp((t - (C.stars + 0.1)) / 1.5, 0, 1), val = Math.round(23573 * (1 - Math.pow(1 - k, 3)));
+        fg.textAlign = "center"; fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 210); fg.fillText(val.toLocaleString("en-US"), 540, 1000);
+        if (t >= C.starsEnd) { const a = seg(t, C.starsEnd, C.starsEnd + 0.25); fg.globalAlpha = a; fg.font = fontM(700, 56); fg.fillStyle = "rgba(238,241,246,0.7)"; fg.fillText("GitHub stars · heydamir/unslop", 540, 1110);
+          fg.font = fontM(600, 36); fg.fillText("checked 30 Nov 2026", 540, 1176); fg.globalAlpha = 1; }
+        fg.font = fontM(900, 120); fg.fillStyle = "#00E5FF"; fg.fillText("★", 540, 760); fg.textAlign = "left";
+      }
+      const RULES = ["Plan before spending credits", "Hook readable by 3 s", "Every fact carries a source", "No sources on screen", "Strip the AI look", "Measure every render"];
+      function drawPages(t, a) { ink(); RULES.forEach((r, i) => { const k = expoOut((t - a - i * 0.28) / 0.3); if (k <= 0) return; const y = 420 + i * 170, x = 540 + (1 - k) * 700;
+          fg.fillStyle = "#eef1f6"; rrect(fg, x - 400, y, 800, 140, 16); fg.fill(); fg.fillStyle = "#0a0d14"; fg.font = fontM(800, 48); fg.fillText(r, x - 360, y + 86); fg.fillStyle = "#00E5FF"; fg.fillRect(x - 400, y, 10, 140); }); }
+      function noteCard(txt, t, at, x, y, rot, size = 74) { const k = t >= at ? backOut((t - at) / 0.22, 2) : 0; if (k <= 0) return; fg.save(); fg.translate(x, y); fg.rotate(rot); const s = 1.4 - 0.4 * k; fg.scale(s, s);
+        fg.font = fontM(900, size); const w = Math.min(880, fg.measureText(txt).width + 80); fg.fillStyle = "#f4efe2"; rrect(fg, -w / 2, -size, w, size * 2, 10); fg.fill(); fg.fillStyle = "#0a0d14"; fg.textAlign = "center"; fg.fillText(txt, 0, size * 0.35); fg.restore(); fg.textAlign = "left"; }
+      function drawRenders(t, a) { ink(); const labels = [["v1", "draft 1"], ["v2", "draft 2"], ["final", "final"]];
+        labels.forEach(([n, lb], i) => { const k = expoOut((t - C.renders + 0.2 - i * 0.18) / 0.35); if (k <= 0) return; const x = 70 + i * 320, y = 380 + (1 - k) * 200; fg.globalAlpha = k;
+          if (IMG[n].complete) fg.drawImage(IMG[n], x, y, 300, 533); fg.strokeStyle = "rgba(232,236,245,0.2)"; fg.lineWidth = 2; fg.strokeRect(x, y, 300, 533);
+          fg.fillStyle = "#eef1f6"; fg.font = fontM(800, 40); fg.textAlign = "center"; fg.fillText(lb, x + 150, y + 600); fg.textAlign = "left"; fg.globalAlpha = 1; });
+        if (t < C.renders - 0.2) { fg.textAlign = "center"; fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 96); fg.fillText("This gum video", 540, 860); fg.textAlign = "left"; }
+        noteCard("Chewing gum, not gun", t, C.n1, 540, 1120, -0.05, 64); noteCard("Quieter whoosh", t, C.n2, 470, 1250, 0.04, 64); noteCard("Timeline up 80 px", t, C.n3, 600, 1370, -0.03, 64); }
+
+      /* ================= camera presets per stage shot ================= */
+      const CAMS = {
+        alone: [[0.05, 1.6, 6.4], [0.05, 1.6, 0], [0.0, 1.62, 6.0], [0.1, 1.62, 0]],
+        quill: [[-0.6, 1.2, 5.6], [0.5, 2.3, 0], [-0.5, 1.3, 5.8], [0.45, 2.1, 0]],
+        cards: [[0.1, 1.5, 5.2], [0.1, 1.4, 1.2], [0.0, 1.48, 5.0], [0.1, 1.4, 1.2]],
+        cardsClose: [[0.3, 1.5, 4.5], [0.05, 1.42, 1.2], [0.2, 1.48, 4.2], [0.05, 1.42, 1.2]],
+        zap: [[0.5, 1.85, 5.6], [0.2, 1.8, 0], [0.35, 1.8, 5.2], [0.2, 1.8, 0]],
+        orbit: [[-1.6, 1.7, 5.4], [0.2, 1.6, 0], [1.6, 1.8, 5.4], [0.2, 1.6, 0]],
+        dive: [[0.2, 1.75, 6.0], [0.2, 1.75, 0], [0.2, 1.75, 0.55], [0.2, 1.75, 0]],
+        crew: [[-1.2, 1.9, 5.3], [0.4, 2.0, 0], [1.3, 1.6, 5.0], [0.4, 1.9, 0]],
+        dark: [[-0.3, 1.2, 4.2], [-0.6, 0.9, 0.9], [-0.25, 1.15, 3.9], [-0.6, 0.9, 0.9]],
+        frame: [[0.2, 1.7, 6.2], [0.2, 1.6, 0], [0.15, 1.5, 5.4], [0.2, 1.5, 0]],
+        cta: [[0.1, 1.55, 7.4], [0.1, 1.5, 0], [0.05, 1.55, 7.2], [0.1, 1.5, 0]],
+        recursion: [[0.2, 1.78, 3.2], [0.2, 1.78, 0], [0.2, 1.78, 2.6], [0.2, 1.78, 0]],
+        terminal: [[0.2, 1.75, 3.4], [0.2, 1.78, 0], [0.2, 1.75, 3.0], [0.2, 1.78, 0]],
+        repos: [[0.4, 1.75, 3.6], [0.2, 1.78, 0], [0.1, 1.75, 3.3], [0.2, 1.78, 0]],
+      };
+      const talkAt = (t) => { for (const l of LINES) for (const w of l.words) if (t >= w.s && t < w.e) return 0.35 + 0.45 * Math.abs(Math.sin((t - w.s) * 22)); return 0; };
+      const _v = new THREE.Vector3(); const proj = (p) => { _v.copy(p).project(camera); return [(_v.x + 1) / 2 * 1080, (1 - _v.y) / 2 * 1920]; };
+
+      function stage(param, t, a, b) {
+        const u = clamp((t - a) / (b - a), 0, 1), P = CAMS[param] || CAMS.alone, k = param === "orbit" || param === "crew" ? u : smooth(u);
+        const cp = lerp3(P[0], P[2], k), cl = lerp3(P[1], P[3], k);
+        if (param === "orbit" || param === "crew") { const ang = lerp(-0.6, 0.6, u), R = 5.4; cp[0] = 0.2 + Math.sin(ang) * R; cp[2] = Math.cos(ang) * R; }
+        camera.position.set(...cp); camera.lookAt(...cl); camera.updateMatrixWorld();
+        // lights: dark beat for "what the video doesn't show you"
+        const dark = param === "dark"; key.intensity = dark ? 30 : 55; hemi.intensity = dark ? 0.15 : 0.65; shafts.forEach((m) => (m.material.opacity = dark ? 0.04 : 0.15));
+        // Dev
+        let pose = "idle", expr = "neutral";
+        if (param === "alone") { pose = "shrug"; expr = "unimpressed"; } else if (param === "quill") { pose = "point"; expr = "hopeful"; } else if (param === "dark") { pose = "chinThink"; expr = "curious"; }
+        else if (param === "frame") { pose = t >= C.you ? (t >= C.topic ? "cheer" : "handsHips") : "amazed"; expr = "happy"; } else if (param === "cta") { pose = t < C.c1 ? "wave" : "thumbBack"; expr = "happy"; } else if (param === "terminal") { pose = "typing"; }
+        dev.pose(pose); dev.face({ expr, talk: talkAt(t), blink: (t % 3.1) < 0.12 ? 1 : 0, t });
+        const devX = param === "frame" ? lerp(-0.62, 0.2, seg(t, C.you, C.you + 0.8)) : -0.62, devZ = param === "frame" ? lerp(0.9, 1.0, seg(t, C.you, C.you + 0.8)) : 0.9;
+        dev.group.position.set(devX, 0, devZ); dev.group.rotation.y = param === "frame" ? lerp(0.38, 0, seg(t, C.you, C.you + 0.8)) : 0.38;
+        // Quill
+        const showQ = !["alone", "terminal", "dark"].includes(param); bot.group.visible = showQ;
+        let qp = [0.85, 2.45, 0.3], gesture = "none", gk = 0, mood = "proud";
+        if (param === "quill") { const sw = clamp((t - a) / 0.5, 0, 1); qp = [lerp(2.2, 0.85, backOut(sw, 1.2)), lerp(5.0, 2.45, backOut(sw, 1.2)), 0.3]; mood = "excited"; }
+        if (param === "crew") { const ang = t * 0.6; qp = [0.4 + 0.25 * Math.sin(ang), 2.2 + 0.08 * Math.sin(t * 1.7), 0.6 + 0.25 * Math.cos(ang)]; mood = "happy"; }
+        if (param === "cta") { qp = [1.02, 1.05, 0.55]; gesture = "point"; gk = 1; mood = "excited"; }
+        if (param === "zap" || param === "cards" || param === "cardsClose") { gesture = "point"; gk = 0.8; }
+        bot.group.position.set(...qp); bot.group.rotation.set(0, -0.35, 0); bot.face({ mood, blink: (t % 2.7) < 0.1 ? 1 : 0, talk: 0, t }); bot.update(t, gesture, gk);
+        armPivot.rotation.z = param === "quill" ? (t < C.four + 0.05 ? 0.55 : lerp(0, 0.06, bell(t, C.four + 0.05, C.four + 0.25))) : 0.06;
+        // the four cards
+        cards.forEach((m, i) => { m.visible = false; m.rotation.set(0, 0, 0); m.scale.setScalar(1); });
+        if (param === "cards" || param === "cardsClose") cards.forEach((m, i) => { const land = expoOut((t - 17.25 - i * 0.18) / 0.35); m.visible = land > 0; const tx = (i % 2 ? 0.36 : -0.3), ty = 1.62 - Math.floor(i / 2) * 0.26;
+          m.position.set(lerp(tx, tx, land), lerp(ty + 1.5, ty, land), 1.2); m.rotation.set(-0.08, 0, (1 - land) * (i % 2 ? 0.6 : -0.6)); });
+        if (param === "zap") cards.forEach((m, i) => { const z0 = 20.45 + i * 0.75, f = smooth((t - z0) / 0.35); m.visible = f < 1; const tx = (i % 2 ? 0.36 : -0.3), ty = 1.62 - Math.floor(i / 2) * 0.26;
+          m.position.set(lerp(tx, MON.x, f), lerp(ty, MON.y, f), lerp(1.2, 0.05, f)); m.scale.setScalar(1 - 0.85 * f); });
+        if (param === "orbit" || param === "crew") cards.forEach((m, i) => { m.visible = true; const ang = t * 0.7 + i * Math.PI / 2, R = param === "crew" ? 1.05 : 1.25, c = param === "crew" ? [0.4, 2.0, 0.6] : [0.2, 1.75, 0.6];
+          m.position.set(c[0] + Math.cos(ang) * R, c[1] + 0.25 * Math.sin(ang * 1.3), c[2] + Math.sin(ang) * R * 0.6); m.lookAt(camera.position); });
+        if (param === "frame") cards.forEach((m, i) => { const lock = expoOut((t - C.notesIn - i * 0.15) / 0.5); m.visible = true;   // the four files lock into a frame around the monitor
+          const tgt = [[MON.x - 0.6, MON.y + 0.6], [MON.x + 0.6, MON.y + 0.6], [MON.x - 0.6, MON.y - 0.55], [MON.x + 0.6, MON.y - 0.55]][i];
+          m.position.set(lerp(MON.x + (i % 2 ? 2 : -2), tgt[0], lock), lerp(MON.y + 1.5, tgt[1], lock), 0.15); m.rotation.set(0, 0, i % 2 ? -0.06 : 0.06); m.scale.setScalar(0.9); });
+        // monitor content
+        screenMat.map = scrTex;
+        if (param === "zap") drawMonitor("skills", t, a); else if (param === "frame") drawMonitor("frame", t, a); else if (param === "cta") drawMonitor("cta", t, a); else drawMonitor("gum", t, a);
+      }
+
+      /* ================= per frame ================= */
+      function renderAt(t) {
+        const [type, param, a, b] = shotAt(t);
+        const isStage = type === "stage" || type === "monitor";
+        fg.clearRect(0, 0, 1080, 1920);
+        $("gumA").style.opacity = type === "gum" && t < 2.7 ? 1 : 0; $("gumB").style.opacity = type === "gum" && t >= 43 ? 1 : 0;
+        $("gumA").style.transform = param === "punch" ? "scale(1.35)" : `scale(${(1.0 + 0.04 * seg(t, 0.53, 2.7)).toFixed(4)})`;
+        $("gumB").style.transform = `scale(${(1.08 + 0.12 * seg(t, 43, 49.43)).toFixed(4)})`;
+        if (isStage) {
+          if (type === "monitor") { stage(param, t, a, b); if (param === "terminal") drawMonitor("terminal", t, a); else if (param === "repos") drawMonitor("repos", t, a);
+            else if (param === "recursion") { // live feed: the stage from the wide camera, shown on the monitor itself
+              screen.visible = false; renderer.setRenderTarget(feed); cam2.updateMatrixWorld(); renderer.render(scene, cam2); renderer.setRenderTarget(null); screen.visible = true; screenMat.map = feed.texture; } }
+          else stage(param, t, a, b);
+          renderer.render(scene, camera);
+        } else { renderer.setRenderTarget(null); renderer.setClearColor(0x0a0d14, 1); renderer.clear(); }
+        // 2D layer
+        if (type === "flash") { fg.fillStyle = { white: "#f4f6fb", cyan: "#00E5FF", magenta: "#c026d3" }[param] || "#fff"; fg.fillRect(0, 0, 1080, 1920); }
+        else if (type === "slam") {
+          ink(param === "wrong" ? "#14070c" : "#0a0d14");
+          if (param === "wonder") { if (t < LINES[1].s - 0.05) slamWords(0, t, 800, 108); else slamWords(1, t, 960, 150); }
+          else if (param === "wrong") slamWords(2, t, 960, 150);
+          else if (param === "fix") slamWords(4, t, 980, 170);
+          else if (param === "guide") { if (t < LINES[14].s - 0.05) slamWords(13, t, 960, 130); else slamWords(14, t, 900, 120); }
+          else if (param === "first") slamWords(16, t, 900, 130);
+          else if (param === "specialists") slamWords(29, t, 820, 116);
+        }
+        else if (type === "slop") drawSlop(t);
+        else if (type === "counter") drawCounter(t);
+        else if (type === "title") { ink(); const k = expoOut((t - a) / 0.4); fg.save(); fg.translate(540, 960); fg.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); fg.globalAlpha = k;
+          fg.fillStyle = "#13161d"; rrect(fg, -380, -300, 760, 600, 28); fg.fill(); fg.fillStyle = "#00E5FF"; fg.fillRect(-380, -300, 760, 12); fg.fillStyle = "#eef1f6"; fg.textAlign = "center"; fg.font = fontM(900, 110); fg.fillText("The guide", 0, -40);
+          fg.font = fontM(600, 52); fg.fillStyle = "rgba(238,241,246,0.6)"; fg.fillText("4 skills · step by step", 0, 60); fg.restore(); fg.globalAlpha = 1; fg.textAlign = "left"; }
+        else if (type === "gum" && t >= 43) { if (t >= LINES[18].s) pill(t >= LINES[19].s ? "It never could" : "A prompt can't direct anything", 540, 520, 54); }
+        else if (type === "pages") drawPages(t, a);
+        else if (type === "notes") { ink("#0d1016"); if (param === "board") { slamWords(31, t, 860, 96); } else noteCard({ draft: "Each draft", check: "Each check", redo: "Each redo" }[param], t, a, 540, 960, param === "check" ? 0.04 : -0.04, 110); }
+        else if (type === "renders") drawRenders(t, a);
+        else if (type === "end") { fg.fillStyle = "#000"; fg.fillRect(0, 0, 1080, 1920); }
+        // stage overlays on the beat words
+        if (type === "stage" && param === "quill") pill("Four directors", 540, 360, 84, seg(t, C.four, C.four + 0.12));
+        if (type === "stage" && param === "zap" && t >= C.same) pill("Same Claude. Better direction", 540, 340, 60, seg(t, C.same, C.same + 0.15));
+        if (type === "stage" && param === "orbit") pill("The skills cost nothing", 540, 340, 64, seg(t, LINES[11].s + 0.8, LINES[11].s + 1.0));
+        if (type === "stage" && param === "crew") {
+          if (t >= C.check && t < C.kb) pill("A checklist Claude must pass", 540, 340, 60, seg(t, C.check, C.check + 0.15));
+          if (t >= C.kb && t < C.roles1) { fg.textAlign = "center"; fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 200); fg.globalAlpha = seg(t, C.kb, C.kb + 0.15); fg.fillText("~100 KB", 540, 1260); fg.globalAlpha = 1; fg.textAlign = "left"; }
+          const roles = [...wordsOf(27), ...wordsOf(28)].map((w) => [w.w.replace(/[.,]/g, ""), w.s]).filter(([w]) => !["and", "the"].includes(w.toLowerCase()));
+          roles.forEach(([w, s], i) => { const k = expoOut((t - s + 0.03) / 0.2); if (k <= 0 || t >= C.spec) return; fg.globalAlpha = k; fg.fillStyle = "rgba(19,22,29,0.94)"; const col = i % 2, row = Math.floor(i / 2), x = 140 + col * 420, y = 950 + row * 96;
+            rrect(fg, x, y, 380, 76, 14); fg.fill(); fg.fillStyle = "#00E5FF"; fg.fillRect(x, y, 8, 76); fg.fillStyle = "#eef1f6"; fg.font = fontM(800, 44); fg.fillText(w, x + 30, y + 54); fg.globalAlpha = 1; }); }
+        if (type === "stage" && param === "dark") pill("What the video doesn't show", 540, 360, 60, seg(t, a, a + 0.2));
+        if (type === "stage" && param === "frame") { if (t >= C.system && t < C.you) pill("The skills are the system", 540, 340, 64, seg(t, C.system, C.system + 0.15));
+          if (t >= C.you && t < C.topic) pill("The rest is you", 540, 340, 84, seg(t, C.you, C.you + 0.15));
+          if (t >= C.topic) ["Your topic", "Your eye", "Your feedback"].forEach((s, i) => { const w = wordsOf(41).filter((x) => /topic|eye|feedback/i.test(x.w))[i]; if (w && t >= w.s - 0.03) pill(s, 540, 320 + i * 120, 60, seg(t, w.s - 0.03, w.s + 0.1)); }); }
+        if (type === "stage" && param === "cta" && t < C.c1 + 0.2) pill("They solved the hard part", 540, 360, 60, seg(t, a, a + 0.2) * (1 - seg(t, C.c1 - 0.1, C.c1 + 0.2)));
+        // hook pill (frame 0 → 2.65 s, hidden during flash frames)
+        $("hook").style.opacity = t < 2.65 && type === "gum" ? 1 : 0;
+        // closing comment box
+        const cb = $("cbox"), cOn = type === "stage" && param === "cta" ? seg(t, C.c1 - 0.1, C.c1 + 0.25) : 0; cb.style.opacity = cOn;
+        const typeWord = (word, at) => Math.floor(clamp((t - at) / 0.55, 0, 1) * word.length);
+        let txt = "", caretOn = false, sendOn = false;
+        if (t >= C.c2word - 0.05 && t < C.c2word + 0.75) { const n = typeWord("TUTORIAL", C.c2word); txt = "TUTORIAL".slice(0, n); caretOn = true; sendOn = n === 8; }
+        else if (t >= C.c1word - 0.05 && t < C.c1word + 0.75) { const n = typeWord("DIRECTOR", C.c1word); txt = "DIRECTOR".slice(0, n); caretOn = true; sendOn = n === 8; }
+        const te = $("cbText"); if (txt) { te.className = "txt"; te.innerHTML = txt + (caretOn ? '<span class="caret"></span>' : ""); } else { te.className = "txt ph"; te.innerHTML = "Add comment…"; }
+        $("cbSend").className = "send" + (sendOn ? " on" : "");
+        const p1 = seg(t, C.c1word + 0.75, C.c1word + 1.0), p2 = seg(t, C.c2word + 0.75, C.c2word + 1.0); $("post1").style.height = (96 * p1).toFixed(1) + "px"; $("post2").style.height = (96 * p2).toFixed(1) + "px";
+        $("cbFoot").style.height = (48 * seg(t, C.desc, C.desc + 0.3)).toFixed(1) + "px";
+        // captions: on picture shots only (slams already are the words)
+        const capOK = ["gum", "stage", "monitor", "pages"].includes(type) && !(type === "gum" && t < 2.7);
+        let li = 0; while (li < LINES.length - 1 && t >= LINES[li + 1].s - 0.05) li++;
+        const L = LINES[li], on = capOK && t >= L.s - 0.03 && t < L.e + 0.1; $("cap").style.opacity = on ? 1 : 0;
+        if (on) { const ws = L.words, chunks = [[]];
+          ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n2, i) => n2 + ws[i].w.length + 1, 0); if (cur.length && len + w.w.length > 18) { chunks.push([]); cur = chunks[chunks.length - 1]; } cur.push(j); if (/[.,!?:]$/.test(w.w) || cur.length >= 3) chunks.push([]); });
+          let act = ws.findIndex((w) => t < w.e); if (act < 0) act = ws.length - 1; const ch = chunks.find((c) => c.includes(act)) || chunks[0], show = (w) => w.replace(/^(DIRECTOR|TUTORIAL)/, '"$1"');
+          $("cap").innerHTML = '<span class="ch">' + ch.map((j) => `<span class="${j === act && t >= ws[j].s ? "on" : ""}">${show(ws[j].w)}</span>`).join(" ") + "</span>"; }
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      const root = window.__timelines["director-cut"];
+      root.eventCallback("onUpdate", () => renderAt(root.time()));
+      document.fonts.ready.then(() => renderAt(root.time() || 0));
+      Promise.all(Object.values(IMG).map((im) => im.decode().catch(() => {}))).then(() => renderAt(root.time() || 0));
+      renderAt(window.__hfThreeTime || root.time() || 0);
+    </script>
+  </body>
+</html>

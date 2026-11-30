@@ -1,48 +1,186 @@
 [
- ["will", "[excited] I made this chewing gum video with Claude. You're wondering one thing."],
- ["will", "What's the prompt?"],
- ["will", "Wrong question. Claude didn't make this alone. Not even close."],
- ["will", "Type make a cool motion video, and Claude hands you slop."],
- ["will", "The fix?"],
- ["will", "Four directors."],
- ["will", "Four free skill files, each written by a different person,"],
- ["will", "loaded straight into Claude."],
- ["will", "Same Claude. Better direction."],
- ["will", "This exact video, the one playing now?"],
- ["will", "Built with those same four skills, which means"],
- ["will", "you can build at this level, and the skills cost nothing."],
- ["will", "One has twenty-three thousand GitHub stars."],
- ["will", "And this breakdown?"],
- ["will", "It's your step-by-step guide."],
- ["will", "Let's open it."],
- ["will", "But first, one thing nobody puts in the tutorial,"],
- ["will", "because skip it, and none of this will work."],
- ["will", "A prompt can't direct anything."],
- ["will", "It never could."],
- ["will", "And no, I'm not selling you a course."],
- ["will", "Every skill here is open source, on GitHub, right now."],
- ["will", "What you get is better: the rules themselves."],
- ["will", "And each file is more than instructions."],
- ["will", "It's a checklist Claude must pass before I see a frame."],
- ["will", "About one hundred kilobytes that teach Claude"],
- ["will", "to plan, design and check like a crew."],
- ["will", "Treatment, timeline, facts, look,"],
- ["will", "captions, voice, sound, and the final measure."],
- ["will", "Not one prompt. Four specialists in four small files."],
- ["will", "Here's what the video doesn't show you."],
- ["will", "Every note I gave Claude made it better."],
- ["will", "Each draft, each check, each redo."],
- ["will", "This gum video alone? Three renders."],
- ["will", "Chewing gum, not gun."],
- ["will", "Quieter whip-pan whoosh."],
- ["will", "Move the timeline up eighty pixels."],
- ["will", "Now those notes live inside the skills."],
- ["will", "The skills are the system."],
- ["will", "They handle most of the video."],
- ["will", "The rest is you."],
- ["will", "Your topic. Your eye. Your feedback."],
- ["will", "Four authors already solved the hard part for you."],
- ["will", "Comment DIRECTOR for the links."],
- ["will", "Comment TUTORIAL, and I'll make part two next."],
- ["will", "Or read the description."]
+ [
+  "will",
+  "[excited] I made this chewing gum video with Claude. You're wondering one thing."
+ ],
+ [
+  "will",
+  "What's the prompt?"
+ ],
+ [
+  "will",
+  "Wrong question. Claude didn't make this alone. Not even close."
+ ],
+ [
+  "will",
+  "Type make a cool motion video, and Claude hands you slop."
+ ],
+ [
+  "will",
+  "The fix?"
+ ],
+ [
+  "will",
+  "Four directors."
+ ],
+ [
+  "will",
+  "Four free skill files, each written by a different person,"
+ ],
+ [
+  "will",
+  "loaded straight into Claude."
+ ],
+ [
+  "will",
+  "Same Claude. Better direction."
+ ],
+ [
+  "will",
+  "This exact video, the one playing now?"
+ ],
+ [
+  "will",
+  "Built with those same four skills, which means"
+ ],
+ [
+  "will",
+  "you can build at this level, and the skills cost nothing."
+ ],
+ [
+  "will",
+  "One has twenty-three thousand GitHub stars."
+ ],
+ [
+  "will",
+  "And this breakdown?"
+ ],
+ [
+  "will",
+  "It's your step-by-step guide."
+ ],
+ [
+  "will",
+  "Let's open it."
+ ],
+ [
+  "will",
+  "But first, one thing nobody puts in the tutorial,"
+ ],
+ [
+  "will",
+  "because skip it, and none of this will work."
+ ],
+ [
+  "will",
+  "A prompt can't direct anything."
+ ],
+ [
+  "will",
+  "It never could."
+ ],
+ [
+  "will",
+  "And no, I'm not selling you a course."
+ ],
+ [
+  "will",
+  "Every skill here is open source, on GitHub, right now."
+ ],
+ [
+  "will",
+  "What you get is better: the rules themselves."
+ ],
+ [
+  "will",
+  "And each file is more than instructions."
+ ],
+ [
+  "will",
+  "It's a checklist Claude must pass before I see a frame."
+ ],
+ [
+  "will",
+  "About one hundred kilobytes that teach Claude"
+ ],
+ [
+  "will",
+  "to plan, design and check like a crew."
+ ],
+ [
+  "will",
+  "Treatment, timeline, facts, look,"
+ ],
+ [
+  "will",
+  "captions, voice, sound, and the final measure."
+ ],
+ [
+  "will",
+  "Not one prompt. Four specialists in four small files."
+ ],
+ [
+  "will",
+  "Here's what the video doesn't show you."
+ ],
+ [
+  "will",
+  "Every note I gave Claude made it better."
+ ],
+ [
+  "will",
+  "Each draft, each check, each redo."
+ ],
+ [
+  "will",
+  "This gum video alone? Three renders."
+ ],
+ [
+  "will",
+  "Chewing gum, not gun."
+ ],
+ [
+  "will",
+  "Quieter whoosh."
+ ],
+ [
+  "will",
+  "Move the timeline up eighty pixels."
+ ],
+ [
+  "will",
+  "Now those notes live inside the skills."
+ ],
+ [
+  "will",
+  "The skills are the system."
+ ],
+ [
+  "will",
+  "They handle most of the video."
+ ],
+ [
+  "will",
+  "The rest is you."
+ ],
+ [
+  "will",
+  "Your topic. Your eye. Your feedback."
+ ],
+ [
+  "will",
+  "Four authors already solved the hard part for you."
+ ],
+ [
+  "will",
+  "Comment DIRECTOR for the links."
+ ],
+ [
+  "will",
+  "Comment TUTORIAL, and I'll make part two next."
+ ],
+ [
+  "will",
+  "Or read the description."
+ ]
 ]

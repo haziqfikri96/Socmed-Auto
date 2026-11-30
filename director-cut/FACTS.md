@@ -11,7 +11,7 @@
 | 7 | "About one hundred kilobytes" | the four SKILL.md files total 100,825 bytes (`wc -c`) | 30 Nov 2026 |
 | 8 | "Treatment, timeline, facts, look, captions, voice, sound, final measure" | our CLAUDE.md "Directing and QA workflow" steps | 30 Nov 2026 |
 | 9 | "This gum video alone? Three renders." | gum-myth: draft 1 (pastel), draft 2 (cinematic), final master | session log, Nov 2026 |
-| 10 | "Chewing gum, not gun." / "Quieter whip-pan whoosh." / "Move the timeline up eighty pixels." | real user notes: director-skills v2, mpemba-effect polish, onion-bts polish | session log, Nov 2026 |
+| 10 | "Chewing gum, not gun." / "Quieter whoosh." / "Move the timeline up eighty pixels." | real user notes: director-skills v2, mpemba-effect polish, onion-bts polish | session log, Nov 2026 |
 
 ## Not claimed
 - Any number from the reference (500 users, 75 %, six versions, 50 KB).
