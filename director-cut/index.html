@@ -247,7 +247,7 @@
           const passAt = base !== null ? base + 0.06 * i : C.items[i], passed = t >= passAt, pk = passed ? backOut((t - passAt) / 0.2, 2) : 0;
           if (passed) { bg.save(); bg.translate(860, y + 48); bg.scale(0.8 + 0.2 * pk, 0.8 + 0.2 * pk); rr(bg, -84, -24, 168, 48, 24); bg.fillStyle = COL.passBg; bg.fill(); bg.strokeStyle = COL.pass; bg.lineWidth = 2; bg.stroke(); txt(bg, "✓ PASS", 0, 9, FM(800, 26), "#7ee787", "center"); bg.restore(); }
           else { rr(bg, 776, y + 24, 168, 48, 24); bg.fillStyle = COL.s2; bg.fill(); txt(bg, "pending", 860, y + 56, FM(600, 24), COL.muted, "center"); } bg.globalAlpha = 1; });
-        if (t >= C.spec && t < C.notShow) { const k = expoOut((t - C.spec) / 0.3); bg.globalAlpha = k; chip(bg, "8 / 8 pass", 130, 1300 - 44, { font: FM(800, 28), h: 52, fill: COL.passBg, stroke: COL.pass, color: "#7ee787", dy: 10 }); bg.globalAlpha = 1; }
+        if (t >= C.spec && t < C.notShow) { const k = expoOut((t - C.spec) / 0.3); bg.globalAlpha = k; chip(bg, "8 / 8 pass", 950, 340, { align: "right", font: FM(800, 24), h: 44, fill: COL.passBg, stroke: COL.pass, color: "#7ee787" }); bg.globalAlpha = 1; }
       }
       function sDrafts(t, a) {
         backdrop(bg); txt(bg, "This gum video · 3 renders", 90, 270, FM(800, 48));
@@ -281,7 +281,7 @@
       function renderAt(t) {
         const [name, a, b, tr] = sceneAt(t);
         // scene-in transition: a crisp scale-morph or a whip-pan with motion smear (no wipes, no stripes)
-        const k = expoOut((t - a) / 0.32), s = tr === "scale" ? lerp(1.07, 1, k) : 1, dx = tr === "whip" ? lerp(300, 0, k) : 0;
+        const k = expoOut((t - a) / 0.32), push = 1 + 0.035 * clamp((t - a) / Math.max(1, b - a), 0, 1), s = (tr === "scale" ? lerp(1.07, 1, k) : 1) * push, dx = tr === "whip" ? lerp(300, 0, k) : 0;   // slow push: no frozen holds
         [bg, fx].forEach((g) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); g.setTransform(s, 0, 0, s, 540 * (1 - s) + dx, 960 * (1 - s)); });
         host.el.style.display = "none"; bot.group.visible = false;
         DRAW[name](t, a, b);

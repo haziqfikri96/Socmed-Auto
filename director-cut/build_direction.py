@@ -71,7 +71,7 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "silences": [],
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
       "texts": [{"id": "hook", "text": "Stop asking for the prompt", "from": 0.2, "to": 3.8, "role": "hook", "px": 88, "box": [150, 350, 780, 192]},
-                {"id": "slop", "text": "AI slop", "from": r(cues["slop"] + 0.3), "to": r(scenes[2][0] - 0.05), "role": "term", "px": 64},
+                {"id": "slop", "text": "AI slop", "from": r(cues["slop"] + 0.3), "to": r(scenes[2][0] - 0.05), "role": "term", "px": 64, "box": [588, 858, 264, 76]},
                 {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": r(S(43) + 0.4), "to": DUR - 0.3, "role": "cta", "px": 56, "box": [142, 266, 610, 68]}],
       "terms": ["slop", "director", "skill"]}
 (HERE / "timeline.json").write_text(json.dumps(tl, indent=1))
