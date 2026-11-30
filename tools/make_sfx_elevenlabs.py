@@ -75,6 +75,8 @@ FOLEY = {
     # Quill hero moves
     "qs_jet_whoosh": (0.8, "Small jetpack thruster whoosh, a quick burst of compressed air rushing past, clean and airy, no metallic ring, dry, no reverb, one-shot"),
     "qs_laser_zap": (0.6, "Short bright laser zap, a quick electric energy blast with a crisp crackle, punchy and clean, dry, no reverb tail, one-shot"),
+    # director-skills
+    "ds_clapper": (0.5, "Wooden film clapperboard snapping shut, a sharp crisp wooden clack with a tight hinge snap, dry close-mic studio foley, crisp transient, no reverb, one-shot"),
     # gum myth explainer
     "gm_gulp_drop": (0.6, "Single wet cartoon throat gulp, a soft rubbery gum blob swallowed with a quick downward plop, dry close-mic foley, no reverb, one-shot"),
     "gm_acid_splash": (0.7, "Small thick liquid splash, a soft blob dropping into a bubbling pool with a short gloopy plunk, dry close-mic foley, no reverb, one-shot"),

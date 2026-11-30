@@ -62,6 +62,13 @@
     "prompt_influence": 0.7,
     "lufs": -16
   },
+  "ds_clapper": {
+    "seconds": 0.5,
+    "prompt": "Wooden film clapperboard snapping shut, a sharp crisp wooden clack with a tight hinge snap, dry close-mic studio foley, crisp transient, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
   "gm_gulp_drop": {
     "seconds": 0.6,
     "prompt": "Single wet cartoon throat gulp, a soft rubbery gum blob swallowed with a quick downward plop, dry close-mic foley, no reverb, one-shot",
