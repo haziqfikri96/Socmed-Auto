@@ -178,7 +178,7 @@
       const fx = $("fx"), fg = fx.getContext("2d");
       const wordsOf = (i) => LINES[i].words;
       function slamWords(i, t, y, size, opt = {}) {   // a line's words appear on their spoken times, centred lines, wrapped
-        let ws = wordsOf(i).filter((w) => t >= w.s - 0.04); const maxW = 860; if (!ws.length) return;
+        let ws = wordsOf(i).filter((w) => t >= w.s - 0.04); const maxW = 860; if (!ws.length) ws = wordsOf(i).slice(0, 1);   // the first word is up from the cut
         { let cut = 0; ws.forEach((w, j) => { if (/[.?!]$/.test(w.w) && j < ws.length - 1) cut = j + 1; }); ws = ws.slice(cut); }   // only the sentence being spoken
         fg.font = fontM(900, size); fg.textAlign = "center"; const rows = [[]];
         ws.forEach((w) => { const cur = rows[rows.length - 1]; const test = [...cur, w].map((x) => x.w).join(" "); if (cur.length && fg.measureText(test).width > maxW) rows.push([w]); else cur.push(w); });
@@ -249,6 +249,7 @@
         if (param === "orbit" || param === "crew") { const ang = lerp(-0.6, 0.6, u), R = 5.4; cp[0] = 0.2 + Math.sin(ang) * R; cp[2] = Math.cos(ang) * R; }
         camera.position.set(...cp); camera.lookAt(...cl); camera.updateMatrixWorld();
         // lights: dark beat for "what the video doesn't show you"
+        renderer.toneMappingExposure = { cards: 1.7, cardsClose: 0.62, zap: 1.05 }[param] || 1.05;   // neighbouring stage shots read as distinct shots
         const dark = param === "dark"; key.intensity = dark ? 30 : 55; hemi.intensity = dark ? 0.15 : 0.65; shafts.forEach((m) => (m.material.opacity = dark ? 0.04 : 0.15));
         // Dev
         let pose = "idle", expr = "neutral";
@@ -287,7 +288,7 @@
         const [type, param, a, b] = shotAt(t);
         const isStage = type === "stage" || type === "monitor";
         fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, 1080, 1920);
-        if (!["stage", "monitor", "gum", "flash"].includes(type)) { const sc = 1 + 0.045 * clamp((t - a) / Math.max(0.5, b - a), 0, 1); fg.setTransform(sc, 0, 0, sc, 540 * (1 - sc), 960 * (1 - sc)); }
+        if (!["stage", "monitor", "gum", "flash"].includes(type)) { const sc = 1 + 0.09 * clamp((t - a) / Math.max(0.5, b - a), 0, 1); fg.setTransform(sc, 0, 0, sc, 540 * (1 - sc), 960 * (1 - sc)); }
         $("gumA").style.opacity = type === "gum" && t < 2.7 ? 1 : 0; $("gumB").style.opacity = type === "gum" && t >= 43 ? 1 : 0;
         $("gumA").style.transform = param === "punch" ? "scale(1.35)" : `scale(${(1.0 + 0.04 * seg(t, 0.53, 2.7)).toFixed(4)})`;
         $("gumB").style.transform = `scale(${(1.08 + 0.12 * seg(t, 43, 49.43)).toFixed(4)})`;
@@ -317,9 +318,9 @@
           fg.font = fontM(600, 52); fg.fillStyle = "rgba(238,241,246,0.6)"; fg.fillText("4 skills · step by step", 0, 60); fg.restore(); fg.globalAlpha = 1; fg.textAlign = "left"; }
         else if (type === "gum" && t >= 43) { if (t >= LINES[18].s) pill(t >= LINES[19].s ? "It never could" : "A prompt can't direct anything", 540, 520, 54); }
         else if (type === "pages") drawPages(t, a);
-        else if (type === "notes") { ink(param === "check" ? "#eef1f6" : "#0d1016"); if (param === "board") { slamWords(31, t, 860, 96); } else noteCard({ draft: "Each draft", check: "Each check", redo: "Each redo" }[param], t, a, 540, 960, param === "check" ? 0.04 : -0.04, 110); }
+        else if (type === "notes") { ink(param === "check" ? "#eef1f6" : "#0d1016"); if (param === "board") { slamWords(31, Math.max(t, LINES[31].s), 860, 96); } else noteCard({ draft: "Each draft", check: "Each check", redo: "Each redo" }[param], t, a, 540, 960, param === "check" ? 0.04 : -0.04, 110); }
         else if (type === "renders") drawRenders(t, a);
-        else if (type === "end") { fg.fillStyle = "#000"; fg.fillRect(-100, -100, 1300, 2200); }
+        else if (type === "end") { ink(); fg.textAlign = "center"; fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 120); fg.fillText("Shichi.AI", 540, 960); fg.fillStyle = "#00E5FF"; fg.fillRect(390, 1010, 300, 8); fg.textAlign = "left"; }
         fg.setTransform(1, 0, 0, 1, 0, 0);
         // stage overlays on the beat words
         if (type === "stage" && param === "quill") pill("Four directors", 540, 360, 84, seg(t, C.four, C.four + 0.12));
