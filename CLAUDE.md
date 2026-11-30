@@ -164,6 +164,7 @@ git push -u origin claude/lucid-ritchie-xvwgs7
 - **No sources on screen.** Never put source or citation text in a video (no "Source: NASA", study names, survey dates). Sources go in the TikTok description, which is supplied alongside each video.
 - **No affiliate or product promos.** Videos are fun facts with accurate, verified information.
 - Verify every figure against a primary source before building, and keep a note of the sources for the description.
+- **Always use the `unslop` skill on every new video** (`.claude/skills/unslop/`, heydamir/unslop, CC BY 4.0). Invoke it before the first draft render and apply it to everything HTML/CSS on screen: hook banners, badges, tags, cards, timeline HUDs, CTA pills, terminal pills and captions. Run its audit (`references/signs.md`), write its five-line direction from the video's topic, then fix spacing, color, icons, copy, type, layout, details and motion in its order. Keep the 3D scene as the one bright element and the overlays quiet (no glows, no emoji-as-labels, no uppercase tracked labels unless the direction calls for them). Mention the audit result and direction when you deliver the draft. The user's own specs (exact banner text, positions, colors, safe zones) win where they conflict with unslop.
 
 ## Current work (November 2026) — fact videos and TikTok drafts
 
