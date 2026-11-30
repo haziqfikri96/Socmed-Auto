@@ -166,6 +166,24 @@ git push -u origin claude/lucid-ritchie-xvwgs7
 - Verify every figure against a primary source before building, and keep a note of the sources for the description.
 - **Always use the `unslop` skill on every new video** (`.claude/skills/unslop/`, heydamir/unslop, CC BY 4.0). Invoke it before the first draft render and apply it to everything HTML/CSS on screen: hook banners, badges, tags, cards, timeline HUDs, CTA pills, terminal pills and captions. Run its audit (`references/signs.md`), write its five-line direction from the video's topic, then fix spacing, color, icons, copy, type, layout, details and motion in its order. Keep the 3D scene as the one bright element and the overlays quiet (no glows, no emoji-as-labels, no uppercase tracked labels unless the direction calls for them). Mention the audit result and direction when you deliver the draft. The user's own specs (exact banner text, positions, colors, safe zones) win where they conflict with unslop.
 
+## Directing and QA workflow (video-director, set by the user Nov 2026)
+
+Every new video follows the gated workflow of the `video-director` skill (`.claude/skills/video-director/`, win4r/video-director, MIT). Read its `SKILL.md` at the start of each video. We keep our own build: HyperFrames renders with `tools/hf_render.sh`, ElevenLabs audio, and the `make_dialogue.py` / `build_direction.py` / `make_audio.py` pipeline. We don't use its Playwright/Remotion render path.
+
+1. **Plan before spending credits.** In the project folder, write these files before any voice or SFX generation:
+   - `TREATMENT.md`: the one-sentence idea, the hook copy, three candidate structures with one chosen, a beat sheet and a sound plan.
+   - `FACTS.md`: every figure and claim with its primary source. `description.txt` is built from it. Settle any claim that doesn't match the user's script with the user before voicing.
+2. **Timeline.** After voicing, write `timeline.json` in video-director's format from the real word timings, and check it with `python3 .claude/skills/video-director/scripts/check_timeline.py <project>/timeline.json` (0 errors).
+3. **Look proof.** Take 2–4 full-size stills with `npx hyperframes@0.9.30 snapshot --at ...` before the first full draft.
+4. **unslop pass** on the overlays (rule above), then the draft render.
+5. **Measure every draft and final** with both scripts, fix every FAIL, and report the results when delivering:
+   - `python3 .claude/skills/video-director/scripts/qa_video.py <mp4> --out <scratchpad>/qa-<project> --beats <project>/timeline.json` (add `--loop` for looping videos).
+   - `python3 ~/.claude/skills/motionmaxxing/scripts/look.py <mp4> --out <dir> --expect <s> --expect-audio`.
+   - Look at `hook_sheet.jpg` (the muted 0–3 s test) and `phone_sheet.jpg` too: the numbers catch broken frames, not weak design.
+6. **Independent review** (video-director step 7, a fresh-context critic subagent): only when the user asks for it, since it costs extra time and tokens.
+
+Known baseline (gum-myth final): loudness -14.0 LUFS, true peak -1.1 dBTP, no flashes. The loop seam FAILs (last vs first frame differ 8.6× the median step) because our whip loops hide a hard scene change. On new looping videos, make the last frames converge on frame 1, the same shot and camera, so the seam check passes.
+
 ## Current work (November 2026) — fact videos and TikTok drafts
 
 Work lives on branch `claude/showcase-video` until it is merged into `main`.
