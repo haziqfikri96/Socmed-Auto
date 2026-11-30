@@ -19,7 +19,7 @@ ours = []; med = np.median(d)
 for i in range(n - 1):
     if hd[i] > 0.5 and d[i] > max(18, 4 * med):
         c = (i + 1) / 30
-        if not ours or c - ours[-1] > 0.1: ours.append(round(c, 3))
+        if not ours or c - ours[-1] > 0.05: ours.append(round(c, 3))
 ref = refc["cuts"]
 err = [min(abs(c - o) for o in ours) * 30 for c in ref] if ours else [999]
 hit = sum(e <= 1.0 for e in err)

@@ -205,7 +205,8 @@
       }
       function drawCounter(t) {
         ink(); const k = clamp((t - (C.stars + 0.1)) / 1.5, 0, 1), val = Math.round(23573 * (1 - Math.pow(1 - k, 3)));
-        fg.textAlign = "center"; fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 210); fg.fillText(val.toLocaleString("en-US"), 540, 1000);
+        fg.fillStyle = "#eef1f6"; fg.font = fontM(900, 210); { const str = val.toLocaleString("en-US"), adv = 140, cadv = 60; let wsum = 0; for (const ch of str) wsum += ch === "," ? cadv : adv; let x = 540 - wsum / 2;   // tabular figures: fixed advance
+          fg.textAlign = "center"; for (const ch of str) { const a2 = ch === "," ? cadv : adv; fg.fillText(ch, x + a2 / 2, 1000); x += a2; } }
         if (t >= C.starsEnd) { const a = seg(t, C.starsEnd, C.starsEnd + 0.25); fg.globalAlpha = a; fg.font = fontM(700, 56); fg.fillStyle = "rgba(238,241,246,0.7)"; fg.fillText("GitHub stars · heydamir/unslop", 540, 1110);
           fg.font = fontM(600, 36); fg.fillText("checked 30 Nov 2026", 540, 1176); fg.globalAlpha = 1; }
         fg.font = fontM(900, 120); fg.fillStyle = "#00E5FF"; fg.fillText("★", 540, 760); fg.textAlign = "left";
@@ -227,14 +228,14 @@
         alone: [[0.05, 1.6, 6.4], [0.05, 1.6, 0], [0.0, 1.62, 6.0], [0.1, 1.62, 0]],
         quill: [[-0.6, 1.2, 5.6], [0.5, 2.3, 0], [-0.5, 1.3, 5.8], [0.45, 2.1, 0]],
         cards: [[0.1, 1.5, 5.2], [0.1, 1.4, 1.2], [0.0, 1.48, 5.0], [0.1, 1.4, 1.2]],
-        cardsClose: [[0.3, 1.5, 4.5], [0.05, 1.42, 1.2], [0.2, 1.48, 4.2], [0.05, 1.42, 1.2]],
+        cardsClose: [[0.5, 0.6, 4.6], [0.05, 1.5, 1.2], [0.4, 0.65, 4.3], [0.05, 1.48, 1.2]],
         zap: [[0.5, 1.85, 5.6], [0.2, 1.8, 0], [0.35, 1.8, 5.2], [0.2, 1.8, 0]],
         orbit: [[-1.6, 1.7, 5.4], [0.2, 1.6, 0], [1.6, 1.8, 5.4], [0.2, 1.6, 0]],
         dive: [[0.2, 1.75, 6.0], [0.2, 1.75, 0], [0.2, 1.75, 0.55], [0.2, 1.75, 0]],
         crew: [[-1.2, 1.9, 5.3], [0.4, 2.0, 0], [1.3, 1.6, 5.0], [0.4, 1.9, 0]],
         dark: [[-0.3, 1.2, 4.2], [-0.6, 0.9, 0.9], [-0.25, 1.15, 3.9], [-0.6, 0.9, 0.9]],
         frame: [[0.2, 1.7, 6.2], [0.2, 1.6, 0], [0.15, 1.5, 5.4], [0.2, 1.5, 0]],
-        cta: [[0.1, 1.55, 7.4], [0.1, 1.5, 0], [0.05, 1.55, 7.2], [0.1, 1.5, 0]],
+        cta: [[0.1, 3.2, 7.0], [0.1, 1.2, 0], [0.05, 3.0, 6.8], [0.1, 1.2, 0]],
         recursion: [[0.2, 1.78, 3.2], [0.2, 1.78, 0], [0.2, 1.78, 2.6], [0.2, 1.78, 0]],
         terminal: [[0.2, 1.75, 3.4], [0.2, 1.78, 0], [0.2, 1.75, 3.0], [0.2, 1.78, 0]],
         repos: [[0.4, 1.75, 3.6], [0.2, 1.78, 0], [0.1, 1.75, 3.3], [0.2, 1.78, 0]],
@@ -285,7 +286,8 @@
       function renderAt(t) {
         const [type, param, a, b] = shotAt(t);
         const isStage = type === "stage" || type === "monitor";
-        fg.clearRect(0, 0, 1080, 1920);
+        fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, 1080, 1920);
+        if (!["stage", "monitor", "gum", "flash"].includes(type)) { const sc = 1 + 0.045 * clamp((t - a) / Math.max(0.5, b - a), 0, 1); fg.setTransform(sc, 0, 0, sc, 540 * (1 - sc), 960 * (1 - sc)); }
         $("gumA").style.opacity = type === "gum" && t < 2.7 ? 1 : 0; $("gumB").style.opacity = type === "gum" && t >= 43 ? 1 : 0;
         $("gumA").style.transform = param === "punch" ? "scale(1.35)" : `scale(${(1.0 + 0.04 * seg(t, 0.53, 2.7)).toFixed(4)})`;
         $("gumB").style.transform = `scale(${(1.08 + 0.12 * seg(t, 43, 49.43)).toFixed(4)})`;
@@ -297,13 +299,14 @@
           renderer.render(scene, camera);
         } else { renderer.setRenderTarget(null); renderer.setClearColor(0x0a0d14, 1); renderer.clear(); }
         // 2D layer
-        if (type === "flash") { fg.fillStyle = { white: "#f4f6fb", cyan: "#00E5FF", magenta: "#c026d3" }[param] || "#fff"; fg.fillRect(0, 0, 1080, 1920); }
+        if (type === "flash") { const col = { white: "#f4f6fb", cyan: "#00E5FF", magenta: "#c026d3" }[param] || "#fff", gr = fg.createRadialGradient(540, 960, 80, 540, 960, 1150); gr.addColorStop(0, col); gr.addColorStop(1, "#0a0d14"); fg.fillStyle = gr; fg.fillRect(0, 0, 1080, 1920);
+          fg.fillStyle = "rgba(255,255,255,0.18)"; const off = ((t - a) * 2400) % 96; for (let y = -96 + off; y < 1920; y += 96) fg.fillRect(0, y, 1080, 30); }
         else if (type === "slam") {
-          ink(param === "wrong" ? "#14070c" : "#0a0d14");
+          ink(param === "wrong" ? "#14070c" : param === "guide" ? "#eef1f6" : "#0a0d14");
           if (param === "wonder") { if (t < LINES[1].s - 0.05) slamWords(0, t, 800, 108); else slamWords(1, t, 960, 150); }
           else if (param === "wrong") slamWords(2, t, 960, 150);
           else if (param === "fix") slamWords(4, t, 980, 170);
-          else if (param === "guide") { if (t < LINES[14].s - 0.05) slamWords(13, t, 960, 130); else slamWords(14, t, 900, 120); }
+          else if (param === "guide") { if (t < LINES[14].s - 0.05) slamWords(13, t, 960, 130, { color: "#0a0d14" }); else slamWords(14, t, 900, 120, { color: "#0a0d14" }); }
           else if (param === "first") slamWords(16, t, 900, 130);
           else if (param === "specialists") slamWords(29, t, 820, 116);
         }
@@ -314,9 +317,10 @@
           fg.font = fontM(600, 52); fg.fillStyle = "rgba(238,241,246,0.6)"; fg.fillText("4 skills · step by step", 0, 60); fg.restore(); fg.globalAlpha = 1; fg.textAlign = "left"; }
         else if (type === "gum" && t >= 43) { if (t >= LINES[18].s) pill(t >= LINES[19].s ? "It never could" : "A prompt can't direct anything", 540, 520, 54); }
         else if (type === "pages") drawPages(t, a);
-        else if (type === "notes") { ink("#0d1016"); if (param === "board") { slamWords(31, t, 860, 96); } else noteCard({ draft: "Each draft", check: "Each check", redo: "Each redo" }[param], t, a, 540, 960, param === "check" ? 0.04 : -0.04, 110); }
+        else if (type === "notes") { ink(param === "check" ? "#eef1f6" : "#0d1016"); if (param === "board") { slamWords(31, t, 860, 96); } else noteCard({ draft: "Each draft", check: "Each check", redo: "Each redo" }[param], t, a, 540, 960, param === "check" ? 0.04 : -0.04, 110); }
         else if (type === "renders") drawRenders(t, a);
-        else if (type === "end") { fg.fillStyle = "#000"; fg.fillRect(0, 0, 1080, 1920); }
+        else if (type === "end") { fg.fillStyle = "#000"; fg.fillRect(-100, -100, 1300, 2200); }
+        fg.setTransform(1, 0, 0, 1, 0, 0);
         // stage overlays on the beat words
         if (type === "stage" && param === "quill") pill("Four directors", 540, 360, 84, seg(t, C.four, C.four + 0.12));
         if (type === "stage" && param === "zap" && t >= C.same) pill("Same Claude. Better direction", 540, 340, 60, seg(t, C.same, C.same + 0.15));

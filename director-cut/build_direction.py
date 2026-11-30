@@ -85,9 +85,9 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "vo": [{"id": f"L{i + 1}", "text": l["text"], "from": l["s"], "to": l["e"], "words": [{"w": w["w"], "t": w["s"]} for w in l["words"]]} for i, l in enumerate(L)],
       "scenes": scen, "cuts": REFC, "hero": {"t": 101.12, "what": "the four files lock into a frame around the Dev"}, "silences": sil,
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
-      "texts": [{"id": "hook", "text": "Stop asking for the prompt", "from": 0.0, "to": 2.6, "role": "hook", "px": 88, "box": [130, 330, 820, 196]},
-                {"id": "slop", "text": "AI slop", "from": cues["slop"], "to": 15.05, "role": "term", "px": 96},
-                {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": round(S(43) + 0.4, 3), "to": DUR - 0.3, "role": "cta", "px": 56}],
+      "texts": [{"id": "hook", "text": "Stop asking for the prompt", "from": 0.55, "to": 2.6, "role": "hook", "px": 88, "box": [150, 350, 780, 192]},
+                {"id": "slop", "text": "AI slop", "from": round(cues["slop"] + 0.3, 3), "to": 15.05, "role": "term", "px": 120, "box": [330, 470, 420, 140]},
+                {"id": "cta", "text": "Comment \"DIRECTOR\"", "from": round(S(43) + 0.4, 3), "to": DUR - 0.3, "role": "cta", "px": 56, "box": [142, 266, 610, 68]}],
       "terms": ["slop", "director", "skill"]}
 (HERE / "timeline.json").write_text(json.dumps(tl, indent=1))
 print(len(shots), "shots;", len(sfx), "sfx;", len(sil), "silences")
