@@ -94,6 +94,7 @@
       const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
       const backOut = (x, c1 = 1.7) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
       const lerp = (a, b, k) => a + (b - a) * k;
+      const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
       const SC = D.scenes;
       const sceneAt = (t) => { let i = 0; while (i < SC.length - 1 && t >= SC[i + 1][0]) i++; return [SC[i][1], SC[i][0], SC[i + 1] ? SC[i + 1][0] : DUR, SC[i][2]]; };
       const COL = { bg: "#0d1117", s1: "#161b22", s2: "#1f2630", line: "#30363d", text: "#e6edf3", muted: "#8d96a0", accent: "#00e5ff", pass: "#2ea043", passBg: "rgba(46,160,67,0.16)", link: "#4493f8", star: "#e3b341" };
@@ -284,7 +285,7 @@
         $("hook").style.opacity = name === "hook" ? seg(t, 0, 0.15) : 0;
         // closing comment box
         const cb = $("cbox"), cOn = name === "cta" ? seg(t, C.c1 - 0.1, C.c1 + 0.25) : 0; cb.style.opacity = cOn;
-        { const pk = bell(t, C.desc + 1.2, C.desc + 1.6); cb.style.transform = `scale(${(1 + 0.05 * pk).toFixed(4)})`; cb.style.transformOrigin = "50% 50%"; }   // final settle ~1.2 s before the end
+        { const pk = bell(t, C.desc + 1.38, C.desc + 1.68); cb.style.transform = `scale(${(1 + 0.09 * pk).toFixed(4)})`; cb.style.transformOrigin = "50% 50%"; }   // final settle ~1.2 s before the end
         const typeWord = (word, at) => Math.floor(clamp((t - at) / 0.55, 0, 1) * word.length); let tx = "", caret = false, send = false;
         if (t >= C.c2word - 0.05 && t < C.c2word + 0.75) { const n = typeWord("TUTORIAL", C.c2word); tx = "TUTORIAL".slice(0, n); caret = true; send = n === 8; }
         else if (t >= C.c1word - 0.05 && t < C.c1word + 0.75) { const n = typeWord("DIRECTOR", C.c1word); tx = "DIRECTOR".slice(0, n); caret = true; send = n === 8; }
