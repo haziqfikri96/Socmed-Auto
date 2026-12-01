@@ -1,0 +1,13 @@
+Stop asking for the prompt 🎬 My videos aren't one magic prompt. Claude gets directors: four free, open-source skill files that plan every beat, strip the AI look, turn Three.js code into real frames and check every render. My notes ("chewing gum, not gun", "quieter whoosh") live inside them now.
+
+The 4 skills:
+• video-director (MIT, by win4r)
+• unslop (CC BY 4.0, by Damir Sokolovsky / @heydamir), 23,573 GitHub stars as of 30 Nov 2026
+• HyperFrames (Apache 2.0, by HeyGen)
+• motionmaxxing (Apache 2.0, by Tejashmakwana)
+
+The skills are free. The voice is ElevenLabs (paid plan).
+
+Comment "DIRECTOR" for the links, or "TUTORIAL" for part 2 👇
+
+#ai #claude #claudecode #motiongraphics #learnontiktok

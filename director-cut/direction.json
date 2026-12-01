@@ -1,0 +1,387 @@
+{
+ "DUR": 120.0,
+ "scenes": [
+  [
+   0.0,
+   "hook",
+   "none"
+  ],
+  [
+   4.0,
+   "trap",
+   "scale"
+  ],
+  [
+   16.1,
+   "bento",
+   "whip"
+  ],
+  [
+   32.48,
+   "unslop",
+   "whip"
+  ],
+  [
+   35.14,
+   "director",
+   "scale"
+  ],
+  [
+   40.0,
+   "hyperframes",
+   "whip"
+  ],
+  [
+   49.46,
+   "opensource",
+   "scale"
+  ],
+  [
+   58.22,
+   "checklist",
+   "whip"
+  ],
+  [
+   88.86,
+   "drafts",
+   "scale"
+  ],
+  [
+   96.42,
+   "split",
+   "whip"
+  ],
+  [
+   108.56,
+   "cta",
+   "scale"
+  ]
+ ],
+ "cues": {
+  "q1": 5.52,
+  "wrong": 7.18,
+  "alone": 9.032,
+  "type": 11.44,
+  "typeEnd": 13.124,
+  "slop": 14.027,
+  "fix": 15.26,
+  "four": 16.2,
+  "tiles": [
+   17.36,
+   18.36,
+   19.36,
+   20.36
+  ],
+  "loaded": 20.38,
+  "same": 22.54,
+  "pip": 24.96,
+  "free": 30.985,
+  "stars": 32.68,
+  "starsEnd": 34.38,
+  "guide": 36.28,
+  "open": 38.36,
+  "code": 40.3,
+  "render": 44.326,
+  "never": 46.18,
+  "repos": 53.642,
+  "rules": 55.74,
+  "check": 61.26,
+  "kb": 65.52,
+  "crew": 69.539,
+  "items": [
+   70.86,
+   71.617,
+   72.485,
+   73.427,
+   74.18,
+   74.881,
+   75.496,
+   76.358
+  ],
+  "spec": 77.24,
+  "notShow": 80.82,
+  "notes": 82.6,
+  "draft": 86.017,
+  "chk": 87.014,
+  "redo": 87.945,
+  "renders": 90.574,
+  "n1": 91.62,
+  "n2": 93.119,
+  "n3": 94.28,
+  "notesIn": 96.52,
+  "system": 99.22,
+  "most": 100.96,
+  "you": 103.46,
+  "topic": 106.128,
+  "eye": 107.099,
+  "feedback": 107.957,
+  "authors": 108.66,
+  "c1": 111.44,
+  "c1word": 111.753,
+  "c2": 113.0,
+  "c2word": 113.563,
+  "desc": 117.14
+ },
+ "sfx": [
+  [
+   "foley_sub_impact",
+   0.0,
+   -6
+  ],
+  [
+   "bts_soft_whoosh",
+   4.08,
+   -14
+  ],
+  [
+   "sk_tactile_pop",
+   5.52,
+   -12
+  ],
+  [
+   "gm_stamp",
+   7.18,
+   -9
+  ],
+  [
+   "key_typing",
+   11.44,
+   -16
+  ],
+  [
+   "sk_pops_up",
+   13.677,
+   -12
+  ],
+  [
+   "gm_stamp",
+   14.027,
+   -8
+  ],
+  [
+   "sk_error_thud",
+   14.527,
+   -14
+  ],
+  [
+   "foley_whoosh",
+   16.18,
+   -14
+  ],
+  [
+   "ds_clapper",
+   16.2,
+   -7
+  ],
+  [
+   "foley_ui_pop",
+   17.36,
+   -13
+  ],
+  [
+   "foley_ui_pop",
+   18.36,
+   -13
+  ],
+  [
+   "foley_ui_pop",
+   19.36,
+   -13
+  ],
+  [
+   "foley_ui_pop",
+   20.36,
+   -13
+  ],
+  [
+   "sk_chime",
+   30.985,
+   -15
+  ],
+  [
+   "foley_whoosh",
+   32.56,
+   -14
+  ],
+  [
+   "sk_scroll_ticks",
+   32.78,
+   -17
+  ],
+  [
+   "sk_tactile_pop",
+   34.38,
+   -12
+  ],
+  [
+   "bts_soft_whoosh",
+   35.22,
+   -14
+  ],
+  [
+   "sk_tactile_pop",
+   36.28,
+   -13
+  ],
+  [
+   "foley_whoosh",
+   40.08,
+   -14
+  ],
+  [
+   "key_typing",
+   40.3,
+   -17
+  ],
+  [
+   "scan_sweep",
+   44.326,
+   -16
+  ],
+  [
+   "bts_soft_whoosh",
+   49.54,
+   -14
+  ],
+  [
+   "foley_ui_pop",
+   53.642,
+   -13
+  ],
+  [
+   "foley_ui_pop",
+   55.74,
+   -13
+  ],
+  [
+   "foley_whoosh",
+   58.3,
+   -14
+  ],
+  [
+   "foley_ui_pop",
+   70.86,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   71.617,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   72.485,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   73.427,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   74.18,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   74.881,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   75.496,
+   -12
+  ],
+  [
+   "foley_ui_pop",
+   76.358,
+   -12
+  ],
+  [
+   "sk_chime",
+   77.24,
+   -13
+  ],
+  [
+   "sk_tactile_pop",
+   86.017,
+   -12
+  ],
+  [
+   "sk_tactile_pop",
+   87.014,
+   -12
+  ],
+  [
+   "sk_tactile_pop",
+   87.945,
+   -12
+  ],
+  [
+   "bts_soft_whoosh",
+   88.94,
+   -14
+  ],
+  [
+   "gm_stamp",
+   91.62,
+   -11
+  ],
+  [
+   "gm_stamp",
+   93.119,
+   -11
+  ],
+  [
+   "gm_stamp",
+   94.28,
+   -11
+  ],
+  [
+   "foley_whoosh",
+   96.5,
+   -14
+  ],
+  [
+   "qs_servo",
+   96.52,
+   -14
+  ],
+  [
+   "foley_sub_impact",
+   103.46,
+   -7
+  ],
+  [
+   "sparkle",
+   106.128,
+   -16
+  ],
+  [
+   "bts_soft_whoosh",
+   108.64,
+   -14
+  ],
+  [
+   "key_typing",
+   111.653,
+   -16
+  ],
+  [
+   "sk_tactile_pop",
+   112.503,
+   -11
+  ],
+  [
+   "key_typing",
+   113.463,
+   -16
+  ],
+  [
+   "sk_tactile_pop",
+   114.313,
+   -11
+  ]
+ ]
+}

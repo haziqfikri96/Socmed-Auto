@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="lines.js"></script>
+    <script src="direction.js"></script>
+    <script src="render-mode.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      /* unslop tokens: GitHub-slate neutral ramp (#0D1117 world: code, repos, terminals), one accent (#00E5FF = "a skill"),
+         one semantic green (pass). Safe zone: every card, badge and label inside x 90–990, y 220–1600. */
+      :root { --bg: #0d1117; --s1: #161b22; --s2: #1f2630; --line: #30363d; --text: #e6edf3; --muted: #8d96a0; --accent: #00e5ff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; color: var(--text); background: var(--bg); }
+      canvas.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #bg { z-index: 0; } #fx { z-index: 2; } #quill { z-index: 3; }
+      .vid { position: absolute; object-fit: cover; z-index: 1; }
+      #gumHook { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #gumPip { left: 106px; top: 992px; width: 196px; height: 336px; border-radius: 12px; }
+      #gumCode { left: 552px; top: 340px; width: 436px; height: 776px; border-radius: 12px; }
+      #hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+      #hook { position: absolute; left: 50%; top: 340px; transform: translateX(-50%); padding: 20px 44px 24px; border-radius: 28px; background: rgba(13,17,23,0.92); border: 2px solid var(--line);
+        text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; white-space: nowrap; opacity: 0; }
+      #cbox { position: absolute; left: 90px; top: 560px; width: 720px; padding: 28px 32px 32px; border-radius: 24px; background: var(--s1); border: 2px solid var(--line); opacity: 0; }
+      #cbox .h1 { font-weight: 800; font-size: 52px; line-height: 64px; white-space: nowrap; }
+      #cbox .h2 { font-weight: 600; font-size: 40px; line-height: 52px; color: var(--muted); margin-top: 4px; }
+      #cbox .posted { overflow: hidden; height: 0; }
+      #cbox .row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+      #cbox .who { font: 600 28px 'Montserrat'; color: var(--muted); display: block; }
+      #cbox .msg { font: 800 40px 'Montserrat'; color: var(--text); }
+      #cbox .input { margin-top: 24px; height: 96px; border-radius: 48px; background: var(--s2); border: 2px solid var(--line); display: flex; align-items: center; padding: 0 12px 0 16px; gap: 16px; }
+      #cbox .av { width: 64px; height: 64px; border-radius: 32px; background: var(--bg); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font: 900 30px 'Montserrat'; flex: none; }
+      #cbox .txt { flex: 1; font: 700 44px 'Montserrat'; white-space: nowrap; }
+      #cbox .txt.ph { color: var(--muted); font-weight: 600; }
+      #cbox .caret { display: inline-block; width: 4px; height: 44px; background: var(--accent); vertical-align: -6px; margin-left: 4px; }
+      #cbox .send { width: 72px; height: 72px; border-radius: 36px; background: var(--s1); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font: 900 40px 'Montserrat'; color: var(--muted); flex: none; }
+      #cbox .send.on { background: var(--accent); border-color: var(--accent); color: #04121c; }
+      #cbox .foot { margin-top: 20px; font: 600 34px 'Montserrat'; color: var(--muted); height: 0; overflow: hidden; }
+      #cap { position: absolute; left: 90px; width: 900px; top: 1405px; height: 90px; text-align: center; }
+      #cap .ch { display: inline-block; padding: 8px 28px 12px; border-radius: 22px; background: rgba(13,17,23,0.9); border: 2px solid var(--line); white-space: nowrap; font-size: 58px; line-height: 70px; font-weight: 800; color: var(--muted); }
+      #cap .on { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="director-cut" data-start="0" data-duration="120" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="bg" class="layer clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="0"></canvas>
+      <video id="gumHook" class="vid clip" src="assets/gum-clip.mp4" data-start="0" data-duration="4.0" data-media-start="0.6" data-track-index="2" muted playsinline></video>
+      <video id="gumPip" class="vid clip" src="assets/gum-full.mp4" data-start="16.1" data-duration="16.38" data-media-start="0" data-track-index="3" muted playsinline></video>
+      <video id="gumCode" class="vid clip" src="assets/gum-clip.mp4" data-start="42.3" data-duration="7.16" data-media-start="0" data-track-index="4" muted playsinline></video>
+      <canvas id="fx" class="layer clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="5"></canvas>
+      <canvas id="quill" class="layer clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="6"></canvas>
+            <div id="hud" class="clip" data-start="0" data-duration="120" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+        <div id="hook">Stop asking for<br />the prompt</div>
+        <div id="cbox">
+          <div class="h1">Comment "DIRECTOR"</div>
+          <div class="h2">Get all 4 skills free 👇</div>
+          <div class="posted" id="post1"><div class="row"><span class="av">S</span><span><span class="who">shichi.ai</span><span class="msg">DIRECTOR</span></span></div></div>
+          <div class="posted" id="post2"><div class="row"><span class="av">S</span><span><span class="who">shichi.ai</span><span class="msg">TUTORIAL</span></span></div></div>
+          <div class="input"><span class="av">S</span><span class="txt ph" id="cbText">Add comment…</span><span class="send" id="cbSend">↑</span></div>
+          <div class="foot" id="cbFoot">Links are in the description ↓</div>
+        </div>
+        <div id="cap"></div>
+      </div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="120" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 120 }, 0);
+      window.__timelines["director-cut"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { createBot } from "./characters.js";
+      
+      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const seg = (t, a, b) => smooth((t - a) / (b - a));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
+      const backOut = (x, c1 = 1.7) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
+      const SC = D.scenes;
+      const sceneAt = (t) => { let i = 0; while (i < SC.length - 1 && t >= SC[i + 1][0]) i++; return [SC[i][1], SC[i][0], SC[i + 1] ? SC[i + 1][0] : DUR, SC[i][2]]; };
+      const COL = { bg: "#0d1117", s1: "#161b22", s2: "#1f2630", line: "#30363d", text: "#e6edf3", muted: "#8d96a0", accent: "#00e5ff", pass: "#2ea043", passBg: "rgba(46,160,67,0.16)", link: "#4493f8", star: "#e3b341" };
+      const FM = (w, px) => `${w} ${px}px Montserrat`, FJ = (w, px) => `${w} ${px}px "JetBrains Mono"`;
+      const SKILLS = [["video-director", "Plans every beat", "win4r", "MIT"], ["unslop", "Strips the AI look", "Damir Sokolovsky", "CC BY 4.0"], ["hyperframes", "Code → real frames", "HeyGen", "Apache 2.0"], ["motionmaxxing", "Checks every render", "Tejashmakwana", "Apache 2.0"]];
+      const IMG = {}; ["v1", "v2", "final"].forEach((n) => { const im = new Image(); im.src = `assets/renders/${n}.jpg`; IMG[n] = im; });
+
+      /* ---------- 2D drawing kit ---------- */
+      const bg = $("bg").getContext("2d"), fx = $("fx").getContext("2d");
+      function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+      function card(g, x, y, w, h, o = {}) { rr(g, x, y, w, h, o.r ?? 16); g.fillStyle = o.fill || COL.s1; g.fill(); g.lineWidth = o.lw || 2; g.strokeStyle = o.stroke || COL.line; g.stroke(); }
+      function txt(g, s, x, y, font, color = COL.text, align = "left") { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(s, x, y); g.textAlign = "left"; }
+      function chip(g, s, x, y, o = {}) { g.font = o.font || FM(700, 26); const w = g.measureText(s).width + 32, h = o.h || 44; const xx = o.align === "right" ? x - w : x;
+        rr(g, xx, y, w, h, h / 2); g.fillStyle = o.fill || COL.s2; g.fill(); g.lineWidth = 2; g.strokeStyle = o.stroke || COL.line; g.stroke(); g.fillStyle = o.color || COL.text; g.fillText(s, xx + 16, y + h / 2 + (o.dy ?? 9)); return w; }
+      function backdrop(g) {   // slate with a quiet dot texture and one soft light: never a flat black slide
+        g.fillStyle = COL.bg; g.fillRect(0, 0, 1080, 1920);
+        const lg = g.createRadialGradient(260, 260, 0, 260, 260, 1300); lg.addColorStop(0, "rgba(68,147,248,0.08)"); lg.addColorStop(1, "rgba(68,147,248,0)"); g.fillStyle = lg; g.fillRect(0, 0, 1080, 1920);
+        g.fillStyle = "rgba(230,237,243,0.05)"; for (let y = 16; y < 1920; y += 32) for (let x = 16 + ((y / 32) % 2) * 16; x < 1080; x += 32) g.fillRect(x, y, 2, 2);
+        const vg = g.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.45)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+      }
+      function icoBook(g, x, y, s, col) { g.strokeStyle = col; g.lineWidth = 3; rr(g, x, y, s * 0.8, s, 3); g.stroke(); g.beginPath(); g.moveTo(x + s * 0.22, y); g.lineTo(x + s * 0.22, y + s); g.stroke(); }
+      function header(g, title, sub, t, at) { const k = expoOut((t - at) / 0.3); g.globalAlpha = k; txt(g, title, 90, 286, FM(800, 56)); if (sub) txt(g, sub, 90, 336, FM(600, 32), COL.muted); g.globalAlpha = 1; }
+
+      /* ---------- Quill (createBot, reaction only: no lines in this script, so no Laura take) ---------- */
+      const QW = DRAFT ? 540 : 1080, QH = DRAFT ? 960 : 1920;
+      const qr = new THREE.WebGLRenderer({ canvas: $("quill"), antialias: !DRAFT, alpha: true, preserveDrawingBuffer: true }); qr.setPixelRatio(1); qr.setSize(QW, QH, false); qr.setClearColor(0x000000, 0);
+      const qs = new THREE.Scene(); const qcam = new THREE.OrthographicCamera(-5.4, 5.4, 9.6, -9.6, 0.1, 50); qcam.position.set(0, 0, 10); qcam.lookAt(0, 0, 0);
+      qs.add(new THREE.HemisphereLight(0xf2f6ff, 0x20242c, 1.4)); const ql = new THREE.DirectionalLight(0xffffff, 1.6); ql.position.set(2, 3, 5); qs.add(ql);
+      const bot = createBot(THREE); qs.add(bot.group);
+      function quill(t, sx, sy, px, mood, gesture = "none", gk = 0, shake = 0) {   // sx, sy = screen centre of the body; px = height in pixels
+        const S = px / 60; bot.group.visible = true; bot.group.scale.setScalar(S);
+        bot.group.position.set((sx - 540) / 100, (960 - sy) / 100 - 0.36 * S, 0); bot.group.rotation.set(0, -0.3 + shake * 0.5 * Math.sin(t * 16), 0);
+        bot.face({ mood, blink: (t % 2.7) < 0.1 ? 1 : 0, talk: 0, t }); bot.update(t, gesture, gk);
+      }
+
+      const poseAt = (t, list) => { let cur = list[0][1], prev = null, at = list[0][0]; for (const [s, p] of list) if (t >= s) { prev = cur; cur = p; at = s; } return [cur, prev, clamp((t - at) / 0.35, 0, 1)]; };
+
+      /* ---------- scenes ---------- */
+      function sHook(t) { backdrop(bg); }
+      function sTrap(t, a) {
+        backdrop(bg); const x = 90, y = 420, w = 900, h = 920; card(bg, x, y, w, h);
+        bg.fillStyle = COL.s2; rr(bg, x + 2, y + 2, w - 4, 60, [14, 14, 0, 0]); bg.fill(); ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { bg.fillStyle = c; bg.beginPath(); bg.arc(x + 32 + i * 26, y + 32, 8, 0, 7); bg.fill(); });
+        txt(bg, "one prompt", x + 120, y + 42, FJ(700, 26), COL.muted);
+        // the question, struck through on "Wrong question"
+        const q = expoOut((t - C.q1) / 0.3); if (q > 0) { bg.globalAlpha = q; card(bg, x + 30, y + 100, w - 60, 120, { fill: COL.bg }); txt(bg, "What's the prompt?", x + 60, y + 178, FM(800, 56)); bg.font = FM(800, 56); const qw = bg.measureText("What's the prompt?").width;
+          const sk = seg(t, C.wrong, C.wrong + 0.3); if (sk > 0) { bg.strokeStyle = "#f85149"; bg.lineWidth = 6; bg.beginPath(); bg.moveTo(x + 56, y + 160); bg.lineTo(x + 56 + (qw + 8) * sk, y + 160); bg.stroke(); }
+          if (t >= C.wrong) txt(bg, "Wrong question", x + 60, y + 268, FM(700, 40), "#f85149"); bg.globalAlpha = 1; }
+        // typing one lazy prompt
+        if (t >= C.type - 0.4) { card(bg, x + 30, y + 300, w - 60, 92, { fill: COL.bg }); const p = "make a cool motion video", n = Math.floor(clamp((t - C.type) / Math.max(0.6, C.typeEnd - C.type), 0, 1) * p.length);
+          txt(bg, "> " + p.slice(0, n), x + 60, y + 360, FJ(700, 40)); if (n < p.length || Math.floor(t * 2.4) % 2) { bg.font = FJ(700, 40); bg.fillStyle = COL.accent; bg.fillRect(x + 60 + bg.measureText("> " + p.slice(0, n)).width + 6, y + 328, 18, 44); } }
+        // the slop it produces (the specimen: the only place these tells appear)
+        const sk2 = expoOut((t - (C.slop - 0.4)) / 0.35); if (sk2 > 0) { const mx = x + 30, my = y + 420, mw = w - 60, mh = 470; bg.save(); bg.globalAlpha = sk2; rr(bg, mx, my, mw, mh, 14); bg.clip();
+          const gr = bg.createLinearGradient(mx, my, mx + mw, my + mh); gr.addColorStop(0, "#6d28d9"); gr.addColorStop(0.55, "#c026d3"); gr.addColorStop(1, "#ec4899"); bg.fillStyle = gr; bg.fillRect(mx, my, mw, mh);
+          const b = bg.createRadialGradient(mx + mw * 0.65, my + 150, 0, mx + mw * 0.65, my + 150, 340); b.addColorStop(0, "rgba(255,230,255,0.8)"); b.addColorStop(1, "rgba(255,230,255,0)"); bg.fillStyle = b; bg.fillRect(mx, my, mw, mh);
+          bg.shadowColor = "rgba(255,170,255,0.9)"; bg.shadowBlur = 24; const tg = bg.createLinearGradient(0, my + 150, 0, my + 280); tg.addColorStop(0, "#fff7ae"); tg.addColorStop(1, "#ff7ad9"); bg.fillStyle = tg; bg.font = FM(900, 96); bg.textAlign = "center";
+          bg.fillText("AMAZING", mx + mw / 2, my + 230); bg.fillText("VIDEO", mx + mw / 2, my + 326); bg.shadowBlur = 0;
+          [["✨ NEW", 190, 400], ["🚀 FAST", 640, 395], ["🔥 VIRAL", 420, 430]].forEach(([s, bx, by], i) => { bg.save(); bg.translate(mx + bx, my + by); bg.rotate((i - 1) * 0.08); bg.fillStyle = "rgba(255,255,255,0.22)"; rr(bg, -80, -24, 160, 48, 24); bg.fill(); bg.strokeStyle = "rgba(255,255,255,0.85)"; bg.lineWidth = 3; bg.stroke();
+            bg.fillStyle = "#fff"; bg.font = FM(800, 24); bg.fillText(s, 0, 9); bg.restore(); }); bg.textAlign = "left"; bg.restore(); bg.globalAlpha = 1;
+          const st = t >= C.slop ? backOut((t - C.slop) / 0.25, 2) : 0; if (st > 0) { fx.save(); fx.translate(x + w / 2, my + 84); fx.scale(1.4 - 0.4 * st, 1.4 - 0.4 * st); fx.fillStyle = COL.bg; rr(fx, -150, -46, 300, 92, 18); fx.fill(); fx.strokeStyle = "#f85149"; fx.lineWidth = 4; fx.stroke();
+            fx.fillStyle = COL.text; fx.font = FM(900, 64); fx.textAlign = "center"; fx.fillText("AI slop", 0, 22); fx.restore(); fx.textAlign = "left"; } }
+        // Quill perches on the card's top-right corner (4 s to just after its reaction to the slop), bobbing and blinking
+        const shake = t > C.slop && t < C.slop + 1.1 ? 1 : 0; if (t < C.slop + 1.2) quill(t, 900, 336, 150, shake ? "wince" : "neutral", "none", 0, shake);
+      }
+      function sBento(t, a) {
+        backdrop(bg); const title = t >= C.same ? "Same Claude. Better direction" : "Four directors";
+        txt(bg, title, 90, 300, FM(800, 56)); txt(bg, t >= C.free ? "Four free skill files" : "Four skill files, four authors", 90, 350, FM(600, 30), COL.muted);
+        SKILLS.forEach(([n, role, by, lic], i) => { const x = 90 + (i % 2) * 460, y = 390 + Math.floor(i / 2) * 290, w = 440, h = 270, on = t >= C.tiles[i] ? expoOut((t - C.tiles[i]) / 0.3) : 0, hi = t >= C.tiles[i] && t < C.tiles[i] + 1.0 ? 1 : 0;
+          bg.globalAlpha = 0.35 + 0.65 * on; card(bg, x, y, w, h, { fill: hi ? "#132634" : COL.s1, stroke: hi ? COL.accent : COL.line, lw: hi ? 3 : 2 });
+          txt(bg, n, x + 28, y + 70, FJ(800, 38)); txt(bg, role, x + 28, y + 116, FM(600, 30), COL.muted); txt(bg, "by " + by, x + 28, y + 160, FM(500, 26), COL.muted);
+          if (t >= C.free) { const fk = expoOut((t - C.free - i * 0.08) / 0.25); bg.globalAlpha = fk; const cw = chip(bg, "Free", x + 28, y + 196, { fill: COL.passBg, stroke: COL.pass, color: "#7ee787" }); chip(bg, lic, x + 40 + cw, y + 196); }
+          bg.globalAlpha = 1; });
+        // picture-in-picture: the real gum video playing, with its timeline
+        const px = 90, py = 980, pw = 900, ph = 360; card(bg, px, py, pw, ph, { fill: COL.s1, stroke: t >= C.pip ? COL.accent : COL.line, lw: t >= C.pip ? 3 : 2 });
+        const lt = t - 16.1, vt = clamp(lt, 0, 20.36), x0 = 332, x1 = 968;
+        txt(fx, t >= C.pip ? "Now playing" : "gum-myth.mp4", x0, py + 46, FM(700, 26), t >= C.pip ? COL.accent : COL.muted); txt(fx, `${vt.toFixed(1)} / 20.4 s`, x1, py + 46, FJ(700, 24), COL.muted, "right");
+        [["Video", "#3b82f6"], ["Voice", "#a371f7"], ["SFX", "#e3b341"], ["Captions", "#3fb950"]].forEach(([lab, col], i) => { const ty = py + 84 + i * 66; txt(fx, lab, x0, ty + 28, FM(600, 22), COL.muted);
+          const tx0 = x0 + 130; fx.fillStyle = COL.s2; rr(fx, tx0, ty + 4, x1 - tx0, 36, 8); fx.fill(); fx.fillStyle = col;
+          const R = [[0, 3.1], [3.1, 7.5], [7.5, 13.2], [13.3, 16.8], [16.9, 20.3]]; R.forEach(([s0, e0], j) => { if (i === 2 && j % 2) return; fx.globalAlpha = 0.75; rr(fx, tx0 + (s0 / 20.4) * (x1 - tx0) + 2, ty + 8, ((e0 - s0) / 20.4) * (x1 - tx0) - 4, 28, 6); fx.fill(); }); fx.globalAlpha = 1; });
+        const phx = x0 + 130 + (vt / 20.4) * (x1 - x0 - 130); fx.fillStyle = COL.accent; fx.fillRect(phx - 2, py + 76, 4, 270);
+        fx.strokeStyle = COL.line; fx.lineWidth = 2; rr(fx, 106, 992, 196, 336, 12); fx.stroke();
+      }
+      function sUnslop(t, a) {
+        backdrop(bg); const x = 90, y = 300, w = 900, h = 640; card(bg, x, y, w, h, { fill: COL.s1 });
+        icoBook(bg, x + 40, y + 52, 40, COL.muted); txt(bg, "heydamir", x + 100, y + 84, FM(600, 40), COL.link); txt(bg, "/", x + 300, y + 84, FM(600, 40), COL.muted); txt(bg, "unslop", x + 330, y + 84, FM(800, 40), COL.link);
+        chip(bg, "Public", x + 500, y + 52, { font: FM(600, 24), h: 40, color: COL.muted });
+        txt(bg, "Turns vibecoded, AI-looking UI into a", x + 40, y + 170, FM(500, 32), COL.text); txt(bg, "designed interface", x + 40, y + 214, FM(500, 32), COL.text);
+        chip(bg, "CC-BY-4.0", x + 40, y + 260, { font: FM(600, 24), h: 40, color: COL.muted });
+        // the star button + count (tabular figures; the label only after it stops)
+        const k = clamp((t - (C.stars + 0.15)) / 1.5, 0, 1), val = Math.round(23573 * (1 - Math.pow(1 - k, 3))), s = val.toLocaleString("en-US");
+        rr(bg, x + 40, y + 340, 820, 150, 14); bg.fillStyle = COL.s2; bg.fill(); bg.strokeStyle = COL.line; bg.lineWidth = 2; bg.stroke();
+        txt(bg, "★", x + 80, y + 448, FM(900, 72), COL.star); txt(bg, "Star", x + 170, y + 440, FM(700, 48));
+        bg.font = FM(900, 84); let cx = x + 820; for (let i = s.length - 1; i >= 0; i--) { const adv = s[i] === "," ? 26 : 56; cx -= adv; bg.fillStyle = COL.text; bg.textAlign = "center"; bg.fillText(s[i], cx + adv / 2, y + 450); } bg.textAlign = "left";
+        if (t >= C.starsEnd) { bg.globalAlpha = seg(t, C.starsEnd, C.starsEnd + 0.2); txt(bg, "stars · checked 30 Nov 2026", x + 860, y + 560, FM(600, 30), COL.muted, "right"); bg.globalAlpha = 1; }
+        // noisy labels → quiet type (what the skill does)
+        const m = seg(t, C.starsEnd - 0.2, C.starsEnd + 0.5), by = 1000; card(bg, 90, by, 900, 300); txt(bg, m < 0.5 ? "Before" : "After unslop", 130, by + 64, FM(700, 30), COL.muted);
+        [["✨ NEW!!", "New"], ["🚀 FAST", "Fast"], ["PRO 🔥", "Pro"]].forEach(([n0, n1], i) => { const xx = 130 + i * 280; if (m < 0.5) { bg.globalAlpha = 1 - m * 2; bg.fillStyle = "#c026d3"; rr(bg, xx, by + 110, 240, 80, 40); bg.fill(); txt(bg, n0, xx + 120, by + 162, FM(900, 34), "#fff", "center"); }
+          else { bg.globalAlpha = (m - 0.5) * 2; chip(bg, n1, xx, by + 120, { font: FM(600, 34), h: 64, color: COL.text, dy: 12 }); } bg.globalAlpha = 1; });
+        txt(bg, "sentence case · one accent · no emoji labels", 130, by + 256, FM(500, 26), COL.muted);
+      }
+      function sDirector(t, a) {
+        backdrop(bg); chip(bg, "video-director", 90, 304, { font: FJ(700, 24), h: 40, stroke: COL.accent, color: COL.accent }); header(bg, "Your step-by-step guide", "", t, a);
+        const cols = [["TREATMENT.md", ["Idea in one sentence", "Hook by 3 s", "Three structures, one chosen", "Beat sheet in seconds", "Sound plan"], C.guide],
+                      ["FACTS.md", ["23,573 stars · GitHub API", "~100 KB · wc -c", "Licences · repo files", "3 renders · session log", "Notes · your own words"], C.open]];
+        cols.forEach(([name, rows, at], c) => { const x = 90 + c * 460, y = 360, w = 440, h = 980; const k = expoOut((t - at + 0.6) / 0.35); bg.globalAlpha = clamp(k, 0, 1); card(bg, x, y + (1 - k) * 40, w, h);
+          txt(bg, name, x + 28, y + 64 + (1 - k) * 40, FJ(800, 30)); rows.forEach((r, i) => { const rk = expoOut((t - at + 0.4 - i * 0.12) / 0.3); if (rk <= 0) return; bg.globalAlpha = rk; const ry = y + 110 + i * 170;
+            card(bg, x + 24, ry, w - 48, 148, { fill: COL.bg, r: 12 }); txt(bg, String(i + 1).padStart(2, "0"), x + 48, ry + 48, FJ(700, 24), COL.accent); const words = r.split(" · ");
+            { let fs = 32; bg.font = FM(700, fs); while (bg.measureText(words[0]).width > w - 96 && fs > 20) { fs -= 2; bg.font = FM(700, fs); } txt(bg, words[0], x + 48, ry + 96, FM(700, fs)); } if (words[1]) txt(bg, words[1], x + 48, ry + 132, FM(500, 24), COL.muted); }); bg.globalAlpha = 1; });
+      }
+      function sHyper(t, a) {
+        backdrop(bg); chip(bg, "hyperframes", 90, 232, { font: FJ(700, 26), h: 48, stroke: COL.accent, color: COL.accent }); txt(bg, "Code → frame", 330, 268, FM(800, 44));
+        const x = 90, y = 340, w = 440, h = 776; card(bg, x, y, w, h, { fill: COL.bg });
+        const code = ["const gum = new Mesh(", "  chewedGeo, wetGum);", "acid.color = 0x1b6b4a;", "stomach.bump = rugae;", "camera.push(t);", "render(t);"]; let n = clamp((t - C.code) / 2.0, 0, 1) * code.join("").length;
+        code.forEach((ln, i) => { const s = ln.slice(0, Math.max(0, Math.floor(n))); n -= ln.length; txt(bg, s, x + 28, y + 70 + i * 56, FJ(500, 26), i === 5 ? COL.accent : COL.text); });
+        card(bg, 552, 340, 436, 776, { fill: COL.s1, r: 12 }); if (t < 42.3) { const k = seg(t, C.code, 42.3); bg.fillStyle = COL.s2; rr(bg, 600, 700, 340 * k, 16, 8); bg.fill(); txt(bg, "compiling scene…", 770, 680, FM(600, 26), COL.muted, "center"); }
+        else { txt(fx, `t = ${(t - 42.3).toFixed(2)} s`, 970, 1100, FJ(700, 24), COL.text, "right"); }
+        const bk = expoOut((t - C.never) / 0.3); if (bk > 0) { bg.globalAlpha = bk; card(bg, 90, 1150, 900, 180, { fill: COL.s1 }); txt(bg, t >= LINES[19].s ? "It never could" : "A prompt can't direct anything", 540, 1258, FM(800, 48), COL.text, "center"); bg.globalAlpha = 1; }
+      }
+      function sOpen(t, a) {
+        backdrop(bg); header(bg, "Open source", "On GitHub, free to use", t, a);
+        const R = [["win4r", "video-director", "MIT"], ["heydamir", "unslop", "CC BY 4.0"], ["heygen-com", "hyperframes", "Apache 2.0"], ["Tejashmakwana", "motionmaxxing", "Apache 2.0"]];
+        card(bg, 90, 380, 900, 440); R.forEach(([o, n, l], i) => { const k = expoOut((t - C.repos + 0.3 - i * 0.15) / 0.3); if (k <= 0) return; bg.globalAlpha = k; const y = 400 + i * 104;
+          if (i) { bg.fillStyle = COL.line; bg.fillRect(110, y - 2, 860, 2); } icoBook(bg, 120, y + 30, 32, COL.muted); txt(bg, o + " / ", 176, y + 62, FM(600, 30), COL.link); bg.font = FM(600, 30); const ow = bg.measureText(o + " / ").width;
+          txt(bg, n, 176 + ow, y + 62, FM(800, 30), COL.link); chip(bg, l, 970, y + 30, { align: "right", font: FM(600, 22), h: 40, color: COL.muted }); bg.globalAlpha = 1; });
+        const rules = ["Plan before spending credits", "Hook readable by 3 s", "Every fact carries a source", "Strip the AI look", "Measure every render"];
+        if (t >= C.rules - 0.2) { txt(bg, "The rules themselves", 90, 890, FM(800, 40)); rules.forEach((r, i) => { const k = expoOut((t - C.rules - i * 0.2) / 0.3); if (k <= 0) return; bg.globalAlpha = k; const y = 920 + i * 84;
+          card(bg, 90 + (1 - k) * 60, y, 900, 72, { r: 12 }); bg.fillStyle = COL.accent; bg.fillRect(92 + (1 - k) * 60, y + 2, 6, 68); txt(bg, r, 124 + (1 - k) * 60, y + 47, FM(700, 32)); bg.globalAlpha = 1; }); }
+      }
+      const ITEMS = ["Treatment", "Timeline", "Facts", "Look", "Captions", "Voice", "Sound", "Final measure"];
+      function sChecklist(t, a) {
+        backdrop(bg); card(bg, 90, 240, 900, 1100); txt(bg, "Claude's checklist", 130, 316, FM(800, 52));
+        const sub = t >= C.notShow ? "What the video doesn't show you" : t >= C.check ? "Runs before I see a frame" : "More than instructions"; txt(bg, sub, 130, 364, FM(600, 30), COL.muted);
+        if (t >= C.kb) chip(bg, "4 files · ~100 KB", 950, 284, { align: "right", font: FM(700, 26), h: 48 });
+        const renderN = t >= C.redo ? 3 : t >= C.chk ? 2 : t >= C.draft ? 1 : 0; if (renderN) chip(bg, `Render ${renderN}`, 950, 340, { align: "right", font: FM(700, 24), h: 44, stroke: COL.accent, color: COL.accent });
+        const reruns = [C.draft, C.chk, C.redo].filter((r) => t >= r), base = reruns.length ? reruns[reruns.length - 1] : null;
+        ITEMS.forEach((it, i) => { const y = 420 + i * 112, rowIn = expoOut((t - C.check - i * 0.06) / 0.3); bg.globalAlpha = 0.25 + 0.75 * clamp(rowIn, 0, 1);
+          card(bg, 120, y, 840, 96, { fill: COL.bg, r: 12 }); txt(bg, String(i + 1).padStart(2, "0"), 148, y + 60, FJ(700, 26), COL.muted); txt(bg, it, 210, y + 62, FM(700, 38));
+          const passAt = base !== null ? base + 0.06 * i : C.items[i], passed = t >= passAt, pk = passed ? backOut((t - passAt) / 0.2, 2) : 0;
+          if (passed) { bg.save(); bg.translate(860, y + 48); bg.scale(0.8 + 0.2 * pk, 0.8 + 0.2 * pk); rr(bg, -84, -24, 168, 48, 24); bg.fillStyle = COL.passBg; bg.fill(); bg.strokeStyle = COL.pass; bg.lineWidth = 2; bg.stroke(); txt(bg, "✓ PASS", 0, 9, FM(800, 26), "#7ee787", "center"); bg.restore(); }
+          else { rr(bg, 776, y + 24, 168, 48, 24); bg.fillStyle = COL.s2; bg.fill(); txt(bg, "pending", 860, y + 56, FM(600, 24), COL.muted, "center"); } bg.globalAlpha = 1; });
+        if (t >= C.spec && t < C.notShow) { const k = expoOut((t - C.spec) / 0.3); bg.globalAlpha = k; chip(bg, "8 / 8 pass", 950, 340, { align: "right", font: FM(800, 24), h: 44, fill: COL.passBg, stroke: COL.pass, color: "#7ee787" }); bg.globalAlpha = 1; }
+      }
+      function sDrafts(t, a) {
+        backdrop(bg); txt(bg, "This gum video · 3 renders", 90, 270, FM(800, 48));
+        [["v1", "Draft 1"], ["v2", "Draft 2"], ["final", "Final"]].forEach(([n, lb], i) => { const k = expoOut((t - C.renders + 0.3 - i * 0.18) / 0.35); if (k <= 0) return; const x = 105 + i * 300, y = 310 + (1 - k) * 60; bg.globalAlpha = k;
+          if (IMG[n].complete) bg.drawImage(IMG[n], x, y, 270, 480); bg.strokeStyle = i === 2 ? COL.accent : COL.line; bg.lineWidth = i === 2 ? 3 : 2; rr(bg, x, y, 270, 480, 12); bg.stroke(); txt(bg, lb, x + 135, y + 530, FM(700, 32), COL.text, "center"); bg.globalAlpha = 1; });
+        [["Chewing gum, not gun", C.n1], ["Quieter whoosh", C.n2], ["Timeline up 80 px", C.n3]].forEach(([s, at], i) => { const k = t >= at ? backOut((t - at) / 0.22, 1.6) : 0; if (k <= 0) return; const y = 920 + i * 128;
+          bg.save(); bg.translate(540, y + 52); bg.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); card(bg, -450, -52, 900, 104, { fill: COL.s1, r: 14 }); chip(bg, "note", -420, -22, { font: FM(700, 22), h: 44, color: COL.muted });
+          txt(bg, s, -300, 16, FM(800, 44)); bg.restore(); });
+      }
+      function sSplit(t, a) {   // two columns, centred in y 340–1320; your notes dock into the skill files' tray
+        backdrop(bg); txt(bg, t >= C.you ? "The rest is you" : t >= C.system ? "The skills are the system" : "Your notes live in the skills", 90, 300, FM(800, 52));
+        const L1 = [["Plan", "video-director"], ["Strip slop", "unslop"], ["Render", "hyperframes"], ["QA", "motionmaxxing"]], R1 = [["Topic", C.topic], ["Eye", C.eye], ["Feedback", C.feedback]];
+        const sys = t >= C.system, you = t >= C.you, Y0 = 340, Hc = 980;
+        card(bg, 90, Y0, 440, Hc, { stroke: sys && !you ? COL.accent : COL.line, lw: sys && !you ? 3 : 2 }); card(bg, 550, Y0, 440, Hc, { stroke: you ? COL.accent : COL.line, lw: you ? 3 : 2 });
+        txt(bg, "4 skill files", 120, Y0 + 60, FM(800, 36)); txt(bg, "Your eye & feedback", 580, Y0 + 60, FM(800, 36));
+        L1.forEach(([n, f], i) => { const y = Y0 + 96 + i * 120; card(bg, 114, y, 392, 104, { fill: COL.bg, r: 12 }); txt(bg, n, 140, y + 50, FM(800, 34)); txt(bg, f, 140, y + 84, FJ(500, 22), COL.muted); });
+        const barY = Y0 + 590; if (t >= C.most) { const k = seg(t, C.most, C.most + 1.2); bg.fillStyle = COL.s2; rr(bg, 114, barY, 392, 24, 12); bg.fill(); bg.fillStyle = COL.accent; rr(bg, 114, barY, 392 * 0.8 * k, 24, 12); bg.fill(); txt(bg, "most of the video", 114, barY + 58, FM(600, 24), COL.muted); }
+        // notes tray: each note slides into its own slot inside the left card (clipped to the card, never over other text)
+        const trayY = Y0 + 730; txt(bg, "Notes inside", 120, trayY, FM(700, 24), COL.muted);
+        bg.save(); rr(bg, 92, trayY + 16, 436, Y0 + Hc - trayY - 18, 14); bg.clip();
+        ["Chewing gum, not gun", "Quieter whoosh", "Timeline up 80 px"].forEach((n, i) => { const k = expoOut((t - C.notesIn - i * 0.3) / 0.45); if (k <= 0) return; const y = trayY + 30 + i * 76;
+          bg.globalAlpha = k; chip(bg, n, 114 - (1 - k) * 460, y, { font: FM(700, 26), h: 60, dy: 11 }); bg.globalAlpha = 1; });
+        bg.restore();
+        R1.forEach(([n, at], i) => { const on = t >= at - 0.03, y = Y0 + 96 + i * 150; card(bg, 574, y, 392, 130, { fill: on ? "#132634" : COL.bg, stroke: on ? COL.accent : COL.line, r: 12 }); txt(bg, n, 604, y + 80, FM(800, 40), on ? COL.text : COL.muted); });
+        if (you) { const k = expoOut((t - C.you) / 0.3); bg.globalAlpha = k; txt(bg, "That's you", 580, Y0 + 600, FM(700, 30), COL.accent); bg.globalAlpha = 1; }
+      }
+      function sCta(t, a) {   // the comment card, centred; Quill hovers beside its header
+        backdrop(bg);
+        quill(t, 900, 640, 170, t >= C.c1word + 0.75 ? "excited" : "happy", t >= C.c1 ? "cheer" : "wave", 1);
+      }
+      const DRAW = { hook: sHook, trap: sTrap, bento: sBento, unslop: sUnslop, director: sDirector, hyperframes: sHyper, opensource: sOpen, checklist: sChecklist, drafts: sDrafts, split: sSplit, cta: sCta };
+
+      /* ---------- per frame ---------- */
+      const VID = [["gumHook", 0, 0], ["gumPip", 106, 992], ["gumCode", 552, 340]];
+      function renderAt(t) {
+        const [name, a, b, tr] = sceneAt(t);
+        // scene-in transition: a crisp scale-morph or a whip-pan with motion smear (no wipes, no stripes)
+        const k = expoOut((t - a) / 0.32), push = 1 + 0.035 * clamp((t - a) / Math.max(1, b - a), 0, 1), s = (tr === "scale" ? lerp(1.07, 1, k) : 1) * push, dx = tr === "whip" ? lerp(300, 0, k) : 0;   // slow push: no frozen holds
+        [bg, fx].forEach((g) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); g.setTransform(s, 0, 0, s, 540 * (1 - s) + dx, 960 * (1 - s)); });
+        bot.group.visible = false;
+        DRAW[name](t, a, b);
+        [bg, fx].forEach((g) => g.setTransform(1, 0, 0, 1, 0, 0));
+        if (tr === "whip" && k < 0.85) { bg.globalAlpha = 0.16 * (1 - k); for (let i = 1; i <= 3; i++) bg.drawImage($("bg"), dx * 0.12 * i, 0); bg.globalAlpha = 1; }
+        const T = (el, l, tp) => { el.style.transformOrigin = `${540 - l}px ${960 - tp}px`; el.style.transform = `translate(${dx.toFixed(1)}px,0) scale(${s.toFixed(4)})`; };
+        VID.forEach(([id, l, tp]) => T($(id), l, tp)); T($("quill"), 0, 0);
+        $("gumHook").style.opacity = name === "hook" ? 1 : 0; $("gumPip").style.opacity = name === "bento" ? 1 : 0; $("gumCode").style.opacity = name === "hyperframes" ? 1 : 0;
+        qr.render(qs, qcam);
+        $("hook").style.opacity = name === "hook" ? seg(t, 0, 0.15) : 0;
+        // closing comment box
+        const cb = $("cbox"), cOn = name === "cta" ? seg(t, C.c1 - 0.1, C.c1 + 0.25) : 0; cb.style.opacity = cOn;
+        { const pk = bell(t, C.desc + 1.38, C.desc + 1.68); cb.style.transform = `scale(${(1 + 0.09 * pk).toFixed(4)})`; cb.style.transformOrigin = "50% 50%"; }   // final settle ~1.2 s before the end
+        const typeWord = (word, at) => Math.floor(clamp((t - at) / 0.55, 0, 1) * word.length); let tx = "", caret = false, send = false;
+        if (t >= C.c2word - 0.05 && t < C.c2word + 0.75) { const n = typeWord("TUTORIAL", C.c2word); tx = "TUTORIAL".slice(0, n); caret = true; send = n === 8; }
+        else if (t >= C.c1word - 0.05 && t < C.c1word + 0.75) { const n = typeWord("DIRECTOR", C.c1word); tx = "DIRECTOR".slice(0, n); caret = true; send = n === 8; }
+        const te = $("cbText"); if (tx) { te.className = "txt"; te.innerHTML = tx + (caret ? '<span class="caret"></span>' : ""); } else { te.className = "txt ph"; te.innerHTML = "Add comment…"; }
+        $("cbSend").className = "send" + (send ? " on" : "");
+        $("post1").style.height = (96 * seg(t, C.c1word + 0.75, C.c1word + 1.0)).toFixed(1) + "px"; $("post2").style.height = (96 * seg(t, C.c2word + 0.75, C.c2word + 1.0)).toFixed(1) + "px";
+        $("cbFoot").style.height = (48 * seg(t, C.desc + 1.25, C.desc + 1.55)).toFixed(1) + "px";   // lands ~1.3 s before the end: a designed end hold
+        // captions (y 1450, below every card; cards end at y 1340)
+        let li = 0; while (li < LINES.length - 1 && t >= LINES[li + 1].s - 0.05) li++;
+        const L = LINES[li], on = t >= L.s - 0.03 && t < L.e + 0.1; $("cap").style.opacity = on ? 1 : 0;
+        if (on) { const ws = L.words, chunks = [[]];
+          ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n2, i) => n2 + ws[i].w.length + 1, 0); if (cur.length && len + w.w.length > 18) { chunks.push([]); cur = chunks[chunks.length - 1]; } cur.push(j); if (/[.,!?:]$/.test(w.w) || cur.length >= 3) chunks.push([]); });
+          let act = ws.findIndex((w) => t < w.e); if (act < 0) act = ws.length - 1; const ch = chunks.find((c) => c.includes(act)) || chunks[0], show = (w) => w.replace(/^(DIRECTOR|TUTORIAL)/, '"$1"');
+          $("cap").innerHTML = '<span class="ch">' + ch.map((j) => `<span class="${j === act && t >= ws[j].s ? "on" : ""}">${show(ws[j].w)}</span>`).join(" ") + "</span>"; }
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      const root = window.__timelines["director-cut"];
+      root.eventCallback("onUpdate", () => renderAt(root.time()));
+      document.fonts.ready.then(() => renderAt(root.time() || 0));
+      Promise.all(Object.values(IMG).map((im) => im.decode().catch(() => {}))).then(() => renderAt(root.time() || 0));
+      renderAt(window.__hfThreeTime || root.time() || 0);
+    </script>
+  </body>
+</html>

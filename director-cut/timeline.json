@@ -1,0 +1,2299 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 120.0,
+  "clock": "voice",
+  "register": "editorial",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": "The CTA is the closing comment box (111.4 s), as in the user's scene map; the hook text is on screen from frame 0.",
+  "vo": {
+   "status": "RENDERED",
+   "file": "assets/dialogue.wav",
+   "rateWps": null
+  }
+ },
+ "vo": [
+  {
+   "id": "L1",
+   "text": "I made this chewing gum video with Claude. You're wondering one thing.",
+   "from": 0.0,
+   "to": 4.496,
+   "words": [
+    {
+     "w": "I",
+     "t": 0.06
+    },
+    {
+     "w": "made",
+     "t": 0.248
+    },
+    {
+     "w": "this",
+     "t": 0.577
+    },
+    {
+     "w": "chewing",
+     "t": 0.813
+    },
+    {
+     "w": "gum",
+     "t": 1.236
+    },
+    {
+     "w": "video",
+     "t": 1.471
+    },
+    {
+     "w": "with",
+     "t": 1.848
+    },
+    {
+     "w": "Claude.",
+     "t": 2.036
+    },
+    {
+     "w": "You're",
+     "t": 3.071
+    },
+    {
+     "w": "wondering",
+     "t": 3.354
+    },
+    {
+     "w": "one",
+     "t": 4.013
+    },
+    {
+     "w": "thing.",
+     "t": 4.295
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "text": "What's the prompt?",
+   "from": 5.52,
+   "to": 6.246,
+   "words": [
+    {
+     "w": "What's",
+     "t": 5.52
+    },
+    {
+     "w": "the",
+     "t": 5.73
+    },
+    {
+     "w": "prompt?",
+     "t": 5.822
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "text": "Wrong question. Claude didn't make this alone. Not even close.",
+   "from": 7.18,
+   "to": 10.698,
+   "words": [
+    {
+     "w": "Wrong",
+     "t": 7.18
+    },
+    {
+     "w": "question.",
+     "t": 7.432
+    },
+    {
+     "w": "Claude",
+     "t": 8.232
+    },
+    {
+     "w": "didn't",
+     "t": 8.54
+    },
+    {
+     "w": "make",
+     "t": 8.725
+    },
+    {
+     "w": "this",
+     "t": 8.909
+    },
+    {
+     "w": "alone.",
+     "t": 9.032
+    },
+    {
+     "w": "Not",
+     "t": 9.709
+    },
+    {
+     "w": "even",
+     "t": 9.894
+    },
+    {
+     "w": "close.",
+     "t": 10.14
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "text": "Type make a cool motion video, and Claude hands you slop.",
+   "from": 11.34,
+   "to": 14.584,
+   "words": [
+    {
+     "w": "Type",
+     "t": 11.34
+    },
+    {
+     "w": "make",
+     "t": 11.74
+    },
+    {
+     "w": "a",
+     "t": 11.925
+    },
+    {
+     "w": "cool",
+     "t": 12.049
+    },
+    {
+     "w": "motion",
+     "t": 12.296
+    },
+    {
+     "w": "video,",
+     "t": 12.605
+    },
+    {
+     "w": "and",
+     "t": 13.224
+    },
+    {
+     "w": "Claude",
+     "t": 13.347
+    },
+    {
+     "w": "hands",
+     "t": 13.687
+    },
+    {
+     "w": "you",
+     "t": 13.842
+    },
+    {
+     "w": "slop.",
+     "t": 14.027
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "text": "The fix?",
+   "from": 15.26,
+   "to": 15.771,
+   "words": [
+    {
+     "w": "The",
+     "t": 15.26
+    },
+    {
+     "w": "fix?",
+     "t": 15.373
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "text": "Four directors.",
+   "from": 16.2,
+   "to": 16.983,
+   "words": [
+    {
+     "w": "Four",
+     "t": 16.2
+    },
+    {
+     "w": "directors.",
+     "t": 16.37
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "text": "Four free skill files, each written by a different person,",
+   "from": 17.36,
+   "to": 20.304,
+   "words": [
+    {
+     "w": "Four",
+     "t": 17.36
+    },
+    {
+     "w": "free",
+     "t": 17.62
+    },
+    {
+     "w": "skill",
+     "t": 17.87
+    },
+    {
+     "w": "files,",
+     "t": 18.119
+    },
+    {
+     "w": "each",
+     "t": 18.837
+    },
+    {
+     "w": "written",
+     "t": 19.055
+    },
+    {
+     "w": "by",
+     "t": 19.243
+    },
+    {
+     "w": "a",
+     "t": 19.336
+    },
+    {
+     "w": "different",
+     "t": 19.43
+    },
+    {
+     "w": "person,",
+     "t": 19.68
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "text": "loaded straight into Claude.",
+   "from": 20.38,
+   "to": 21.877,
+   "words": [
+    {
+     "w": "loaded",
+     "t": 20.38
+    },
+    {
+     "w": "straight",
+     "t": 20.708
+    },
+    {
+     "w": "into",
+     "t": 21.108
+    },
+    {
+     "w": "Claude.",
+     "t": 21.262
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "text": "Same Claude. Better direction.",
+   "from": 22.54,
+   "to": 24.386,
+   "words": [
+    {
+     "w": "Same",
+     "t": 22.54
+    },
+    {
+     "w": "Claude.",
+     "t": 22.816
+    },
+    {
+     "w": "Better",
+     "t": 23.505
+    },
+    {
+     "w": "direction.",
+     "t": 23.756
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "text": "This exact video, the one playing now?",
+   "from": 24.96,
+   "to": 26.968,
+   "words": [
+    {
+     "w": "This",
+     "t": 24.96
+    },
+    {
+     "w": "exact",
+     "t": 25.184
+    },
+    {
+     "w": "video,",
+     "t": 25.613
+    },
+    {
+     "w": "the",
+     "t": 26.165
+    },
+    {
+     "w": "one",
+     "t": 26.227
+    },
+    {
+     "w": "playing",
+     "t": 26.472
+    },
+    {
+     "w": "now?",
+     "t": 26.718
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "text": "Built with those same four skills, which means",
+   "from": 27.1,
+   "to": 29.424,
+   "words": [
+    {
+     "w": "Built",
+     "t": 27.1
+    },
+    {
+     "w": "with",
+     "t": 27.338
+    },
+    {
+     "w": "those",
+     "t": 27.498
+    },
+    {
+     "w": "same",
+     "t": 27.658
+    },
+    {
+     "w": "four",
+     "t": 27.872
+    },
+    {
+     "w": "skills,",
+     "t": 28.085
+    },
+    {
+     "w": "which",
+     "t": 28.805
+    },
+    {
+     "w": "means",
+     "t": 28.938
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "text": "you can build at this level, and the skills cost nothing.",
+   "from": 29.474,
+   "to": 32.341,
+   "words": [
+    {
+     "w": "you",
+     "t": 29.474
+    },
+    {
+     "w": "can",
+     "t": 29.662
+    },
+    {
+     "w": "build",
+     "t": 29.847
+    },
+    {
+     "w": "at",
+     "t": 30.001
+    },
+    {
+     "w": "this",
+     "t": 30.124
+    },
+    {
+     "w": "level,",
+     "t": 30.247
+    },
+    {
+     "w": "and",
+     "t": 30.801
+    },
+    {
+     "w": "the",
+     "t": 30.893
+    },
+    {
+     "w": "skills",
+     "t": 30.985
+    },
+    {
+     "w": "cost",
+     "t": 31.416
+    },
+    {
+     "w": "nothing.",
+     "t": 31.785
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "text": "One has twenty-three thousand GitHub stars.",
+   "from": 32.68,
+   "to": 34.954,
+   "words": [
+    {
+     "w": "One",
+     "t": 32.68
+    },
+    {
+     "w": "has",
+     "t": 32.93
+    },
+    {
+     "w": "twenty-three",
+     "t": 33.176
+    },
+    {
+     "w": "thousand",
+     "t": 33.791
+    },
+    {
+     "w": "GitHub",
+     "t": 34.222
+    },
+    {
+     "w": "stars.",
+     "t": 34.53
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "text": "And this breakdown?",
+   "from": 35.24,
+   "to": 36.205,
+   "words": [
+    {
+     "w": "And",
+     "t": 35.24
+    },
+    {
+     "w": "this",
+     "t": 35.409
+    },
+    {
+     "w": "breakdown?",
+     "t": 35.531
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "text": "It's your step-by-step guide.",
+   "from": 36.28,
+   "to": 37.76,
+   "words": [
+    {
+     "w": "It's",
+     "t": 36.28
+    },
+    {
+     "w": "your",
+     "t": 36.408
+    },
+    {
+     "w": "step-by-step",
+     "t": 36.593
+    },
+    {
+     "w": "guide.",
+     "t": 37.27
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "text": "Let's open it.",
+   "from": 38.36,
+   "to": 39.516,
+   "words": [
+    {
+     "w": "Let's",
+     "t": 38.36
+    },
+    {
+     "w": "open",
+     "t": 38.618
+    },
+    {
+     "w": "it.",
+     "t": 38.978
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "text": "But first, one thing nobody puts in the tutorial,",
+   "from": 40.1,
+   "to": 42.768,
+   "words": [
+    {
+     "w": "But",
+     "t": 40.1
+    },
+    {
+     "w": "first,",
+     "t": 40.249
+    },
+    {
+     "w": "one",
+     "t": 40.94
+    },
+    {
+     "w": "thing",
+     "t": 41.128
+    },
+    {
+     "w": "nobody",
+     "t": 41.442
+    },
+    {
+     "w": "puts",
+     "t": 41.819
+    },
+    {
+     "w": "in",
+     "t": 41.976
+    },
+    {
+     "w": "the",
+     "t": 42.038
+    },
+    {
+     "w": "tutorial,",
+     "t": 42.133
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "text": "because skip it, and none of this will work.",
+   "from": 42.94,
+   "to": 45.615,
+   "words": [
+    {
+     "w": "because",
+     "t": 42.94
+    },
+    {
+     "w": "skip",
+     "t": 43.357
+    },
+    {
+     "w": "it,",
+     "t": 43.599
+    },
+    {
+     "w": "and",
+     "t": 44.124
+    },
+    {
+     "w": "none",
+     "t": 44.326
+    },
+    {
+     "w": "of",
+     "t": 44.528
+    },
+    {
+     "w": "this",
+     "t": 44.65
+    },
+    {
+     "w": "will",
+     "t": 44.892
+    },
+    {
+     "w": "work.",
+     "t": 45.054
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "text": "A prompt can't direct anything.",
+   "from": 46.18,
+   "to": 47.974,
+   "words": [
+    {
+     "w": "A",
+     "t": 46.18
+    },
+    {
+     "w": "prompt",
+     "t": 46.309
+    },
+    {
+     "w": "can't",
+     "t": 46.678
+    },
+    {
+     "w": "direct",
+     "t": 47.109
+    },
+    {
+     "w": "anything.",
+     "t": 47.355
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "text": "It never could.",
+   "from": 48.34,
+   "to": 49.36,
+   "words": [
+    {
+     "w": "It",
+     "t": 48.34
+    },
+    {
+     "w": "never",
+     "t": 48.498
+    },
+    {
+     "w": "could.",
+     "t": 48.744
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "text": "And no, I'm not selling you a course.",
+   "from": 49.56,
+   "to": 52.152,
+   "words": [
+    {
+     "w": "And",
+     "t": 49.56
+    },
+    {
+     "w": "no,",
+     "t": 49.882
+    },
+    {
+     "w": "I'm",
+     "t": 50.345
+    },
+    {
+     "w": "not",
+     "t": 50.682
+    },
+    {
+     "w": "selling",
+     "t": 50.893
+    },
+    {
+     "w": "you",
+     "t": 51.229
+    },
+    {
+     "w": "a",
+     "t": 51.314
+    },
+    {
+     "w": "course.",
+     "t": 51.482
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "text": "Every skill here is open source, on GitHub, right now.",
+   "from": 52.78,
+   "to": 55.615,
+   "words": [
+    {
+     "w": "Every",
+     "t": 52.78
+    },
+    {
+     "w": "skill",
+     "t": 53.023
+    },
+    {
+     "w": "here",
+     "t": 53.248
+    },
+    {
+     "w": "is",
+     "t": 53.473
+    },
+    {
+     "w": "open",
+     "t": 53.642
+    },
+    {
+     "w": "source,",
+     "t": 53.923
+    },
+    {
+     "w": "on",
+     "t": 54.429
+    },
+    {
+     "w": "GitHub,",
+     "t": 54.541
+    },
+    {
+     "w": "right",
+     "t": 55.103
+    },
+    {
+     "w": "now.",
+     "t": 55.272
+    }
+   ]
+  },
+  {
+   "id": "L23",
+   "text": "What you get is better: the rules themselves.",
+   "from": 55.74,
+   "to": 58.194,
+   "words": [
+    {
+     "w": "What",
+     "t": 55.74
+    },
+    {
+     "w": "you",
+     "t": 55.908
+    },
+    {
+     "w": "get",
+     "t": 56.022
+    },
+    {
+     "w": "is",
+     "t": 56.25
+    },
+    {
+     "w": "better:",
+     "t": 56.421
+    },
+    {
+     "w": "the",
+     "t": 57.106
+    },
+    {
+     "w": "rules",
+     "t": 57.22
+    },
+    {
+     "w": "themselves.",
+     "t": 57.505
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "text": "And each file is more than instructions.",
+   "from": 58.32,
+   "to": 60.731,
+   "words": [
+    {
+     "w": "And",
+     "t": 58.32
+    },
+    {
+     "w": "each",
+     "t": 58.526
+    },
+    {
+     "w": "file",
+     "t": 58.746
+    },
+    {
+     "w": "is",
+     "t": 59.186
+    },
+    {
+     "w": "more",
+     "t": 59.516
+    },
+    {
+     "w": "than",
+     "t": 59.7
+    },
+    {
+     "w": "instructions.",
+     "t": 60.14
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "text": "It's a checklist Claude must pass before I see a frame.",
+   "from": 61.26,
+   "to": 64.649,
+   "words": [
+    {
+     "w": "It's",
+     "t": 61.26
+    },
+    {
+     "w": "a",
+     "t": 61.412
+    },
+    {
+     "w": "checklist",
+     "t": 61.615
+    },
+    {
+     "w": "Claude",
+     "t": 62.061
+    },
+    {
+     "w": "must",
+     "t": 62.508
+    },
+    {
+     "w": "pass",
+     "t": 62.71
+    },
+    {
+     "w": "before",
+     "t": 63.319
+    },
+    {
+     "w": "I",
+     "t": 63.603
+    },
+    {
+     "w": "see",
+     "t": 63.765
+    },
+    {
+     "w": "a",
+     "t": 63.927
+    },
+    {
+     "w": "frame.",
+     "t": 64.211
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "text": "About one hundred kilobytes that teach Claude",
+   "from": 65.52,
+   "to": 67.335,
+   "words": [
+    {
+     "w": "About",
+     "t": 65.52
+    },
+    {
+     "w": "one",
+     "t": 65.761
+    },
+    {
+     "w": "hundred",
+     "t": 65.924
+    },
+    {
+     "w": "kilobytes",
+     "t": 66.195
+    },
+    {
+     "w": "that",
+     "t": 66.628
+    },
+    {
+     "w": "teach",
+     "t": 66.737
+    },
+    {
+     "w": "Claude",
+     "t": 66.899
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "text": "to plan, design and check like a crew.",
+   "from": 67.46,
+   "to": 70.002,
+   "words": [
+    {
+     "w": "to",
+     "t": 67.46
+    },
+    {
+     "w": "plan,",
+     "t": 67.566
+    },
+    {
+     "w": "design",
+     "t": 68.322
+    },
+    {
+     "w": "and",
+     "t": 68.684
+    },
+    {
+     "w": "check",
+     "t": 68.947
+    },
+    {
+     "w": "like",
+     "t": 69.276
+    },
+    {
+     "w": "a",
+     "t": 69.451
+    },
+    {
+     "w": "crew.",
+     "t": 69.539
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "text": "Treatment, timeline, facts, look,",
+   "from": 70.86,
+   "to": 73.861,
+   "words": [
+    {
+     "w": "Treatment,",
+     "t": 70.86
+    },
+    {
+     "w": "timeline,",
+     "t": 71.617
+    },
+    {
+     "w": "facts,",
+     "t": 72.485
+    },
+    {
+     "w": "look,",
+     "t": 73.427
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "text": "captions, voice, sound, and the final measure.",
+   "from": 74.18,
+   "to": 76.861,
+   "words": [
+    {
+     "w": "captions,",
+     "t": 74.18
+    },
+    {
+     "w": "voice,",
+     "t": 74.881
+    },
+    {
+     "w": "sound,",
+     "t": 75.496
+    },
+    {
+     "w": "and",
+     "t": 76.081
+    },
+    {
+     "w": "the",
+     "t": 76.235
+    },
+    {
+     "w": "final",
+     "t": 76.358
+    },
+    {
+     "w": "measure.",
+     "t": 76.604
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "text": "Not one prompt. Four specialists in four small files.",
+   "from": 77.24,
+   "to": 80.69,
+   "words": [
+    {
+     "w": "Not",
+     "t": 77.24
+    },
+    {
+     "w": "one",
+     "t": 77.572
+    },
+    {
+     "w": "prompt.",
+     "t": 77.812
+    },
+    {
+     "w": "Four",
+     "t": 78.59
+    },
+    {
+     "w": "specialists",
+     "t": 78.77
+    },
+    {
+     "w": "in",
+     "t": 79.369
+    },
+    {
+     "w": "four",
+     "t": 79.548
+    },
+    {
+     "w": "small",
+     "t": 79.848
+    },
+    {
+     "w": "files.",
+     "t": 80.087
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "text": "Here's what the video doesn't show you.",
+   "from": 80.82,
+   "to": 82.526,
+   "words": [
+    {
+     "w": "Here's",
+     "t": 80.82
+    },
+    {
+     "w": "what",
+     "t": 81.044
+    },
+    {
+     "w": "the",
+     "t": 81.127
+    },
+    {
+     "w": "video",
+     "t": 81.209
+    },
+    {
+     "w": "doesn't",
+     "t": 81.648
+    },
+    {
+     "w": "show",
+     "t": 81.922
+    },
+    {
+     "w": "you.",
+     "t": 82.169
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "text": "Every note I gave Claude made it better.",
+   "from": 82.6,
+   "to": 85.255,
+   "words": [
+    {
+     "w": "Every",
+     "t": 82.6
+    },
+    {
+     "w": "note",
+     "t": 83.048
+    },
+    {
+     "w": "I",
+     "t": 83.294
+    },
+    {
+     "w": "gave",
+     "t": 83.458
+    },
+    {
+     "w": "Claude",
+     "t": 83.703
+    },
+    {
+     "w": "made",
+     "t": 84.195
+    },
+    {
+     "w": "it",
+     "t": 84.44
+    },
+    {
+     "w": "better.",
+     "t": 84.604
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "text": "Each draft, each check, each redo.",
+   "from": 85.78,
+   "to": 88.544,
+   "words": [
+    {
+     "w": "Each",
+     "t": 85.78
+    },
+    {
+     "w": "draft,",
+     "t": 86.017
+    },
+    {
+     "w": "each",
+     "t": 86.748
+    },
+    {
+     "w": "check,",
+     "t": 87.014
+    },
+    {
+     "w": "each",
+     "t": 87.679
+    },
+    {
+     "w": "redo.",
+     "t": 87.945
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "text": "This gum video alone? Three renders.",
+   "from": 89.06,
+   "to": 91.218,
+   "words": [
+    {
+     "w": "This",
+     "t": 89.06
+    },
+    {
+     "w": "gum",
+     "t": 89.282
+    },
+    {
+     "w": "video",
+     "t": 89.528
+    },
+    {
+     "w": "alone?",
+     "t": 89.774
+    },
+    {
+     "w": "Three",
+     "t": 90.574
+    },
+    {
+     "w": "renders.",
+     "t": 90.759
+    }
+   ]
+  },
+  {
+   "id": "L35",
+   "text": "Chewing gum, not gun.",
+   "from": 91.62,
+   "to": 93.069,
+   "words": [
+    {
+     "w": "Chewing",
+     "t": 91.62
+    },
+    {
+     "w": "gum,",
+     "t": 91.955
+    },
+    {
+     "w": "not",
+     "t": 92.542
+    },
+    {
+     "w": "gun.",
+     "t": 92.862
+    }
+   ]
+  },
+  {
+   "id": "L36",
+   "text": "Quieter whoosh.",
+   "from": 93.119,
+   "to": 94.208,
+   "words": [
+    {
+     "w": "Quieter",
+     "t": 93.119
+    },
+    {
+     "w": "whoosh.",
+     "t": 93.593
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "text": "Move the timeline up eighty pixels.",
+   "from": 94.28,
+   "to": 96.059,
+   "words": [
+    {
+     "w": "Move",
+     "t": 94.28
+    },
+    {
+     "w": "the",
+     "t": 94.471
+    },
+    {
+     "w": "timeline",
+     "t": 94.563
+    },
+    {
+     "w": "up",
+     "t": 95.056
+    },
+    {
+     "w": "eighty",
+     "t": 95.363
+    },
+    {
+     "w": "pixels.",
+     "t": 95.61
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "text": "Now those notes live inside the skills.",
+   "from": 96.52,
+   "to": 98.644,
+   "words": [
+    {
+     "w": "Now",
+     "t": 96.52
+    },
+    {
+     "w": "those",
+     "t": 96.749
+    },
+    {
+     "w": "notes",
+     "t": 96.945
+    },
+    {
+     "w": "live",
+     "t": 97.27
+    },
+    {
+     "w": "inside",
+     "t": 97.531
+    },
+    {
+     "w": "the",
+     "t": 97.987
+    },
+    {
+     "w": "skills.",
+     "t": 98.052
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "text": "The skills are the system.",
+   "from": 99.22,
+   "to": 100.598,
+   "words": [
+    {
+     "w": "The",
+     "t": 99.22
+    },
+    {
+     "w": "skills",
+     "t": 99.373
+    },
+    {
+     "w": "are",
+     "t": 99.927
+    },
+    {
+     "w": "the",
+     "t": 100.081
+    },
+    {
+     "w": "system.",
+     "t": 100.235
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "text": "They handle most of the video.",
+   "from": 100.96,
+   "to": 102.938,
+   "words": [
+    {
+     "w": "They",
+     "t": 100.96
+    },
+    {
+     "w": "handle",
+     "t": 101.362
+    },
+    {
+     "w": "most",
+     "t": 101.627
+    },
+    {
+     "w": "of",
+     "t": 101.98
+    },
+    {
+     "w": "the",
+     "t": 102.112
+    },
+    {
+     "w": "video.",
+     "t": 102.244
+    }
+   ]
+  },
+  {
+   "id": "L41",
+   "text": "The rest is you.",
+   "from": 103.46,
+   "to": 104.979,
+   "words": [
+    {
+     "w": "The",
+     "t": 103.46
+    },
+    {
+     "w": "rest",
+     "t": 103.697
+    },
+    {
+     "w": "is",
+     "t": 104.45
+    },
+    {
+     "w": "you.",
+     "t": 104.732
+    }
+   ]
+  },
+  {
+   "id": "L42",
+   "text": "Your topic. Your eye. Your feedback.",
+   "from": 105.94,
+   "to": 108.53,
+   "words": [
+    {
+     "w": "Your",
+     "t": 105.94
+    },
+    {
+     "w": "topic.",
+     "t": 106.128
+    },
+    {
+     "w": "Your",
+     "t": 106.871
+    },
+    {
+     "w": "eye.",
+     "t": 107.099
+    },
+    {
+     "w": "Your",
+     "t": 107.785
+    },
+    {
+     "w": "feedback.",
+     "t": 107.957
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "text": "Four authors already solved the hard part for you.",
+   "from": 108.66,
+   "to": 110.877,
+   "words": [
+    {
+     "w": "Four",
+     "t": 108.66
+    },
+    {
+     "w": "authors",
+     "t": 108.85
+    },
+    {
+     "w": "already",
+     "t": 109.281
+    },
+    {
+     "w": "solved",
+     "t": 109.65
+    },
+    {
+     "w": "the",
+     "t": 109.866
+    },
+    {
+     "w": "hard",
+     "t": 109.958
+    },
+    {
+     "w": "part",
+     "t": 110.204
+    },
+    {
+     "w": "for",
+     "t": 110.389
+    },
+    {
+     "w": "you.",
+     "t": 110.573
+    }
+   ]
+  },
+  {
+   "id": "L44",
+   "text": "Comment DIRECTOR for the links.",
+   "from": 111.44,
+   "to": 112.871,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 111.44
+    },
+    {
+     "w": "DIRECTOR",
+     "t": 111.753
+    },
+    {
+     "w": "for",
+     "t": 112.222
+    },
+    {
+     "w": "the",
+     "t": 112.31
+    },
+    {
+     "w": "links.",
+     "t": 112.398
+    }
+   ]
+  },
+  {
+   "id": "L45",
+   "text": "Comment TUTORIAL, and I'll make part two next.",
+   "from": 113.0,
+   "to": 116.382,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 113.0
+    },
+    {
+     "w": "TUTORIAL,",
+     "t": 113.563
+    },
+    {
+     "w": "and",
+     "t": 114.668
+    },
+    {
+     "w": "I'll",
+     "t": 114.8
+    },
+    {
+     "w": "make",
+     "t": 114.977
+    },
+    {
+     "w": "part",
+     "t": 115.286
+    },
+    {
+     "w": "two",
+     "t": 115.552
+    },
+    {
+     "w": "next.",
+     "t": 115.773
+    }
+   ]
+  },
+  {
+   "id": "L46",
+   "text": "Or read the description.",
+   "from": 117.14,
+   "to": 118.316,
+   "words": [
+    {
+     "w": "Or",
+     "t": 117.14
+    },
+    {
+     "w": "read",
+     "t": 117.486
+    },
+    {
+     "w": "the",
+     "t": 117.646
+    },
+    {
+     "w": "description.",
+     "t": 117.935
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 4.0,
+   "beats": {},
+   "reads": [
+    {
+     "what": "I made this chewing gum video with Claude. You're wondering one thing.",
+     "from": 0.0,
+     "to": 4.496
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "trap",
+   "start": 4.0,
+   "end": 16.1,
+   "beats": {},
+   "reads": [
+    {
+     "what": "What's the prompt?",
+     "from": 5.52,
+     "to": 6.246
+    },
+    {
+     "what": "Wrong question. Claude didn't make this alone. Not even close.",
+     "from": 7.18,
+     "to": 10.698
+    },
+    {
+     "what": "Type make a cool motion video, and Claude hands you slop.",
+     "from": 11.34,
+     "to": 14.584
+    },
+    {
+     "what": "The fix?",
+     "from": 15.26,
+     "to": 15.86
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "bento",
+   "start": 16.1,
+   "end": 32.48,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Four directors.",
+     "from": 16.2,
+     "to": 16.983
+    },
+    {
+     "what": "Four free skill files, each written by a different person,",
+     "from": 17.36,
+     "to": 20.304
+    },
+    {
+     "what": "loaded straight into Claude.",
+     "from": 20.38,
+     "to": 21.877
+    },
+    {
+     "what": "Same Claude. Better direction.",
+     "from": 22.54,
+     "to": 24.386
+    },
+    {
+     "what": "This exact video, the one playing now?",
+     "from": 24.96,
+     "to": 26.968
+    },
+    {
+     "what": "Built with those same four skills, which means",
+     "from": 27.1,
+     "to": 29.424
+    },
+    {
+     "what": "you can build at this level, and the skills cost nothing.",
+     "from": 29.474,
+     "to": 32.341
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "unslop",
+   "start": 32.48,
+   "end": 35.14,
+   "beats": {},
+   "reads": [
+    {
+     "what": "One has twenty-three thousand GitHub stars.",
+     "from": 32.68,
+     "to": 34.954
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "director",
+   "start": 35.14,
+   "end": 40.0,
+   "beats": {},
+   "reads": [
+    {
+     "what": "And this breakdown?",
+     "from": 35.24,
+     "to": 36.205
+    },
+    {
+     "what": "It's your step-by-step guide.",
+     "from": 36.28,
+     "to": 37.76
+    },
+    {
+     "what": "Let's open it.",
+     "from": 38.36,
+     "to": 39.516
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "hyperframes",
+   "start": 40.0,
+   "end": 49.46,
+   "beats": {},
+   "reads": [
+    {
+     "what": "But first, one thing nobody puts in the tutorial,",
+     "from": 40.1,
+     "to": 42.768
+    },
+    {
+     "what": "because skip it, and none of this will work.",
+     "from": 42.94,
+     "to": 45.615
+    },
+    {
+     "what": "A prompt can't direct anything.",
+     "from": 46.18,
+     "to": 47.974
+    },
+    {
+     "what": "It never could.",
+     "from": 48.34,
+     "to": 49.36
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "opensource",
+   "start": 49.46,
+   "end": 58.22,
+   "beats": {},
+   "reads": [
+    {
+     "what": "And no, I'm not selling you a course.",
+     "from": 49.56,
+     "to": 52.152
+    },
+    {
+     "what": "Every skill here is open source, on GitHub, right now.",
+     "from": 52.78,
+     "to": 55.615
+    },
+    {
+     "what": "What you get is better: the rules themselves.",
+     "from": 55.74,
+     "to": 58.194
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "checklist",
+   "start": 58.22,
+   "end": 88.86,
+   "beats": {},
+   "reads": [
+    {
+     "what": "And each file is more than instructions.",
+     "from": 58.32,
+     "to": 60.731
+    },
+    {
+     "what": "It's a checklist Claude must pass before I see a frame.",
+     "from": 61.26,
+     "to": 64.649
+    },
+    {
+     "what": "About one hundred kilobytes that teach Claude",
+     "from": 65.52,
+     "to": 67.335
+    },
+    {
+     "what": "to plan, design and check like a crew.",
+     "from": 67.46,
+     "to": 70.002
+    },
+    {
+     "what": "Treatment, timeline, facts, look,",
+     "from": 70.86,
+     "to": 73.861
+    },
+    {
+     "what": "captions, voice, sound, and the final measure.",
+     "from": 74.18,
+     "to": 76.861
+    },
+    {
+     "what": "Not one prompt. Four specialists in four small files.",
+     "from": 77.24,
+     "to": 80.69
+    },
+    {
+     "what": "Here's what the video doesn't show you.",
+     "from": 80.82,
+     "to": 82.526
+    },
+    {
+     "what": "Every note I gave Claude made it better.",
+     "from": 82.6,
+     "to": 85.255
+    },
+    {
+     "what": "Each draft, each check, each redo.",
+     "from": 85.78,
+     "to": 88.544
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "drafts",
+   "start": 88.86,
+   "end": 96.42,
+   "beats": {},
+   "reads": [
+    {
+     "what": "This gum video alone? Three renders.",
+     "from": 89.06,
+     "to": 91.218
+    },
+    {
+     "what": "Chewing gum, not gun.",
+     "from": 91.62,
+     "to": 93.069
+    },
+    {
+     "what": "Quieter whoosh.",
+     "from": 93.119,
+     "to": 94.208
+    },
+    {
+     "what": "Move the timeline up eighty pixels.",
+     "from": 94.28,
+     "to": 96.059
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "split",
+   "start": 96.42,
+   "end": 108.56,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Now those notes live inside the skills.",
+     "from": 96.52,
+     "to": 98.644
+    },
+    {
+     "what": "The skills are the system.",
+     "from": 99.22,
+     "to": 100.598
+    },
+    {
+     "what": "They handle most of the video.",
+     "from": 100.96,
+     "to": 102.938
+    },
+    {
+     "what": "The rest is you.",
+     "from": 103.46,
+     "to": 104.979
+    },
+    {
+     "what": "Your topic. Your eye. Your feedback.",
+     "from": 105.94,
+     "to": 108.53
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  },
+  {
+   "id": "cta",
+   "start": 108.56,
+   "end": 120.0,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Four authors already solved the hard part for you.",
+     "from": 108.66,
+     "to": 110.877
+    },
+    {
+     "what": "Comment DIRECTOR for the links.",
+     "from": 111.44,
+     "to": 112.871
+    },
+    {
+     "what": "Comment TUTORIAL, and I'll make part two next.",
+     "from": 113.0,
+     "to": 116.382
+    },
+    {
+     "what": "Or read the description.",
+     "from": 117.14,
+     "to": 118.316
+    }
+   ],
+   "transitionOut": {
+    "type": "scale-morph/whip into the next scene",
+    "dur": 0.3,
+    "why": "next beat of the story"
+   }
+  }
+ ],
+ "cuts": [
+  4.0,
+  16.1,
+  32.48,
+  35.14,
+  40.0,
+  49.46,
+  58.22,
+  88.86,
+  96.42,
+  108.56
+ ],
+ "hero": {
+  "t": 103.46,
+  "what": "the split card: 4 skill files vs your eye and feedback"
+ },
+ "silences": [],
+ "captions": [
+  {
+   "from": 0.0,
+   "to": 4.496,
+   "text": "I made this chewing gum video with Claude. You're wondering one thing.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 5.52,
+   "to": 6.246,
+   "text": "What's the prompt?",
+   "src": "vo:L2"
+  },
+  {
+   "from": 7.18,
+   "to": 10.698,
+   "text": "Wrong question. Claude didn't make this alone. Not even close.",
+   "src": "vo:L3"
+  },
+  {
+   "from": 11.34,
+   "to": 14.584,
+   "text": "Type make a cool motion video, and Claude hands you slop.",
+   "src": "vo:L4"
+  },
+  {
+   "from": 15.26,
+   "to": 15.771,
+   "text": "The fix?",
+   "src": "vo:L5"
+  },
+  {
+   "from": 16.2,
+   "to": 16.983,
+   "text": "Four directors.",
+   "src": "vo:L6"
+  },
+  {
+   "from": 17.36,
+   "to": 20.304,
+   "text": "Four free skill files, each written by a different person,",
+   "src": "vo:L7"
+  },
+  {
+   "from": 20.38,
+   "to": 21.877,
+   "text": "loaded straight into Claude.",
+   "src": "vo:L8"
+  },
+  {
+   "from": 22.54,
+   "to": 24.386,
+   "text": "Same Claude. Better direction.",
+   "src": "vo:L9"
+  },
+  {
+   "from": 24.96,
+   "to": 26.968,
+   "text": "This exact video, the one playing now?",
+   "src": "vo:L10"
+  },
+  {
+   "from": 27.1,
+   "to": 29.424,
+   "text": "Built with those same four skills, which means",
+   "src": "vo:L11"
+  },
+  {
+   "from": 29.474,
+   "to": 32.341,
+   "text": "you can build at this level, and the skills cost nothing.",
+   "src": "vo:L12"
+  },
+  {
+   "from": 32.68,
+   "to": 34.954,
+   "text": "One has twenty-three thousand GitHub stars.",
+   "src": "vo:L13"
+  },
+  {
+   "from": 35.24,
+   "to": 36.205,
+   "text": "And this breakdown?",
+   "src": "vo:L14"
+  },
+  {
+   "from": 36.28,
+   "to": 37.76,
+   "text": "It's your step-by-step guide.",
+   "src": "vo:L15"
+  },
+  {
+   "from": 38.36,
+   "to": 39.516,
+   "text": "Let's open it.",
+   "src": "vo:L16"
+  },
+  {
+   "from": 40.1,
+   "to": 42.768,
+   "text": "But first, one thing nobody puts in the tutorial,",
+   "src": "vo:L17"
+  },
+  {
+   "from": 42.94,
+   "to": 45.615,
+   "text": "because skip it, and none of this will work.",
+   "src": "vo:L18"
+  },
+  {
+   "from": 46.18,
+   "to": 47.974,
+   "text": "A prompt can't direct anything.",
+   "src": "vo:L19"
+  },
+  {
+   "from": 48.34,
+   "to": 49.36,
+   "text": "It never could.",
+   "src": "vo:L20"
+  },
+  {
+   "from": 49.56,
+   "to": 52.152,
+   "text": "And no, I'm not selling you a course.",
+   "src": "vo:L21"
+  },
+  {
+   "from": 52.78,
+   "to": 55.615,
+   "text": "Every skill here is open source, on GitHub, right now.",
+   "src": "vo:L22"
+  },
+  {
+   "from": 55.74,
+   "to": 58.194,
+   "text": "What you get is better: the rules themselves.",
+   "src": "vo:L23"
+  },
+  {
+   "from": 58.32,
+   "to": 60.731,
+   "text": "And each file is more than instructions.",
+   "src": "vo:L24"
+  },
+  {
+   "from": 61.26,
+   "to": 64.649,
+   "text": "It's a checklist Claude must pass before I see a frame.",
+   "src": "vo:L25"
+  },
+  {
+   "from": 65.52,
+   "to": 67.335,
+   "text": "About one hundred kilobytes that teach Claude",
+   "src": "vo:L26"
+  },
+  {
+   "from": 67.46,
+   "to": 70.002,
+   "text": "to plan, design and check like a crew.",
+   "src": "vo:L27"
+  },
+  {
+   "from": 70.86,
+   "to": 73.861,
+   "text": "Treatment, timeline, facts, look,",
+   "src": "vo:L28"
+  },
+  {
+   "from": 74.18,
+   "to": 76.861,
+   "text": "captions, voice, sound, and the final measure.",
+   "src": "vo:L29"
+  },
+  {
+   "from": 77.24,
+   "to": 80.69,
+   "text": "Not one prompt. Four specialists in four small files.",
+   "src": "vo:L30"
+  },
+  {
+   "from": 80.82,
+   "to": 82.526,
+   "text": "Here's what the video doesn't show you.",
+   "src": "vo:L31"
+  },
+  {
+   "from": 82.6,
+   "to": 85.255,
+   "text": "Every note I gave Claude made it better.",
+   "src": "vo:L32"
+  },
+  {
+   "from": 85.78,
+   "to": 88.544,
+   "text": "Each draft, each check, each redo.",
+   "src": "vo:L33"
+  },
+  {
+   "from": 89.06,
+   "to": 91.218,
+   "text": "This gum video alone? Three renders.",
+   "src": "vo:L34"
+  },
+  {
+   "from": 91.62,
+   "to": 93.069,
+   "text": "Chewing gum, not gun.",
+   "src": "vo:L35"
+  },
+  {
+   "from": 93.119,
+   "to": 94.208,
+   "text": "Quieter whoosh.",
+   "src": "vo:L36"
+  },
+  {
+   "from": 94.28,
+   "to": 96.059,
+   "text": "Move the timeline up eighty pixels.",
+   "src": "vo:L37"
+  },
+  {
+   "from": 96.52,
+   "to": 98.644,
+   "text": "Now those notes live inside the skills.",
+   "src": "vo:L38"
+  },
+  {
+   "from": 99.22,
+   "to": 100.598,
+   "text": "The skills are the system.",
+   "src": "vo:L39"
+  },
+  {
+   "from": 100.96,
+   "to": 102.938,
+   "text": "They handle most of the video.",
+   "src": "vo:L40"
+  },
+  {
+   "from": 103.46,
+   "to": 104.979,
+   "text": "The rest is you.",
+   "src": "vo:L41"
+  },
+  {
+   "from": 105.94,
+   "to": 108.53,
+   "text": "Your topic. Your eye. Your feedback.",
+   "src": "vo:L42"
+  },
+  {
+   "from": 108.66,
+   "to": 110.877,
+   "text": "Four authors already solved the hard part for you.",
+   "src": "vo:L43"
+  },
+  {
+   "from": 111.44,
+   "to": 112.871,
+   "text": "Comment DIRECTOR for the links.",
+   "src": "vo:L44"
+  },
+  {
+   "from": 113.0,
+   "to": 116.382,
+   "text": "Comment TUTORIAL, and I'll make part two next.",
+   "src": "vo:L45"
+  },
+  {
+   "from": 117.14,
+   "to": 118.316,
+   "text": "Or read the description.",
+   "src": "vo:L46"
+  }
+ ],
+ "texts": [
+  {
+   "id": "hook",
+   "text": "Stop asking for the prompt",
+   "from": 0.2,
+   "to": 3.8,
+   "role": "hook",
+   "px": 88,
+   "box": [
+    150,
+    350,
+    780,
+    192
+   ]
+  },
+  {
+   "id": "slop",
+   "text": "AI slop",
+   "from": 14.327,
+   "to": 16.05,
+   "role": "term",
+   "px": 64,
+   "box": [
+    588,
+    858,
+    264,
+    76
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "Comment \"DIRECTOR\"",
+   "from": 111.84,
+   "to": 119.7,
+   "role": "cta",
+   "px": 52,
+   "box": [
+    124,
+    592,
+    580,
+    64
+   ]
+  }
+ ],
+ "terms": [
+  "slop",
+  "director",
+  "skill"
+ ]
+}

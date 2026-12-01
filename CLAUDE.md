@@ -166,6 +166,13 @@ git push -u origin claude/lucid-ritchie-xvwgs7
 - Verify every figure against a primary source before building, and keep a note of the sources for the description.
 - **Always use the `unslop` skill on every new video** (`.claude/skills/unslop/`, heydamir/unslop, CC BY 4.0). Invoke it before the first draft render and apply it to everything HTML/CSS on screen: hook banners, badges, tags, cards, timeline HUDs, CTA pills, terminal pills and captions. Run its audit (`references/signs.md`), write its five-line direction from the video's topic, then fix spacing, color, icons, copy, type, layout, details and motion in its order. Keep the 3D scene as the one bright element and the overlays quiet (no glows, no emoji-as-labels, no uppercase tracked labels unless the direction calls for them). Mention the audit result and direction when you deliver the draft. The user's own specs (exact banner text, positions, colors, safe zones) win where they conflict with unslop.
 
+## Anti-slop staging & transitions (strict, set by the user Nov 2026)
+
+- Never render plain white text on an empty `#000` slide. Every text beat must sit over a designed UI card, a subtle textured backdrop, or an active scene.
+- Never use horizontal Venetian-blind or TV-static scanline bar wipes. Use clean camera cuts, scale morphs or whip-pans.
+- Never repeat the exact same static stage/camera angle for more than 2 consecutive beats, and never leave a screen or billboard blank during narration.
+- Always use `characters/puppet/` (the user's exact cut-out art) for the host character, unless a full 3D skit (`characters/lowpoly/characters.js`) is explicitly requested. Never use `characters/avatar.js`.
+
 ## Directing and QA workflow (video-director, set by the user Nov 2026)
 
 Every new video follows the gated workflow of the `video-director` skill (`.claude/skills/video-director/`, win4r/video-director, MIT). Read its `SKILL.md` at the start of each video. We keep our own build: HyperFrames renders with `tools/hf_render.sh`, ElevenLabs audio, and the `make_dialogue.py` / `build_direction.py` / `make_audio.py` pipeline. We don't use its Playwright/Remotion render path.
