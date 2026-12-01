@@ -284,6 +284,7 @@
         $("hook").style.opacity = name === "hook" ? seg(t, 0, 0.15) : 0;
         // closing comment box
         const cb = $("cbox"), cOn = name === "cta" ? seg(t, C.c1 - 0.1, C.c1 + 0.25) : 0; cb.style.opacity = cOn;
+        { const pk = bell(t, C.desc + 1.2, C.desc + 1.6); cb.style.transform = `scale(${(1 + 0.05 * pk).toFixed(4)})`; cb.style.transformOrigin = "50% 50%"; }   // final settle ~1.2 s before the end
         const typeWord = (word, at) => Math.floor(clamp((t - at) / 0.55, 0, 1) * word.length); let tx = "", caret = false, send = false;
         if (t >= C.c2word - 0.05 && t < C.c2word + 0.75) { const n = typeWord("TUTORIAL", C.c2word); tx = "TUTORIAL".slice(0, n); caret = true; send = n === 8; }
         else if (t >= C.c1word - 0.05 && t < C.c1word + 0.75) { const n = typeWord("DIRECTOR", C.c1word); tx = "DIRECTOR".slice(0, n); caret = true; send = n === 8; }
