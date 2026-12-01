@@ -26,14 +26,13 @@
       #bg { z-index: 0; } #fx { z-index: 2; } #quill { z-index: 3; }
       .vid { position: absolute; object-fit: cover; z-index: 1; }
       #gumHook { left: 0; top: 0; width: 1080px; height: 1920px; }
-      #gumPip { left: 360px; top: 992px; width: 196px; height: 348px; border-radius: 12px; }
+      #gumPip { left: 106px; top: 992px; width: 196px; height: 336px; border-radius: 12px; }
       #gumCode { left: 552px; top: 340px; width: 436px; height: 776px; border-radius: 12px; }
-      #puppet { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 4; pointer-events: none; }
       #hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
       #hook { position: absolute; left: 50%; top: 340px; transform: translateX(-50%); padding: 20px 44px 24px; border-radius: 28px; background: rgba(13,17,23,0.92); border: 2px solid var(--line);
         text-align: center; font-weight: 800; font-size: 88px; line-height: 96px; white-space: nowrap; opacity: 0; }
-      #cbox { position: absolute; left: 110px; top: 236px; width: 860px; padding: 28px 32px 32px; border-radius: 24px; background: var(--s1); border: 2px solid var(--line); opacity: 0; }
-      #cbox .h1 { font-weight: 800; font-size: 56px; line-height: 68px; }
+      #cbox { position: absolute; left: 90px; top: 560px; width: 720px; padding: 28px 32px 32px; border-radius: 24px; background: var(--s1); border: 2px solid var(--line); opacity: 0; }
+      #cbox .h1 { font-weight: 800; font-size: 52px; line-height: 64px; white-space: nowrap; }
       #cbox .h2 { font-weight: 600; font-size: 40px; line-height: 52px; color: var(--muted); margin-top: 4px; }
       #cbox .posted { overflow: hidden; height: 0; }
       #cbox .row { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
@@ -60,8 +59,7 @@
       <video id="gumCode" class="vid clip" src="assets/gum-clip.mp4" data-start="42.3" data-duration="7.16" data-media-start="0" data-track-index="4" muted playsinline></video>
       <canvas id="fx" class="layer clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="5"></canvas>
       <canvas id="quill" class="layer clip" width="1080" height="1920" data-start="0" data-duration="120" data-track-index="6"></canvas>
-      <div id="puppet" class="clip" data-start="0" data-duration="120" data-track-index="7"></div>
-      <div id="hud" class="clip" data-start="0" data-duration="120" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+            <div id="hud" class="clip" data-start="0" data-duration="120" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
         <div id="hook">Stop asking for<br />the prompt</div>
         <div id="cbox">
           <div class="h1">Comment "DIRECTOR"</div>
@@ -87,8 +85,7 @@
     <script type="module">
       import * as THREE from "three";
       import { createBot } from "./characters.js";
-      import { createPuppet, POSES } from "./puppet/puppet.js";
-
+      
       const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
       const $ = (id) => document.getElementById(id);
       const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -132,42 +129,33 @@
         bot.face({ mood, blink: (t % 2.7) < 0.1 ? 1 : 0, talk: 0, t }); bot.update(t, gesture, gk);
       }
 
-      /* ---------- the host: characters/puppet (the user's exact art) ---------- */
-      const host = createPuppet($("puppet"), { base: "./puppet/", height: 1000 });
-      const talkAt = (t) => { for (const l of LINES) for (const w of l.words) if (t >= w.s && t < w.e) return 0.35 + 0.55 * Math.abs(Math.sin((t - w.s) * 20)); return 0; };
-      function puppet(t, x, y, h, pose, from = null, k = 1) {
-        host.el.style.display = "block"; host.pose(from ? host.blend(from, pose, smooth(k)) : pose);
-        host.face({ blink: (t % 3.3) < 0.12 ? 1 : 0, talk: talkAt(t) });
-        host.place({ x, y: y - 6 * Math.abs(Math.sin(t * 2.2)), scale: h / 1000, rotate: 1.2 * Math.sin(t * 1.4) });
-      }
       const poseAt = (t, list) => { let cur = list[0][1], prev = null, at = list[0][0]; for (const [s, p] of list) if (t >= s) { prev = cur; cur = p; at = s; } return [cur, prev, clamp((t - at) / 0.35, 0, 1)]; };
 
       /* ---------- scenes ---------- */
       function sHook(t) { backdrop(bg); }
       function sTrap(t, a) {
-        backdrop(bg); const x = 450, y = 420, w = 540, h = 920; card(bg, x, y, w, h);
+        backdrop(bg); const x = 90, y = 420, w = 900, h = 920; card(bg, x, y, w, h);
         bg.fillStyle = COL.s2; rr(bg, x + 2, y + 2, w - 4, 60, [14, 14, 0, 0]); bg.fill(); ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { bg.fillStyle = c; bg.beginPath(); bg.arc(x + 32 + i * 26, y + 32, 8, 0, 7); bg.fill(); });
         txt(bg, "one prompt", x + 120, y + 42, FJ(700, 26), COL.muted);
         // the question, struck through on "Wrong question"
-        const q = expoOut((t - C.q1) / 0.3); if (q > 0) { bg.globalAlpha = q; card(bg, x + 30, y + 100, w - 60, 110, { fill: COL.bg }); txt(bg, "What's the prompt?", x + 56, y + 170, FM(800, 44));
-          const sk = seg(t, C.wrong, C.wrong + 0.3); if (sk > 0) { bg.strokeStyle = "#f85149"; bg.lineWidth = 6; bg.beginPath(); bg.moveTo(x + 52, y + 156); bg.lineTo(x + 52 + 410 * sk, y + 156); bg.stroke(); }
-          if (t >= C.wrong) txt(bg, "Wrong question", x + 56, y + 250, FM(700, 32), "#f85149"); bg.globalAlpha = 1; }
+        const q = expoOut((t - C.q1) / 0.3); if (q > 0) { bg.globalAlpha = q; card(bg, x + 30, y + 100, w - 60, 120, { fill: COL.bg }); txt(bg, "What's the prompt?", x + 60, y + 178, FM(800, 56)); bg.font = FM(800, 56); const qw = bg.measureText("What's the prompt?").width;
+          const sk = seg(t, C.wrong, C.wrong + 0.3); if (sk > 0) { bg.strokeStyle = "#f85149"; bg.lineWidth = 6; bg.beginPath(); bg.moveTo(x + 56, y + 160); bg.lineTo(x + 56 + (qw + 8) * sk, y + 160); bg.stroke(); }
+          if (t >= C.wrong) txt(bg, "Wrong question", x + 60, y + 268, FM(700, 40), "#f85149"); bg.globalAlpha = 1; }
         // typing one lazy prompt
-        if (t >= C.type - 0.4) { card(bg, x + 30, y + 290, w - 60, 84, { fill: COL.bg }); const p = "make a cool motion video", n = Math.floor(clamp((t - C.type) / Math.max(0.6, C.typeEnd - C.type), 0, 1) * p.length);
-          txt(bg, "> " + p.slice(0, n), x + 52, y + 344, FJ(700, 30)); if (n < p.length || Math.floor(t * 2.4) % 2) { bg.font = FJ(700, 30); bg.fillStyle = COL.accent; bg.fillRect(x + 52 + bg.measureText("> " + p.slice(0, n)).width + 4, y + 318, 14, 34); } }
+        if (t >= C.type - 0.4) { card(bg, x + 30, y + 300, w - 60, 92, { fill: COL.bg }); const p = "make a cool motion video", n = Math.floor(clamp((t - C.type) / Math.max(0.6, C.typeEnd - C.type), 0, 1) * p.length);
+          txt(bg, "> " + p.slice(0, n), x + 60, y + 360, FJ(700, 40)); if (n < p.length || Math.floor(t * 2.4) % 2) { bg.font = FJ(700, 40); bg.fillStyle = COL.accent; bg.fillRect(x + 60 + bg.measureText("> " + p.slice(0, n)).width + 6, y + 328, 18, 44); } }
         // the slop it produces (the specimen: the only place these tells appear)
-        const sk2 = expoOut((t - (C.slop - 0.4)) / 0.35); if (sk2 > 0) { const mx = x + 30, my = y + 400, mw = w - 60, mh = 480; bg.save(); bg.globalAlpha = sk2; rr(bg, mx, my, mw, mh, 14); bg.clip();
+        const sk2 = expoOut((t - (C.slop - 0.4)) / 0.35); if (sk2 > 0) { const mx = x + 30, my = y + 420, mw = w - 60, mh = 470; bg.save(); bg.globalAlpha = sk2; rr(bg, mx, my, mw, mh, 14); bg.clip();
           const gr = bg.createLinearGradient(mx, my, mx + mw, my + mh); gr.addColorStop(0, "#6d28d9"); gr.addColorStop(0.55, "#c026d3"); gr.addColorStop(1, "#ec4899"); bg.fillStyle = gr; bg.fillRect(mx, my, mw, mh);
-          const b = bg.createRadialGradient(mx + 330, my + 150, 0, mx + 330, my + 150, 260); b.addColorStop(0, "rgba(255,230,255,0.8)"); b.addColorStop(1, "rgba(255,230,255,0)"); bg.fillStyle = b; bg.fillRect(mx, my, mw, mh);
-          bg.shadowColor = "rgba(255,170,255,0.9)"; bg.shadowBlur = 24; const tg = bg.createLinearGradient(0, my + 150, 0, my + 280); tg.addColorStop(0, "#fff7ae"); tg.addColorStop(1, "#ff7ad9"); bg.fillStyle = tg; bg.font = FM(900, 64); bg.textAlign = "center";
-          bg.fillText("AMAZING", mx + mw / 2, my + 210); bg.fillText("VIDEO", mx + mw / 2, my + 280); bg.shadowBlur = 0;
-          [["✨ NEW", 110, 370], ["🚀 FAST", 300, 400], ["🔥 VIRAL", 180, 440]].forEach(([s, bx, by], i) => { bg.save(); bg.translate(mx + bx, my + by); bg.rotate((i - 1) * 0.08); bg.fillStyle = "rgba(255,255,255,0.22)"; rr(bg, -80, -24, 160, 48, 24); bg.fill(); bg.strokeStyle = "rgba(255,255,255,0.85)"; bg.lineWidth = 3; bg.stroke();
+          const b = bg.createRadialGradient(mx + mw * 0.65, my + 150, 0, mx + mw * 0.65, my + 150, 340); b.addColorStop(0, "rgba(255,230,255,0.8)"); b.addColorStop(1, "rgba(255,230,255,0)"); bg.fillStyle = b; bg.fillRect(mx, my, mw, mh);
+          bg.shadowColor = "rgba(255,170,255,0.9)"; bg.shadowBlur = 24; const tg = bg.createLinearGradient(0, my + 150, 0, my + 280); tg.addColorStop(0, "#fff7ae"); tg.addColorStop(1, "#ff7ad9"); bg.fillStyle = tg; bg.font = FM(900, 96); bg.textAlign = "center";
+          bg.fillText("AMAZING", mx + mw / 2, my + 230); bg.fillText("VIDEO", mx + mw / 2, my + 326); bg.shadowBlur = 0;
+          [["✨ NEW", 190, 400], ["🚀 FAST", 640, 395], ["🔥 VIRAL", 420, 430]].forEach(([s, bx, by], i) => { bg.save(); bg.translate(mx + bx, my + by); bg.rotate((i - 1) * 0.08); bg.fillStyle = "rgba(255,255,255,0.22)"; rr(bg, -80, -24, 160, 48, 24); bg.fill(); bg.strokeStyle = "rgba(255,255,255,0.85)"; bg.lineWidth = 3; bg.stroke();
             bg.fillStyle = "#fff"; bg.font = FM(800, 24); bg.fillText(s, 0, 9); bg.restore(); }); bg.textAlign = "left"; bg.restore(); bg.globalAlpha = 1;
-          const st = t >= C.slop ? backOut((t - C.slop) / 0.25, 2) : 0; if (st > 0) { fx.save(); fx.translate(x + w / 2, my + 70); fx.scale(1.4 - 0.4 * st, 1.4 - 0.4 * st); fx.fillStyle = COL.bg; rr(fx, -150, -46, 300, 92, 18); fx.fill(); fx.strokeStyle = "#f85149"; fx.lineWidth = 4; fx.stroke();
+          const st = t >= C.slop ? backOut((t - C.slop) / 0.25, 2) : 0; if (st > 0) { fx.save(); fx.translate(x + w / 2, my + 84); fx.scale(1.4 - 0.4 * st, 1.4 - 0.4 * st); fx.fillStyle = COL.bg; rr(fx, -150, -46, 300, 92, 18); fx.fill(); fx.strokeStyle = "#f85149"; fx.lineWidth = 4; fx.stroke();
             fx.fillStyle = COL.text; fx.font = FM(900, 64); fx.textAlign = "center"; fx.fillText("AI slop", 0, 22); fx.restore(); fx.textAlign = "left"; } }
-        const [p, pf, pk] = poseAt(t, [[a, "waveL"], [C.wrong, "pointL"], [C.type - 0.2, "pointL"], [C.slop, "armsUp"], [C.fix, "idle"]]);
-        puppet(t, 210, 1340, 600, p, pf, pk);
-        const shake = t > C.slop && t < C.slop + 1.6 ? 1 : 0; quill(t, 880, 300, 150, shake ? "wince" : "neutral", "none", 0, shake);
+        // Quill perches on the card's top-right corner (4 s to just after its reaction to the slop), bobbing and blinking
+        const shake = t > C.slop && t < C.slop + 1.1 ? 1 : 0; if (t < C.slop + 1.2) quill(t, 900, 336, 150, shake ? "wince" : "neutral", "none", 0, shake);
       }
       function sBento(t, a) {
         backdrop(bg); const title = t >= C.same ? "Same Claude. Better direction" : "Four directors";
@@ -178,16 +166,14 @@
           if (t >= C.free) { const fk = expoOut((t - C.free - i * 0.08) / 0.25); bg.globalAlpha = fk; const cw = chip(bg, "Free", x + 28, y + 196, { fill: COL.passBg, stroke: COL.pass, color: "#7ee787" }); chip(bg, lic, x + 40 + cw, y + 196); }
           bg.globalAlpha = 1; });
         // picture-in-picture: the real gum video playing, with its timeline
-        const px = 350, py = 980, pw = 640, ph = 360; card(bg, px, py, pw, ph, { fill: COL.s1, stroke: t >= C.pip ? COL.accent : COL.line, lw: t >= C.pip ? 3 : 2 });
-        const lt = t - 16.1, vt = clamp(lt, 0, 20.36), x0 = 578, x1 = 972;
+        const px = 90, py = 980, pw = 900, ph = 360; card(bg, px, py, pw, ph, { fill: COL.s1, stroke: t >= C.pip ? COL.accent : COL.line, lw: t >= C.pip ? 3 : 2 });
+        const lt = t - 16.1, vt = clamp(lt, 0, 20.36), x0 = 332, x1 = 968;
         txt(fx, t >= C.pip ? "Now playing" : "gum-myth.mp4", x0, py + 46, FM(700, 26), t >= C.pip ? COL.accent : COL.muted); txt(fx, `${vt.toFixed(1)} / 20.4 s`, x1, py + 46, FJ(700, 24), COL.muted, "right");
         [["Video", "#3b82f6"], ["Voice", "#a371f7"], ["SFX", "#e3b341"], ["Captions", "#3fb950"]].forEach(([lab, col], i) => { const ty = py + 84 + i * 66; txt(fx, lab, x0, ty + 28, FM(600, 22), COL.muted);
-          const tx0 = x0 + 110; fx.fillStyle = COL.s2; rr(fx, tx0, ty + 4, x1 - tx0, 36, 8); fx.fill(); fx.fillStyle = col;
+          const tx0 = x0 + 130; fx.fillStyle = COL.s2; rr(fx, tx0, ty + 4, x1 - tx0, 36, 8); fx.fill(); fx.fillStyle = col;
           const R = [[0, 3.1], [3.1, 7.5], [7.5, 13.2], [13.3, 16.8], [16.9, 20.3]]; R.forEach(([s0, e0], j) => { if (i === 2 && j % 2) return; fx.globalAlpha = 0.75; rr(fx, tx0 + (s0 / 20.4) * (x1 - tx0) + 2, ty + 8, ((e0 - s0) / 20.4) * (x1 - tx0) - 4, 28, 6); fx.fill(); }); fx.globalAlpha = 1; });
-        const phx = x0 + 110 + (vt / 20.4) * (x1 - x0 - 110); fx.fillStyle = COL.accent; fx.fillRect(phx - 2, py + 76, 4, 270);
-        fx.strokeStyle = COL.line; fx.lineWidth = 2; rr(fx, 360, 992, 196, 348, 12); fx.stroke();
-        const [p, pf, pk] = poseAt(t, [[a, "waveL"], [C.tiles[0], "pointL"], [C.same, "cheer"], [C.pip, "pointL"], [C.free, "waveL"]]);
-        puppet(t, 170, 1340, 330, p, pf, pk);
+        const phx = x0 + 130 + (vt / 20.4) * (x1 - x0 - 130); fx.fillStyle = COL.accent; fx.fillRect(phx - 2, py + 76, 4, 270);
+        fx.strokeStyle = COL.line; fx.lineWidth = 2; rr(fx, 106, 992, 196, 336, 12); fx.stroke();
       }
       function sUnslop(t, a) {
         backdrop(bg); const x = 90, y = 300, w = 900, h = 640; card(bg, x, y, w, h, { fill: COL.s1 });
@@ -257,38 +243,42 @@
           bg.save(); bg.translate(540, y + 52); bg.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); card(bg, -450, -52, 900, 104, { fill: COL.s1, r: 14 }); chip(bg, "note", -420, -22, { font: FM(700, 22), h: 44, color: COL.muted });
           txt(bg, s, -300, 16, FM(800, 44)); bg.restore(); });
       }
-      function sSplit(t, a) {
-        backdrop(bg); txt(bg, t >= C.you ? "The rest is you" : t >= C.system ? "The skills are the system" : "Your notes live in the skills", 90, 280, FM(800, 52));
+      function sSplit(t, a) {   // two columns, centred in y 340–1320; your notes dock into the skill files' tray
+        backdrop(bg); txt(bg, t >= C.you ? "The rest is you" : t >= C.system ? "The skills are the system" : "Your notes live in the skills", 90, 300, FM(800, 52));
         const L1 = [["Plan", "video-director"], ["Strip slop", "unslop"], ["Render", "hyperframes"], ["QA", "motionmaxxing"]], R1 = [["Topic", C.topic], ["Eye", C.eye], ["Feedback", C.feedback]];
-        const sys = t >= C.system, you = t >= C.you; card(bg, 90, 320, 440, 680, { stroke: sys && !you ? COL.accent : COL.line, lw: sys && !you ? 3 : 2 }); card(bg, 550, 320, 440, 680, { stroke: you ? COL.accent : COL.line, lw: you ? 3 : 2 });
-        txt(bg, "4 skill files", 120, 380, FM(800, 36)); txt(bg, "Your eye & feedback", 580, 380, FM(800, 36));
-        L1.forEach(([n, f], i) => { const y = 420 + i * 120; card(bg, 114, y, 392, 104, { fill: COL.bg, r: 12 }); txt(bg, n, 140, y + 50, FM(800, 34)); txt(bg, f, 140, y + 84, FJ(500, 22), COL.muted); });
-        if (t >= C.most) { const k = seg(t, C.most, C.most + 1.2); bg.fillStyle = COL.s2; rr(bg, 114, 914, 392, 24, 12); bg.fill(); bg.fillStyle = COL.accent; rr(bg, 114, 914, 392 * 0.8 * k, 24, 12); bg.fill(); txt(bg, "most of the video", 114, 974, FM(600, 24), COL.muted); }
-        R1.forEach(([n, at], i) => { const on = t >= at - 0.03, y = 420 + i * 120; card(bg, 574, y, 392, 104, { fill: on ? "#132634" : COL.bg, stroke: on ? COL.accent : COL.line, r: 12 }); txt(bg, n, 600, y + 64, FM(800, 36), on ? COL.text : COL.muted); });
-        [["Chewing gum, not gun"], ["Quieter whoosh"], ["Timeline up 80 px"]].forEach(([s], i) => { const k = smooth((t - C.notesIn - i * 0.25) / 0.6); if (k >= 1 || t < C.notesIn - 0.05) return; const x = lerp(540, 310, k), y = lerp(1300, 600, k);
-          bg.globalAlpha = 1 - k * k; chip(bg, s, x - 160, y, { font: FM(700, 24), h: 44 }); bg.globalAlpha = 1; });
-        const [p, pf, pk] = poseAt(t, [[a, "point"], [C.you, "handOnChest"], [C.topic, "cheer"]]); puppet(t, 540, 1340, 330, p, pf, pk);
+        const sys = t >= C.system, you = t >= C.you, Y0 = 340, Hc = 980;
+        card(bg, 90, Y0, 440, Hc, { stroke: sys && !you ? COL.accent : COL.line, lw: sys && !you ? 3 : 2 }); card(bg, 550, Y0, 440, Hc, { stroke: you ? COL.accent : COL.line, lw: you ? 3 : 2 });
+        txt(bg, "4 skill files", 120, Y0 + 60, FM(800, 36)); txt(bg, "Your eye & feedback", 580, Y0 + 60, FM(800, 36));
+        L1.forEach(([n, f], i) => { const y = Y0 + 96 + i * 120; card(bg, 114, y, 392, 104, { fill: COL.bg, r: 12 }); txt(bg, n, 140, y + 50, FM(800, 34)); txt(bg, f, 140, y + 84, FJ(500, 22), COL.muted); });
+        const barY = Y0 + 590; if (t >= C.most) { const k = seg(t, C.most, C.most + 1.2); bg.fillStyle = COL.s2; rr(bg, 114, barY, 392, 24, 12); bg.fill(); bg.fillStyle = COL.accent; rr(bg, 114, barY, 392 * 0.8 * k, 24, 12); bg.fill(); txt(bg, "most of the video", 114, barY + 58, FM(600, 24), COL.muted); }
+        // notes tray: each note slides into its own slot inside the left card (clipped to the card, never over other text)
+        const trayY = Y0 + 730; txt(bg, "Notes inside", 120, trayY, FM(700, 24), COL.muted);
+        bg.save(); rr(bg, 92, trayY + 16, 436, Y0 + Hc - trayY - 18, 14); bg.clip();
+        ["Chewing gum, not gun", "Quieter whoosh", "Timeline up 80 px"].forEach((n, i) => { const k = expoOut((t - C.notesIn - i * 0.3) / 0.45); if (k <= 0) return; const y = trayY + 30 + i * 76;
+          bg.globalAlpha = k; chip(bg, n, 114 - (1 - k) * 460, y, { font: FM(700, 26), h: 60, dy: 11 }); bg.globalAlpha = 1; });
+        bg.restore();
+        R1.forEach(([n, at], i) => { const on = t >= at - 0.03, y = Y0 + 96 + i * 150; card(bg, 574, y, 392, 130, { fill: on ? "#132634" : COL.bg, stroke: on ? COL.accent : COL.line, r: 12 }); txt(bg, n, 604, y + 80, FM(800, 40), on ? COL.text : COL.muted); });
+        if (you) { const k = expoOut((t - C.you) / 0.3); bg.globalAlpha = k; txt(bg, "That's you", 580, Y0 + 600, FM(700, 30), COL.accent); bg.globalAlpha = 1; }
       }
-      function sCta(t, a) {
-        backdrop(bg); const k = expoOut((t - a) / 0.4); bg.globalAlpha = k; if (IMG.final.complete) { bg.drawImage(IMG.final, 470, 860, 270, 480); bg.strokeStyle = COL.line; bg.lineWidth = 2; rr(bg, 470, 860, 270, 480, 12); bg.stroke(); } bg.globalAlpha = 1;
-        const [p, pf, pk] = poseAt(t, [[a, "waveL"], [C.c1word + 0.75, "cheer"], [C.c2, "armsUp"], [C.desc, "waveL"]]); puppet(t, 250, 1340, 520, p, pf, pk);
-        quill(t, 860, 1080, 300, t >= C.c1word + 0.75 ? "excited" : "happy", t >= C.c1 ? "cheer" : "wave", 1);
+      function sCta(t, a) {   // the comment card, centred; Quill hovers beside its header
+        backdrop(bg);
+        quill(t, 900, 640, 170, t >= C.c1word + 0.75 ? "excited" : "happy", t >= C.c1 ? "cheer" : "wave", 1);
       }
       const DRAW = { hook: sHook, trap: sTrap, bento: sBento, unslop: sUnslop, director: sDirector, hyperframes: sHyper, opensource: sOpen, checklist: sChecklist, drafts: sDrafts, split: sSplit, cta: sCta };
 
       /* ---------- per frame ---------- */
-      const VID = [["gumHook", 0, 0], ["gumPip", 360, 992], ["gumCode", 552, 340]];
+      const VID = [["gumHook", 0, 0], ["gumPip", 106, 992], ["gumCode", 552, 340]];
       function renderAt(t) {
         const [name, a, b, tr] = sceneAt(t);
         // scene-in transition: a crisp scale-morph or a whip-pan with motion smear (no wipes, no stripes)
         const k = expoOut((t - a) / 0.32), push = 1 + 0.035 * clamp((t - a) / Math.max(1, b - a), 0, 1), s = (tr === "scale" ? lerp(1.07, 1, k) : 1) * push, dx = tr === "whip" ? lerp(300, 0, k) : 0;   // slow push: no frozen holds
         [bg, fx].forEach((g) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); g.setTransform(s, 0, 0, s, 540 * (1 - s) + dx, 960 * (1 - s)); });
-        host.el.style.display = "none"; bot.group.visible = false;
+        bot.group.visible = false;
         DRAW[name](t, a, b);
         [bg, fx].forEach((g) => g.setTransform(1, 0, 0, 1, 0, 0));
         if (tr === "whip" && k < 0.85) { bg.globalAlpha = 0.16 * (1 - k); for (let i = 1; i <= 3; i++) bg.drawImage($("bg"), dx * 0.12 * i, 0); bg.globalAlpha = 1; }
         const T = (el, l, tp) => { el.style.transformOrigin = `${540 - l}px ${960 - tp}px`; el.style.transform = `translate(${dx.toFixed(1)}px,0) scale(${s.toFixed(4)})`; };
-        VID.forEach(([id, l, tp]) => T($(id), l, tp)); T($("puppet"), 0, 0); T($("quill"), 0, 0);
+        VID.forEach(([id, l, tp]) => T($(id), l, tp)); T($("quill"), 0, 0);
         $("gumHook").style.opacity = name === "hook" ? 1 : 0; $("gumPip").style.opacity = name === "bento" ? 1 : 0; $("gumCode").style.opacity = name === "hyperframes" ? 1 : 0;
         qr.render(qs, qcam);
         $("hook").style.opacity = name === "hook" ? seg(t, 0, 0.15) : 0;
