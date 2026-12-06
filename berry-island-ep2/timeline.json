@@ -1,0 +1,782 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 35.16,
+  "clock": "voice",
+  "register": "playful",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": "Series episode with a twist: the comment CTA closes it and sets up episode 3; the hook text is on screen from 0.4 s.",
+  "vo": {
+   "status": "RENDERED",
+   "file": "assets/dialogue.wav",
+   "rateWps": null
+  }
+ },
+ "vo": [
+  {
+   "id": "L1",
+   "text": "Last week, Strawberry got launched off Berry Island. Tonight, Raspberry takes the hot seat.",
+   "from": 0.05,
+   "to": 5.789,
+   "words": [
+    {
+     "w": "Last",
+     "t": 0.259
+    },
+    {
+     "w": "week,",
+     "t": 0.607
+    },
+    {
+     "w": "Strawberry",
+     "t": 1.024
+    },
+    {
+     "w": "got",
+     "t": 1.615
+    },
+    {
+     "w": "launched",
+     "t": 1.859
+    },
+    {
+     "w": "off",
+     "t": 2.276
+    },
+    {
+     "w": "Berry",
+     "t": 2.415
+    },
+    {
+     "w": "Island.",
+     "t": 2.693
+    },
+    {
+     "w": "Tonight,",
+     "t": 3.667
+    },
+    {
+     "w": "Raspberry",
+     "t": 4.293
+    },
+    {
+     "w": "takes",
+     "t": 4.85
+    },
+    {
+     "w": "the",
+     "t": 5.093
+    },
+    {
+     "w": "hot",
+     "t": 5.198
+    },
+    {
+     "w": "seat.",
+     "t": 5.476
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "text": "I'm small, I'm red, I'm juicy. That's a berry!",
+   "from": 5.909,
+   "to": 9.92,
+   "words": [
+    {
+     "w": "I'm",
+     "t": 6.118
+    },
+    {
+     "w": "small,",
+     "t": 6.466
+    },
+    {
+     "w": "I'm",
+     "t": 7.231
+    },
+    {
+     "w": "red,",
+     "t": 7.44
+    },
+    {
+     "w": "I'm",
+     "t": 8.205
+    },
+    {
+     "w": "juicy.",
+     "t": 8.414
+    },
+    {
+     "w": "That's",
+     "t": 9.179
+    },
+    {
+     "w": "a",
+     "t": 9.388
+    },
+    {
+     "w": "berry!",
+     "t": 9.457
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "text": "A berry grows from one ovary. Your flower has dozens of separate ones.",
+   "from": 10.04,
+   "to": 14.552,
+   "words": [
+    {
+     "w": "A",
+     "t": 10.04
+    },
+    {
+     "w": "berry",
+     "t": 10.353
+    },
+    {
+     "w": "grows",
+     "t": 10.596
+    },
+    {
+     "w": "from",
+     "t": 10.979
+    },
+    {
+     "w": "one",
+     "t": 11.153
+    },
+    {
+     "w": "ovary.",
+     "t": 11.362
+    },
+    {
+     "w": "Your",
+     "t": 12.301
+    },
+    {
+     "w": "flower",
+     "t": 12.475
+    },
+    {
+     "w": "has",
+     "t": 12.892
+    },
+    {
+     "w": "dozens",
+     "t": 13.24
+    },
+    {
+     "w": "of",
+     "t": 13.623
+    },
+    {
+     "w": "separate",
+     "t": 13.796
+    },
+    {
+     "w": "ones.",
+     "t": 14.283
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "text": "Each one swells into a tiny fruit called a drupelet, with its own seed inside.",
+   "from": 14.672,
+   "to": 19.147,
+   "words": [
+    {
+     "w": "Each",
+     "t": 14.672
+    },
+    {
+     "w": "one",
+     "t": 15.019
+    },
+    {
+     "w": "swells",
+     "t": 15.228
+    },
+    {
+     "w": "into",
+     "t": 15.646
+    },
+    {
+     "w": "a",
+     "t": 15.854
+    },
+    {
+     "w": "tiny",
+     "t": 16.098
+    },
+    {
+     "w": "fruit",
+     "t": 16.411
+    },
+    {
+     "w": "called",
+     "t": 16.793
+    },
+    {
+     "w": "a",
+     "t": 16.967
+    },
+    {
+     "w": "drupelet,",
+     "t": 17.106
+    },
+    {
+     "w": "with",
+     "t": 17.872
+    },
+    {
+     "w": "its",
+     "t": 18.046
+    },
+    {
+     "w": "own",
+     "t": 18.219
+    },
+    {
+     "w": "seed",
+     "t": 18.428
+    },
+    {
+     "w": "inside.",
+     "t": 18.706
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "text": "You're about a hundred mini fruits stuck together.",
+   "from": 19.267,
+   "to": 21.827,
+   "words": [
+    {
+     "w": "You're",
+     "t": 19.267
+    },
+    {
+     "w": "about",
+     "t": 19.476
+    },
+    {
+     "w": "a",
+     "t": 19.754
+    },
+    {
+     "w": "hundred",
+     "t": 19.963
+    },
+    {
+     "w": "mini",
+     "t": 20.45
+    },
+    {
+     "w": "fruits",
+     "t": 20.728
+    },
+    {
+     "w": "stuck",
+     "t": 21.076
+    },
+    {
+     "w": "together.",
+     "t": 21.354
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "text": "I'm a group project?!",
+   "from": 21.947,
+   "to": 23.457,
+   "words": [
+    {
+     "w": "I'm",
+     "t": 22.016
+    },
+    {
+     "w": "a",
+     "t": 22.225
+    },
+    {
+     "w": "group",
+     "t": 22.433
+    },
+    {
+     "w": "project?!",
+     "t": 22.781
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "text": "And when you're picked, your core stays on the plant. You're hollow!",
+   "from": 24.177,
+   "to": 27.709,
+   "words": [
+    {
+     "w": "And",
+     "t": 24.177
+    },
+    {
+     "w": "when",
+     "t": 24.385
+    },
+    {
+     "w": "you're",
+     "t": 24.49
+    },
+    {
+     "w": "picked,",
+     "t": 24.768
+    },
+    {
+     "w": "your",
+     "t": 25.22
+    },
+    {
+     "w": "core",
+     "t": 25.429
+    },
+    {
+     "w": "stays",
+     "t": 25.777
+    },
+    {
+     "w": "on",
+     "t": 26.09
+    },
+    {
+     "w": "the",
+     "t": 26.194
+    },
+    {
+     "w": "plant.",
+     "t": 26.472
+    },
+    {
+     "w": "You're",
+     "t": 26.994
+    },
+    {
+     "w": "hollow!",
+     "t": 27.203
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "text": "Raspberry, you're out. Next week, a newcomer who's secretly a berry. Guess who in the comments!",
+   "from": 27.829,
+   "to": 33.758,
+   "words": [
+    {
+     "w": "Raspberry,",
+     "t": 27.829
+    },
+    {
+     "w": "you're",
+     "t": 28.699
+    },
+    {
+     "w": "out.",
+     "t": 28.942
+    },
+    {
+     "w": "Next",
+     "t": 29.708
+    },
+    {
+     "w": "week,",
+     "t": 29.951
+    },
+    {
+     "w": "a",
+     "t": 30.299
+    },
+    {
+     "w": "newcomer",
+     "t": 30.403
+    },
+    {
+     "w": "who's",
+     "t": 30.96
+    },
+    {
+     "w": "secretly",
+     "t": 31.238
+    },
+    {
+     "w": "a",
+     "t": 31.795
+    },
+    {
+     "w": "berry.",
+     "t": 32.073
+    },
+    {
+     "w": "Guess",
+     "t": 32.734
+    },
+    {
+     "w": "who",
+     "t": 32.908
+    },
+    {
+     "w": "in",
+     "t": 33.012
+    },
+    {
+     "w": "the",
+     "t": 33.081
+    },
+    {
+     "w": "comments!",
+     "t": 33.186
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "island",
+   "start": 0.0,
+   "end": 5.849,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Last week, Strawberry got launched off Berry Island. Tonight, Raspberry takes the hot seat.",
+     "from": 0.05,
+     "to": 5.789
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "plea",
+   "start": 5.849,
+   "end": 9.98,
+   "beats": {},
+   "reads": [
+    {
+     "what": "I'm small, I'm red, I'm juicy. That's a berry!",
+     "from": 5.909,
+     "to": 9.92
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "flower",
+   "start": 9.98,
+   "end": 14.612,
+   "beats": {},
+   "reads": [
+    {
+     "what": "A berry grows from one ovary. Your flower has dozens of separate ones.",
+     "from": 10.04,
+     "to": 14.552
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "swell",
+   "start": 14.612,
+   "end": 19.207,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Each one swells into a tiny fruit called a drupelet, with its own seed inside.",
+     "from": 14.672,
+     "to": 19.147
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "count",
+   "start": 19.207,
+   "end": 21.887,
+   "beats": {},
+   "reads": [
+    {
+     "what": "You're about a hundred mini fruits stuck together.",
+     "from": 19.267,
+     "to": 21.827
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "shock",
+   "start": 21.887,
+   "end": 24.117,
+   "beats": {},
+   "reads": [
+    {
+     "what": "I'm a group project?!",
+     "from": 21.947,
+     "to": 23.457
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "hollow",
+   "start": 24.117,
+   "end": 27.769,
+   "beats": {},
+   "reads": [
+    {
+     "what": "And when you're picked, your core stays on the plant. You're hollow!",
+     "from": 24.177,
+     "to": 27.709
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "exit",
+   "start": 27.769,
+   "end": 29.558,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Raspberry, you're out. Next week, a newcomer who's secretly a berry. Guess who in the comments!",
+     "from": 27.829,
+     "to": 33.758
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "raft",
+   "start": 29.558,
+   "end": 35.16,
+   "beats": {},
+   "reads": [],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  }
+ ],
+ "cuts": [
+  5.849,
+  9.98,
+  14.612,
+  19.207,
+  21.887,
+  24.117,
+  27.769,
+  29.558
+ ],
+ "hero": {
+  "t": 28.942,
+  "what": "Raspberry bursts into ~100 drupelets on its podium"
+ },
+ "silences": [
+  {
+   "from": 23.507,
+   "to": 24.127,
+   "why": "the beat after 'group project'"
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.05,
+   "to": 5.789,
+   "text": "Last week, Strawberry got launched off Berry Island. Tonight, Raspberry takes the hot seat.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 5.909,
+   "to": 9.92,
+   "text": "I'm small, I'm red, I'm juicy. That's a berry!",
+   "src": "vo:L2"
+  },
+  {
+   "from": 10.04,
+   "to": 14.552,
+   "text": "A berry grows from one ovary. Your flower has dozens of separate ones.",
+   "src": "vo:L3"
+  },
+  {
+   "from": 14.672,
+   "to": 19.147,
+   "text": "Each one swells into a tiny fruit called a drupelet, with its own seed inside.",
+   "src": "vo:L4"
+  },
+  {
+   "from": 19.267,
+   "to": 21.827,
+   "text": "You're about a hundred mini fruits stuck together.",
+   "src": "vo:L5"
+  },
+  {
+   "from": 21.947,
+   "to": 23.457,
+   "text": "I'm a group project?!",
+   "src": "vo:L6"
+  },
+  {
+   "from": 24.177,
+   "to": 27.709,
+   "text": "And when you're picked, your core stays on the plant. You're hollow!",
+   "src": "vo:L7"
+  },
+  {
+   "from": 27.829,
+   "to": 33.758,
+   "text": "Raspberry, you're out. Next week, a newcomer who's secretly a berry. Guess who in the comments!",
+   "src": "vo:L8"
+  }
+ ],
+ "texts": [
+  {
+   "id": "hook",
+   "text": "Is a raspberry a berry?",
+   "from": 0.4,
+   "to": 5.809,
+   "role": "hook",
+   "px": 96,
+   "box": [
+    178,
+    338,
+    724,
+    204
+   ]
+  },
+  {
+   "id": "rule",
+   "text": "A berry: one ovary. This flower: dozens",
+   "from": 11.562,
+   "to": 14.572,
+   "role": "label",
+   "px": 46,
+   "box": [
+    164,
+    288,
+    752,
+    204
+   ]
+  },
+  {
+   "id": "drupelet",
+   "text": "Drupelet: its own seed inside",
+   "from": 16.406,
+   "to": 19.167,
+   "role": "term",
+   "px": 48,
+   "box": [
+    226,
+    391,
+    629,
+    58
+   ]
+  },
+  {
+   "id": "count",
+   "text": "about 100 mini fruits",
+   "from": 20.063,
+   "to": 22.681,
+   "role": "label",
+   "px": 64,
+   "box": [
+    191,
+    268,
+    698,
+    64
+   ]
+  },
+  {
+   "id": "notBerry",
+   "text": "Not a berry",
+   "from": 23.081,
+   "to": 25.329,
+   "role": "term",
+   "px": 72,
+   "box": [
+    287,
+    503,
+    506,
+    113
+   ]
+  },
+  {
+   "id": "out",
+   "text": "Raspberry: voted off",
+   "from": 29.242,
+   "to": 35.06,
+   "role": "term",
+   "px": 56,
+   "box": [
+    235,
+    271,
+    610,
+    58
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "Who's the newcomer?",
+   "from": 30.703,
+   "to": 35.06,
+   "role": "cta",
+   "px": 54,
+   "box": [
+    154,
+    443,
+    772,
+    155
+   ]
+  }
+ ],
+ "terms": [
+  "berry",
+  "raspberry",
+  "drupelet"
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "DUR": 35.16,
+ "shots": [
+  [
+   0.0,
+   "island"
+  ],
+  [
+   5.849,
+   "plea"
+  ],
+  [
+   9.98,
+   "flower"
+  ],
+  [
+   14.612,
+   "swell"
+  ],
+  [
+   19.207,
+   "count"
+  ],
+  [
+   21.887,
+   "shock"
+  ],
+  [
+   24.117,
+   "hollow"
+  ],
+  [
+   27.769,
+   "exit"
+  ],
+  [
+   29.558,
+   "raft"
+  ]
+ ],
+ "cues": {
+  "launched": 1.859,
+  "hot": 4.293,
+  "small": 6.466,
+  "red": 7.44,
+  "juicy": 8.414,
+  "pleaB": 9.457,
+  "one": 11.153,
+  "ovary": 11.362,
+  "dozens": 13.24,
+  "swell": 15.228,
+  "drupelet": 17.106,
+  "seed": 18.428,
+  "hundred": 19.963,
+  "together": 21.354,
+  "group": 22.433,
+  "notBerry": 22.781,
+  "picked": 24.768,
+  "core": 25.429,
+  "hollow": 27.203,
+  "out": 28.942,
+  "newcomer": 30.403,
+  "secretly": 31.238,
+  "guess": 32.734
+ },
+ "sfx": [
+  [
+   "foley_sub_impact",
+   0.0,
+   -9
+  ],
+  [
+   "sparkle",
+   0.25,
+   -16
+  ],
+  [
+   "ot_water_splash",
+   1.959,
+   -18
+  ],
+  [
+   "foley_ui_pop",
+   4.293,
+   -13
+  ],
+  [
+   "bts_soft_whoosh",
+   5.929,
+   -13
+  ],
+  [
+   "gm_boing",
+   6.416,
+   -16
+  ],
+  [
+   "gm_boing",
+   7.39,
+   -16
+  ],
+  [
+   "gm_boing",
+   8.364,
+   -15
+  ],
+  [
+   "foley_whoosh",
+   10.06,
+   -13
+  ],
+  [
+   "sk_tactile_pop",
+   11.153,
+   -13
+  ],
+  [
+   "sk_tactile_pop",
+   13.24,
+   -12
+  ],
+  [
+   "bts_soft_whoosh",
+   14.692,
+   -13
+  ],
+  [
+   "gm_bubble_pop",
+   15.228,
+   -12
+  ],
+  [
+   "gm_bubble_pop",
+   15.628,
+   -13
+  ],
+  [
+   "foley_ui_pop",
+   17.106,
+   -12
+  ],
+  [
+   "sk_tactile_pop",
+   18.428,
+   -12
+  ],
+  [
+   "foley_whoosh",
+   19.287,
+   -13
+  ],
+  [
+   "sk_scroll_ticks",
+   19.763,
+   -16
+  ],
+  [
+   "sk_chime",
+   21.354,
+   -15
+  ],
+  [
+   "bts_soft_whoosh",
+   21.967,
+   -13
+  ],
+  [
+   "sting",
+   22.433,
+   -14
+  ],
+  [
+   "gm_stamp",
+   22.781,
+   -7
+  ],
+  [
+   "foley_sub_impact",
+   22.781,
+   -10
+  ],
+  [
+   "bts_soft_whoosh",
+   24.197,
+   -13
+  ],
+  [
+   "gm_boing",
+   24.768,
+   -12
+  ],
+  [
+   "sk_error_thud",
+   27.203,
+   -13
+  ],
+  [
+   "bts_soft_whoosh",
+   27.849,
+   -13
+  ],
+  [
+   "gm_bubble_pop",
+   28.942,
+   -6
+  ],
+  [
+   "foley_sub_impact",
+   28.942,
+   -9
+  ],
+  [
+   "gm_bubble_pop",
+   29.092,
+   -9
+  ],
+  [
+   "foley_whoosh",
+   29.638,
+   -13
+  ],
+  [
+   "ot_water_splash",
+   30.103,
+   -15
+  ],
+  [
+   "sk_pops_up",
+   30.403,
+   -12
+  ],
+  [
+   "sk_tactile_pop",
+   32.734,
+   -12
+  ]
+ ]
+}
