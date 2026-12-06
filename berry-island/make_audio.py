@@ -52,6 +52,10 @@ if TLJ.exists():
         i0, i1 = int(sl["from"] * SR), int(sl["to"] * SR)
         gate[i0 - f:i0] = np.minimum(gate[i0 - f:i0], np.linspace(1, 0, f)); gate[i0:i1] = 0; gate[i1:i1 + f] = np.minimum(gate[i1:i1 + f], np.linspace(0, 1, f))
     mix = (bed * db(-21) * duck[:, None] + fx) * gate[:, None] + dia * 1.0
+# faint island room tone under everything, so the quiet beat reads as a pause, not a dropout
+amb = load("ocean_ambience"); room = np.zeros((N, 2)); pos = 0
+while pos < N: add(room, amb, pos / SR, 1.0); pos += len(amb)
+mix = mix + room * db(-46) * VPK
 mix = mix / np.abs(mix).max() * 0.89
 fade = int(0.02 * SR); mix[:fade] *= np.linspace(0, 1, fade)[:, None]
 f0 = N - int(0.12 * SR); mix[f0:] *= np.linspace(1, 0, N - f0)[:, None]   # loop-safe tail after the last word
