@@ -44,14 +44,22 @@ for name, at, g in D["sfx"]:
         env = np.convolve(np.abs(s).max(1), np.ones(480) / 480, "same"); at -= np.argmax(env) / SR
     add(fx, s, at, db(g) * VPK)
 mix = bed * db(-21) * duck[:, None] + fx + dia * 1.0
+# planned silences (timeline.json): bed and Foley drop out so the beat before the hero is really quiet
+TLJ = HERE / "timeline.json"
+if TLJ.exists():
+    gate = np.ones(N); f = int(0.06 * SR)
+    for sl in json.loads(TLJ.read_text()).get("silences", []):
+        i0, i1 = int(sl["from"] * SR), int(sl["to"] * SR)
+        gate[i0 - f:i0] = np.minimum(gate[i0 - f:i0], np.linspace(1, 0, f)); gate[i0:i1] = 0; gate[i1:i1 + f] = np.minimum(gate[i1:i1 + f], np.linspace(0, 1, f))
+    mix = (bed * db(-21) * duck[:, None] + fx) * gate[:, None] + dia * 1.0
 mix = mix / np.abs(mix).max() * 0.89
 fade = int(0.02 * SR); mix[:fade] *= np.linspace(0, 1, fade)[:, None]
 f0 = N - int(0.12 * SR); mix[f0:] *= np.linspace(1, 0, N - f0)[:, None]   # loop-safe tail after the last word
 sf.write(sys.argv[1], mix, SR, subtype="PCM_16")
 if shutil.which("ffmpeg"):
-    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", sys.argv[1], "-af", "loudnorm=I=-14:TP=-1:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", sys.argv[1], "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-    flt = f"loudnorm=I=-14:TP=-1:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+    flt = f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
     tmp = sys.argv[1] + ".tmp.wav"
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", sys.argv[1], "-af", flt, "-ar", str(SR), "-c:a", "pcm_s16le", tmp], check=True)
     Path(tmp).replace(sys.argv[1])

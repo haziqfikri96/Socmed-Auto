@@ -20,7 +20,7 @@
          Character: smug, sunny, a little petty. World: a game-show set on an island at sunset (varnished wood, cream card stock, torchlight).
          Moments: the 3D island and its fruit cast carry all the colour. Signature: rubber-stamp verdicts, used only for "Berry" / "Not a berry".
          TikTok safe zone: text inside x 90–990, y 220–1600. */
-      :root { --paper: #FFF6E5; --ink: #2B1B14; --ink2: #6E5A4C; --green: #1F7A45; --red: #C42B2B; --gold: #FFC94A; --pink: #FF9DB0; }
+      :root { --paper: #FFF6E5; --ink: #2B1B14; --ink2: #6E5A4C; --green: #145A31; --red: #A11D1D; --gold: #FFC94A; --pink: #FF9DB0; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1430; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
@@ -32,9 +32,9 @@
       #hook em { font-style: normal; color: var(--green); }
       #rule { width: 800px; padding: 26px 34px 30px; }
       #rule h2 { font-weight: 800; font-size: 40px; line-height: 48px; margin-bottom: 14px; }
-      #rule .row { display: flex; align-items: center; gap: 20px; font-weight: 700; font-size: 46px; line-height: 64px; opacity: 0; }
+      #rule .row { transform-origin: 0 50%; display: flex; align-items: center; gap: 20px; font-weight: 700; font-size: 46px; line-height: 64px; opacity: 0; }
       #rule .row svg { width: 44px; height: 44px; flex: none; }
-      .stamp { position: absolute; left: 0; top: 0; padding: 6px 26px 10px 18px; border: 7px solid currentColor; border-radius: 16px; background: rgba(255,246,229,0.92);
+      .stamp { position: absolute; left: 0; top: 0; padding: 6px 26px 10px 18px; border: 7px solid currentColor; border-radius: 16px; background: var(--paper);
         font-weight: 900; font-size: 64px; line-height: 76px; white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px; }
       .stamp svg { width: 54px; height: 54px; }
       .stamp.ok { color: var(--green); }
@@ -70,9 +70,9 @@
         <div class="card" id="hook">Only real<br /><em>berries</em> stay</div>
         <div class="card" id="rule">
           <h2>What makes a berry</h2>
-          <div class="row" id="r1"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Grows from one flower</div>
-          <div class="row" id="r2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>…from that flower's ovary</div>
-          <div class="row" id="r3"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Seeds inside the flesh</div>
+          <div class="row" id="r1"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#145A31"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Grows from one flower</div>
+          <div class="row" id="r2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#145A31"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>…from that flower's ovary</div>
+          <div class="row" id="r3"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#145A31"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Seeds inside the flesh</div>
         </div>
         <div class="stamp ok" id="st1"><svg viewBox="0 0 54 54"><path d="M10 28l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Berry</div>
         <div class="stamp ok" id="st2"><svg viewBox="0 0 54 54"><path d="M10 28l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Berry</div>
@@ -80,8 +80,8 @@
         <div class="lead" id="ln1"></div><div class="pin" id="pn1"></div>
         <div class="lead" id="ln2"></div><div class="pin" id="pn2"></div>
         <div class="lead" id="ln3"></div><div class="pin" id="pn3"></div>
-        <div class="tag" id="lb1"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#C42B2B"/><path d="M11 11l14 14M25 11L11 25" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round"/></svg>Not from the ovary</div>
-        <div class="tag" id="lb2"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#1F7A45"/><path d="M10 19l6 6 10-13" fill="none" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Swollen flower base</div>
+        <div class="tag" id="lb1"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#A11D1D"/><path d="M11 11l14 14M25 11L11 25" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round"/></svg>Not from the ovary</div>
+        <div class="tag" id="lb2"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#145A31"/><path d="M10 19l6 6 10-13" fill="none" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Swollen flower base</div>
         <div class="tag" id="lb3">Each dot is its own fruit</div>
         <div class="stamp no" id="notb"><svg viewBox="0 0 54 54"><path d="M13 13l28 28M41 13L13 41" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>Not a berry</div>
         <div class="card" id="out"><s>Strawberry</s>: voted off</div>
@@ -441,7 +441,7 @@
         // rule card
         const rOn = name === "rule" ? fadeIn(t, SH.rule[0] + 0.1, 0.25) : 0; put("rule", 540, 430, rOn, 0.96 + 0.04 * expoOut((t - SH.rule[0]) / 0.3));
         const one = LINES[1].words.find((w) => w.w.toLowerCase().startsWith("one")).s;
-        [["r1", one], ["r2", C.ovary1], ["r3", C.seeds]].forEach(([id, t0]) => { const k = fadeIn(t, t0 - 0.05, 0.2); $(id).style.opacity = k; $(id).style.transform = `translateX(${(1 - expoOut(k)) * -24}px)`; });
+        [["r1", one], ["r2", C.ovary1], ["r3", C.seeds]].forEach(([id, t0]) => { const k = fadeIn(t, t0 - 0.05, 0.2); $(id).style.opacity = 0.28 + 0.72 * k; $(id).style.filter = k < 0.5 ? "grayscale(1)" : "none"; $(id).style.transform = `scale(${(1 + 0.06 * bell(t, t0 - 0.05, t0 + 0.25)).toFixed(3)})`; });
         // lineup stamps
         [["st1", "grape", C.v1, -6], ["st2", "tomato", C.v2, 5], ["st3", "banana", C.v3, -4]].forEach(([id, k, t0, rot]) => {
           const on = name === "lineup" && t >= t0; if (!on) { $(id).style.opacity = 0; return; }

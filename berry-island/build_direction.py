@@ -64,12 +64,12 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "hero": {"t": cues["launch"], "what": "Strawberry is launched off its podium into the sea"},
       "silences": [{"from": r(E(6) + 0.05), "to": r(S(7) - 0.05), "why": "the beat before the launch lands"}],
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
-      "texts": [{"id": "hook", "text": "Only real berries stay", "from": 0.1, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [110, 330, 860, 230]},
+      "texts": [{"id": "hook", "text": "Only real berries stay", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [236, 336, 609, 196]},
                 {"id": "rule", "text": "A berry grows from one flower's ovary, seeds inside", "from": r(S(1) + 0.3), "to": r(S(2) - 0.1), "role": "label", "px": 44, "box": [140, 300, 800, 200]},
-                {"id": "v1", "text": "Berry", "from": cues["v1"], "to": r(S(3) - 0.15), "role": "term", "px": 64, "box": [380, 560, 320, 110]},
-                {"id": "notBerry", "text": "Not a berry", "from": cues["notBerry"], "to": r(cues["splash"] + 0.2), "role": "term", "px": 72, "box": [270, 520, 540, 120]},
-                {"id": "out", "text": "Strawberry: voted off", "from": r(cues["splash"] - 0.2), "to": r(cues["comment"] - 0.15), "role": "term", "px": 56, "box": [190, 300, 700, 100]},
-                {"id": "cta", "text": "Who gets voted off next?", "from": r(cues["comment"] - 0.1), "to": r(DUR - 0.1), "role": "cta", "px": 52, "box": [130, 480, 820, 220]}],
+                {"id": "v1", "text": "Berry", "from": r(cues["v1"] + 0.3), "to": r(S(3) - 0.15), "role": "term", "px": 64, "box": [416, 248, 247, 79]},
+                {"id": "notBerry", "text": "Not a berry", "from": r(cues["notBerry"] + 0.3), "to": r(cues["splash"] + 0.2), "role": "term", "px": 72, "box": [303, 509, 474, 101]},
+                {"id": "out", "text": "Strawberry: voted off", "from": r(cues["splash"] + 0.1), "to": r(cues["comment"] - 0.15), "role": "term", "px": 56, "box": [215, 262, 651, 76]},
+                {"id": "cta", "text": "Who gets voted off next?", "from": r(cues["comment"] + 0.3), "to": r(DUR - 0.1), "role": "cta", "px": 54, "box": [268, 414, 652, 213]}],
       "terms": ["berry", "strawberry"]}
 (HERE / "timeline.json").write_text(json.dumps(tl, indent=1))
 print("shots", shots); print("cues", cues); print(len(sfx), "sfx")
