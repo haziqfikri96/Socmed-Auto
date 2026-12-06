@@ -1,0 +1,763 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 34.8,
+  "clock": "voice",
+  "register": "playful",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": "A story with a twist: the comment CTA closes the episode (series format); the hook text is on screen from 0.1 s.",
+  "vo": {
+   "status": "RENDERED",
+   "file": "assets/dialogue.wav",
+   "rateWps": null
+  }
+ },
+ "vo": [
+  {
+   "id": "L1",
+   "text": "Welcome to Berry Island, where only real berries get to stay!",
+   "from": 0.05,
+   "to": 3.854,
+   "words": [
+    {
+     "w": "Welcome",
+     "t": 0.189
+    },
+    {
+     "w": "to",
+     "t": 0.607
+    },
+    {
+     "w": "Berry",
+     "t": 0.815
+    },
+    {
+     "w": "Island,",
+     "t": 1.233
+    },
+    {
+     "w": "where",
+     "t": 1.963
+    },
+    {
+     "w": "only",
+     "t": 2.137
+    },
+    {
+     "w": "real",
+     "t": 2.485
+    },
+    {
+     "w": "berries",
+     "t": 2.763
+    },
+    {
+     "w": "get",
+     "t": 3.18
+    },
+    {
+     "w": "to",
+     "t": 3.32
+    },
+    {
+     "w": "stay!",
+     "t": 3.459
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "text": "Botanists say a berry grows from one flower's ovary, with its seeds tucked inside the flesh.",
+   "from": 3.974,
+   "to": 9.117,
+   "words": [
+    {
+     "w": "Botanists",
+     "t": 3.974
+    },
+    {
+     "w": "say",
+     "t": 4.6
+    },
+    {
+     "w": "a",
+     "t": 4.808
+    },
+    {
+     "w": "berry",
+     "t": 5.087
+    },
+    {
+     "w": "grows",
+     "t": 5.261
+    },
+    {
+     "w": "from",
+     "t": 5.574
+    },
+    {
+     "w": "one",
+     "t": 5.852
+    },
+    {
+     "w": "flower's",
+     "t": 6.061
+    },
+    {
+     "w": "ovary,",
+     "t": 6.547
+    },
+    {
+     "w": "with",
+     "t": 7.174
+    },
+    {
+     "w": "its",
+     "t": 7.347
+    },
+    {
+     "w": "seeds",
+     "t": 7.521
+    },
+    {
+     "w": "tucked",
+     "t": 7.869
+    },
+    {
+     "w": "inside",
+     "t": 8.321
+    },
+    {
+     "w": "the",
+     "t": 8.53
+    },
+    {
+     "w": "flesh.",
+     "t": 8.634
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "text": "Grape, you're a berry. Tomato, berry! Banana... also a berry.",
+   "from": 9.237,
+   "to": 14.322,
+   "words": [
+    {
+     "w": "Grape,",
+     "t": 9.237
+    },
+    {
+     "w": "you're",
+     "t": 9.967
+    },
+    {
+     "w": "a",
+     "t": 10.107
+    },
+    {
+     "w": "berry.",
+     "t": 10.211
+    },
+    {
+     "w": "Tomato,",
+     "t": 10.976
+    },
+    {
+     "w": "berry!",
+     "t": 11.741
+    },
+    {
+     "w": "Banana...",
+     "t": 12.576
+    },
+    {
+     "w": "also",
+     "t": 13.654
+    },
+    {
+     "w": "a",
+     "t": 13.863
+    },
+    {
+     "w": "berry.",
+     "t": 13.967
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "text": "Easy. I've literally got berry in my name.",
+   "from": 14.442,
+   "to": 17.033,
+   "words": [
+    {
+     "w": "Easy.",
+     "t": 14.581
+    },
+    {
+     "w": "I've",
+     "t": 15.207
+    },
+    {
+     "w": "literally",
+     "t": 15.485
+    },
+    {
+     "w": "got",
+     "t": 15.903
+    },
+    {
+     "w": "berry",
+     "t": 16.181
+    },
+    {
+     "w": "in",
+     "t": 16.494
+    },
+    {
+     "w": "my",
+     "t": 16.599
+    },
+    {
+     "w": "name.",
+     "t": 16.912
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "text": "Strawberry, your red flesh isn't from the ovary. It's the swollen base of the flower.",
+   "from": 17.153,
+   "to": 22.105,
+   "words": [
+    {
+     "w": "Strawberry,",
+     "t": 17.153
+    },
+    {
+     "w": "your",
+     "t": 18.231
+    },
+    {
+     "w": "red",
+     "t": 18.405
+    },
+    {
+     "w": "flesh",
+     "t": 18.649
+    },
+    {
+     "w": "isn't",
+     "t": 19.031
+    },
+    {
+     "w": "from",
+     "t": 19.31
+    },
+    {
+     "w": "the",
+     "t": 19.484
+    },
+    {
+     "w": "ovary.",
+     "t": 19.657
+    },
+    {
+     "w": "It's",
+     "t": 20.423
+    },
+    {
+     "w": "the",
+     "t": 20.597
+    },
+    {
+     "w": "swollen",
+     "t": 20.771
+    },
+    {
+     "w": "base",
+     "t": 21.188
+    },
+    {
+     "w": "of",
+     "t": 21.431
+    },
+    {
+     "w": "the",
+     "t": 21.536
+    },
+    {
+     "w": "flower.",
+     "t": 21.605
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "text": "And every seed on your skin is actually its own tiny fruit.",
+   "from": 22.225,
+   "to": 25.857,
+   "words": [
+    {
+     "w": "And",
+     "t": 22.225
+    },
+    {
+     "w": "every",
+     "t": 22.504
+    },
+    {
+     "w": "seed",
+     "t": 22.851
+    },
+    {
+     "w": "on",
+     "t": 23.13
+    },
+    {
+     "w": "your",
+     "t": 23.269
+    },
+    {
+     "w": "skin",
+     "t": 23.408
+    },
+    {
+     "w": "is",
+     "t": 23.895
+    },
+    {
+     "w": "actually",
+     "t": 24.173
+    },
+    {
+     "w": "its",
+     "t": 24.625
+    },
+    {
+     "w": "own",
+     "t": 24.799
+    },
+    {
+     "w": "tiny",
+     "t": 25.077
+    },
+    {
+     "w": "fruit.",
+     "t": 25.425
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "text": "Wait... I'm not a berry?!",
+   "from": 25.977,
+   "to": 27.782,
+   "words": [
+    {
+     "w": "Wait...",
+     "t": 26.116
+    },
+    {
+     "w": "I'm",
+     "t": 26.812
+    },
+    {
+     "w": "not",
+     "t": 27.021
+    },
+    {
+     "w": "a",
+     "t": 27.16
+    },
+    {
+     "w": "berry?!",
+     "t": 27.508
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "text": "Pack your bags, Strawberry. Raspberry, you're next. Comment who gets voted off next!",
+   "from": 28.602,
+   "to": 33.402,
+   "words": [
+    {
+     "w": "Pack",
+     "t": 28.602
+    },
+    {
+     "w": "your",
+     "t": 28.88
+    },
+    {
+     "w": "bags,",
+     "t": 29.054
+    },
+    {
+     "w": "Strawberry.",
+     "t": 29.228
+    },
+    {
+     "w": "Raspberry,",
+     "t": 30.063
+    },
+    {
+     "w": "you're",
+     "t": 30.759
+    },
+    {
+     "w": "next.",
+     "t": 31.141
+    },
+    {
+     "w": "Comment",
+     "t": 31.732
+    },
+    {
+     "w": "who",
+     "t": 32.08
+    },
+    {
+     "w": "gets",
+     "t": 32.219
+    },
+    {
+     "w": "voted",
+     "t": 32.463
+    },
+    {
+     "w": "off",
+     "t": 32.811
+    },
+    {
+     "w": "next!",
+     "t": 33.159
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "island",
+   "start": 0.0,
+   "end": 3.914,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Welcome to Berry Island, where only real berries get to stay!",
+     "from": 0.05,
+     "to": 3.854
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "rule",
+   "start": 3.914,
+   "end": 9.177,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Botanists say a berry grows from one flower's ovary, with its seeds tucked inside the flesh.",
+     "from": 3.974,
+     "to": 9.117
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "lineup",
+   "start": 9.177,
+   "end": 14.382,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Grape, you're a berry. Tomato, berry! Banana... also a berry.",
+     "from": 9.237,
+     "to": 14.322
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "brag",
+   "start": 14.382,
+   "end": 17.093,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Easy. I've literally got berry in my name.",
+     "from": 14.442,
+     "to": 17.033
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "reveal",
+   "start": 17.093,
+   "end": 22.165,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Strawberry, your red flesh isn't from the ovary. It's the swollen base of the flower.",
+     "from": 17.153,
+     "to": 22.105
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "dots",
+   "start": 22.165,
+   "end": 25.917,
+   "beats": {},
+   "reads": [
+    {
+     "what": "And every seed on your skin is actually its own tiny fruit.",
+     "from": 22.225,
+     "to": 25.857
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "shock",
+   "start": 25.917,
+   "end": 27.902,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Wait... I'm not a berry?!",
+     "from": 25.977,
+     "to": 27.782
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "launch",
+   "start": 27.902,
+   "end": 29.863,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Pack your bags, Strawberry. Raspberry, you're next. Comment who gets voted off next!",
+     "from": 28.602,
+     "to": 33.402
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  },
+  {
+   "id": "exit",
+   "start": 29.863,
+   "end": 34.8,
+   "beats": {},
+   "reads": [],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the elimination"
+   }
+  }
+ ],
+ "cuts": [
+  3.914,
+  9.177,
+  14.382,
+  17.093,
+  22.165,
+  25.917,
+  27.902,
+  29.863
+ ],
+ "hero": {
+  "t": 28.602,
+  "what": "Strawberry is launched off its podium into the sea"
+ },
+ "silences": [
+  {
+   "from": 27.832,
+   "to": 28.552,
+   "why": "the beat before the launch lands"
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.05,
+   "to": 3.854,
+   "text": "Welcome to Berry Island, where only real berries get to stay!",
+   "src": "vo:L1"
+  },
+  {
+   "from": 3.974,
+   "to": 9.117,
+   "text": "Botanists say a berry grows from one flower's ovary, with its seeds tucked inside the flesh.",
+   "src": "vo:L2"
+  },
+  {
+   "from": 9.237,
+   "to": 14.322,
+   "text": "Grape, you're a berry. Tomato, berry! Banana... also a berry.",
+   "src": "vo:L3"
+  },
+  {
+   "from": 14.442,
+   "to": 17.033,
+   "text": "Easy. I've literally got berry in my name.",
+   "src": "vo:L4"
+  },
+  {
+   "from": 17.153,
+   "to": 22.105,
+   "text": "Strawberry, your red flesh isn't from the ovary. It's the swollen base of the flower.",
+   "src": "vo:L5"
+  },
+  {
+   "from": 22.225,
+   "to": 25.857,
+   "text": "And every seed on your skin is actually its own tiny fruit.",
+   "src": "vo:L6"
+  },
+  {
+   "from": 25.977,
+   "to": 27.782,
+   "text": "Wait... I'm not a berry?!",
+   "src": "vo:L7"
+  },
+  {
+   "from": 28.602,
+   "to": 33.402,
+   "text": "Pack your bags, Strawberry. Raspberry, you're next. Comment who gets voted off next!",
+   "src": "vo:L8"
+  }
+ ],
+ "texts": [
+  {
+   "id": "hook",
+   "text": "Only real berries stay",
+   "from": 0.1,
+   "to": 3.874,
+   "role": "hook",
+   "px": 96,
+   "box": [
+    110,
+    330,
+    860,
+    230
+   ]
+  },
+  {
+   "id": "rule",
+   "text": "A berry grows from one flower's ovary, seeds inside",
+   "from": 4.274,
+   "to": 9.137,
+   "role": "label",
+   "px": 44,
+   "box": [
+    140,
+    300,
+    800,
+    200
+   ]
+  },
+  {
+   "id": "v1",
+   "text": "Berry",
+   "from": 10.211,
+   "to": 14.292,
+   "role": "term",
+   "px": 64,
+   "box": [
+    380,
+    560,
+    320,
+    110
+   ]
+  },
+  {
+   "id": "notBerry",
+   "text": "Not a berry",
+   "from": 27.508,
+   "to": 29.452,
+   "role": "term",
+   "px": 72,
+   "box": [
+    270,
+    520,
+    540,
+    120
+   ]
+  },
+  {
+   "id": "out",
+   "text": "Strawberry: voted off",
+   "from": 29.052,
+   "to": 31.582,
+   "role": "term",
+   "px": 56,
+   "box": [
+    190,
+    300,
+    700,
+    100
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "Who gets voted off next?",
+   "from": 31.632,
+   "to": 34.7,
+   "role": "cta",
+   "px": 52,
+   "box": [
+    130,
+    480,
+    820,
+    220
+   ]
+  }
+ ],
+ "terms": [
+  "berry",
+  "strawberry"
+ ]
+}

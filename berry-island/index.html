@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="lines.js"></script>
+    <script src="direction.js"></script>
+    <script src="render-mode.js"></script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      /* Direction (unslop): Product: a botany fact told as a reality-show elimination, for curious scrollers.
+         Character: smug, sunny, a little petty. World: a game-show set on an island at sunset (varnished wood, cream card stock, torchlight).
+         Moments: the 3D island and its fruit cast carry all the colour. Signature: rubber-stamp verdicts, used only for "Berry" / "Not a berry".
+         TikTok safe zone: text inside x 90–990, y 220–1600. */
+      :root { --paper: #FFF6E5; --ink: #2B1B14; --ink2: #6E5A4C; --green: #1F7A45; --red: #C42B2B; --gold: #FFC94A; --pink: #FF9DB0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1430; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Rubik', Arial, sans-serif; color: var(--ink); }
+      #three { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #hud { position: absolute; inset: 0; pointer-events: none; }
+      .card { position: absolute; left: 0; top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink); opacity: 0; }
+      #show { padding: 8px 22px 10px; border-radius: 999px; font-weight: 700; font-size: 34px; white-space: nowrap; box-shadow: 0 5px 0 var(--ink); }
+      #hook { padding: 22px 40px 28px; font-weight: 900; font-size: 96px; line-height: 98px; text-align: center; white-space: nowrap; letter-spacing: -0.01em; }
+      #hook em { font-style: normal; color: var(--green); }
+      #rule { width: 800px; padding: 26px 34px 30px; }
+      #rule h2 { font-weight: 800; font-size: 40px; line-height: 48px; margin-bottom: 14px; }
+      #rule .row { display: flex; align-items: center; gap: 20px; font-weight: 700; font-size: 46px; line-height: 64px; opacity: 0; }
+      #rule .row svg { width: 44px; height: 44px; flex: none; }
+      .stamp { position: absolute; left: 0; top: 0; padding: 6px 26px 10px 18px; border: 7px solid currentColor; border-radius: 16px; background: rgba(255,246,229,0.92);
+        font-weight: 900; font-size: 64px; line-height: 76px; white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px; }
+      .stamp svg { width: 54px; height: 54px; }
+      .stamp.ok { color: var(--green); }
+      .stamp.no { color: var(--red); font-size: 72px; line-height: 84px; }
+      .tag { position: absolute; left: 0; top: 0; padding: 10px 22px 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink);
+        font-weight: 700; font-size: 42px; line-height: 50px; white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px; }
+      .tag svg { width: 36px; height: 36px; flex: none; }
+      .lead { position: absolute; left: 0; top: 0; height: 4px; background: var(--ink); transform-origin: 0 50%; opacity: 0; border-radius: 2px; }
+      .pin { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); opacity: 0; }
+      #out { padding: 16px 32px 20px; background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: 0 8px 0 #000; font-weight: 800; font-size: 56px; line-height: 64px; white-space: nowrap; }
+      #out s { text-decoration-thickness: 6px; text-decoration-color: var(--red); }
+      #cta { width: 820px; padding: 26px 30px 26px; display: flex; gap: 24px; align-items: flex-start; background: #fff; }
+      #cta .av { width: 84px; height: 84px; border-radius: 50%; background: #E4334A; border: 3px solid var(--ink); flex: none; position: relative; }
+      #cta .av::after { content: ""; position: absolute; left: 22px; top: -10px; width: 34px; height: 20px; border-radius: 50% 50% 40% 40%; background: #3FA34D; border: 3px solid var(--ink); }
+      #cta .who { font-weight: 700; font-size: 30px; color: var(--ink2); margin-bottom: 4px; }
+      #cta .txt { font-weight: 800; font-size: 54px; line-height: 62px; }
+      #cta .meta { font-weight: 500; font-size: 28px; color: var(--ink2); margin-top: 10px; }
+      #smear { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        background: repeating-linear-gradient(90deg, rgba(255,240,220,0) 0 40px, rgba(255,236,214,0.12) 40px 150px, rgba(255,240,220,0) 150px 260px), linear-gradient(90deg, rgba(20,10,30,0.5), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(20,10,30,0.5)); }
+      /* captions: one pill centred on y = 1440 */
+      #cap { position: absolute; left: 90px; width: 900px; top: 1395px; height: 90px; text-align: center; }
+      #cap .ch { display: inline-block; padding: 8px 28px 12px; border-radius: 20px; background: rgba(43,27,20,0.84); white-space: nowrap;
+        font-size: 60px; line-height: 72px; font-weight: 800; color: var(--paper); }
+      #cap .on { color: var(--gold); }
+      #cap.will .on { color: var(--pink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="berry-island" data-start="0" data-duration="34.8" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="34.8" data-track-index="0"></canvas>
+      <div id="hud" class="clip" data-start="0" data-duration="34.8" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
+        <div class="card" id="show">Berry Island · episode 1</div>
+        <div class="card" id="hook">Only real<br /><em>berries</em> stay</div>
+        <div class="card" id="rule">
+          <h2>What makes a berry</h2>
+          <div class="row" id="r1"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Grows from one flower</div>
+          <div class="row" id="r2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>…from that flower's ovary</div>
+          <div class="row" id="r3"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#1F7A45"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Seeds inside the flesh</div>
+        </div>
+        <div class="stamp ok" id="st1"><svg viewBox="0 0 54 54"><path d="M10 28l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Berry</div>
+        <div class="stamp ok" id="st2"><svg viewBox="0 0 54 54"><path d="M10 28l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Berry</div>
+        <div class="stamp ok" id="st3"><svg viewBox="0 0 54 54"><path d="M10 28l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>Berry</div>
+        <div class="lead" id="ln1"></div><div class="pin" id="pn1"></div>
+        <div class="lead" id="ln2"></div><div class="pin" id="pn2"></div>
+        <div class="lead" id="ln3"></div><div class="pin" id="pn3"></div>
+        <div class="tag" id="lb1"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#C42B2B"/><path d="M11 11l14 14M25 11L11 25" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round"/></svg>Not from the ovary</div>
+        <div class="tag" id="lb2"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#1F7A45"/><path d="M10 19l6 6 10-13" fill="none" stroke="#FFF6E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Swollen flower base</div>
+        <div class="tag" id="lb3">Each dot is its own fruit</div>
+        <div class="stamp no" id="notb"><svg viewBox="0 0 54 54"><path d="M13 13l28 28M41 13L13 41" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>Not a berry</div>
+        <div class="card" id="out"><s>Strawberry</s>: voted off</div>
+        <div class="card" id="cta"><div class="av"></div><div><div class="who">Berry Island</div><div class="txt">Who gets voted off next?</div><div class="meta">Reply in the comments</div></div></div>
+        <div id="smear"></div>
+        <div id="cap"></div>
+      </div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="34.8" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 34.8 }, 0);
+      window.__timelines["berry-island"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+      const LINES = window.LINES, D = window.D, DUR = D.DUR, C = D.cues, DRAFT = !!window.HF_DRAFT;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const seg = (t, a, b) => smooth((t - a) / (b - a));
+      const expoOut = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1)));
+      const backOut = (x, c1 = 1.7) => { x = clamp(x, 0, 1); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const bell = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)));
+      const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const SH = {}; D.shots.forEach(([a, n], i) => { SH[n] = [a, D.shots[i + 1] ? D.shots[i + 1][0] : DUR]; });
+
+      /* ---------- renderer / post ---------- */
+      const W = DRAFT ? 540 : 1080, H = DRAFT ? 960 : 1920;
+      const renderer = new THREE.WebGLRenderer({ canvas: $("three"), antialias: !DRAFT, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.02, 300);
+      const composer = new EffectComposer(renderer); composer.setSize(W, H);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.35, 0.5, 0.9); composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+      function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.userData.redraw = () => { draw(c.getContext("2d"), w, h); tx.needsUpdate = true; }; return tx; }
+      const textTex = []; const FONT = (wt, px) => `${wt} ${px}px Rubik, 'Liberation Sans', Arial, sans-serif`;
+      const glowTex = canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,255,255,0.5)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+
+      /* ---------- sky: one gradient sphere, also baked into the environment so the sea and fruit reflect the sunset ---------- */
+      const skyStops = [[0, "#2a2160"], [0.3, "#6b3d8f"], [0.43, "#e96a6a"], [0.49, "#ffb36b"], [0.505, "#ffe0a0"], [0.52, "#2f7f96"], [0.7, "#174e6b"], [1, "#0d2a40"]];
+      const skyTex = canvasTex(64, 1024, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); skyStops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      const makeSky = (r) => new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false }));
+      { const envScene = new THREE.Scene(); envScene.add(makeSky(20)); const sunE = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd9a0 })); sunE.position.set(-3, 1.6, -17); envScene.add(sunE);
+        const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene, 0.02).texture; scene.environmentIntensity = 0.9; }
+      const sky = makeSky(80); scene.add(sky);
+      const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc27a, transparent: true, depthWrite: false, fog: false })); sun.scale.set(26, 26, 1); sun.position.set(-7, 6, -62); scene.add(sun);
+      const sunCore = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48), new THREE.MeshBasicMaterial({ color: 0xfff0c8, fog: false })); sunCore.position.set(-7, 6, -61.5); scene.add(sunCore);
+      scene.add(new THREE.HemisphereLight(0xffe2c4, 0x5a4a80, 1.25));
+      const key = new THREE.DirectionalLight(0xfff1de, 2.2); key.position.set(3, 6, 7); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xff9a5a, 2.0); rim.position.set(-4, 3, -6); scene.add(rim);
+
+      /* ---------- island set ---------- */
+      const island = new THREE.Group(); scene.add(island);
+      const sea = new THREE.Mesh(new THREE.CircleGeometry(78, 64), new THREE.MeshPhysicalMaterial({ color: 0x1c6f88, roughness: 0.12, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.05 }));
+      sea.rotation.x = -Math.PI / 2; sea.position.y = -0.35; island.add(sea);
+      const glints = []; { const R = rng(3); for (let i = 0; i < 70; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffd9a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+        const z = -8 - R() * 45; s.position.set(-7 * (-z / 62) + (R() - 0.5) * (2 + -z * 0.12), -0.33, z); island.add(s); glints.push([s, R() * 6.28, 1 + R() * 2]); } }
+      const sand = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32), new THREE.MeshStandardMaterial({ color: 0xf0cf98, roughness: 0.95 })); sand.scale.set(5.4, 0.9, 3.4); sand.position.y = -0.76; island.add(sand);
+      const woodTex = canvasTex(512, 256, (g, w, h) => { g.fillStyle = "#b9814f"; g.fillRect(0, 0, w, h); const R = rng(2); for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${R() < 0.5 ? "110,64,30" : "226,176,120"},${0.15 + R() * 0.2})`; g.lineWidth = 1 + R() * 3; g.beginPath(); const y = R() * h; g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + (R() - 0.5) * 20, w * 0.7, y + (R() - 0.5) * 20, w, y + (R() - 0.5) * 10); g.stroke(); }
+        g.fillStyle = "rgba(70,40,20,0.55)"; for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 3, h); });
+      woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(3, 1);
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.16, 2.4), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55 })); deck.position.set(0, 0.17, -0.25); island.add(deck);
+      // sign
+      const signTex = canvasTex(1024, 256, (g, w, h) => { g.fillStyle = "#7a4a28"; g.fillRect(0, 0, w, h); const R = rng(7); for (let i = 0; i < 50; i++) { g.strokeStyle = `rgba(40,20,8,${0.15 + R() * 0.2})`; g.lineWidth = 2 + R() * 3; g.beginPath(); const y = R() * h; g.moveTo(0, y); g.lineTo(w, y + (R() - 0.5) * 14); g.stroke(); }
+        g.strokeStyle = "#FFF6E5"; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = "#FFF6E5"; g.font = FONT(900, 150); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Berry Island", w / 2, h / 2 + 8); });
+      textTex.push(signTex);
+      const sign = new THREE.Group(); sign.position.set(0, 0, -1.25); island.add(sign);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.8, 0.08), [0, 0, 0, 0, 1, 1].map((k) => new THREE.MeshStandardMaterial(k ? { map: signTex, roughness: 0.6 } : { color: 0x6a3f22, roughness: 0.7 }))); board.position.y = 2.55; sign.add(board);
+      for (const x of [-1.35, 1.35]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.6, 12), new THREE.MeshStandardMaterial({ color: 0x5a361c, roughness: 0.8 })); p.position.set(x, 1.4, -0.06); sign.add(p); }
+      // palms
+      function palm(x, z, lean, s) {
+        const g = new THREE.Group(); g.position.set(x, 0.0, z); g.scale.setScalar(s); island.add(g);
+        const trunkM = new THREE.MeshStandardMaterial({ color: 0x8a6440, roughness: 0.85 }); let top = new THREE.Vector3();
+        for (let i = 0; i < 9; i++) { const k = i / 8, y = i * 0.42, dx = lean * k * k * 1.6; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.13 - k * 0.04, 0.16 - k * 0.04, 0.44, 12), trunkM); c.position.set(dx, y + 0.2, 0); c.rotation.z = -lean * k * 0.6; g.add(c); top.set(dx, y + 0.42, 0); }
+        const leafM = new THREE.MeshStandardMaterial({ color: 0x2f8f4e, roughness: 0.6, side: THREE.DoubleSide });
+        for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const lg = new THREE.Group(); lg.position.copy(top); lg.rotation.y = a; g.add(lg);
+          const lf = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), leafM); lf.scale.set(0.22, 0.03, 1.2); lf.position.set(0, -0.25, 1.0); lf.rotation.x = 0.5; lg.add(lf); }
+        for (let i = 0; i < 3; i++) { const cn = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshStandardMaterial({ color: 0x5b3a1e, roughness: 0.6 })); cn.position.copy(top).add(new THREE.Vector3(Math.cos(i * 2.1) * 0.15, -0.15, Math.sin(i * 2.1) * 0.15)); g.add(cn); }
+      }
+      palm(-3.6, -1.6, -0.5, 1.0); palm(3.8, -2.0, 0.45, 1.1); palm(-5.2, -3.4, 0.3, 0.9);
+      // torches
+      const flames = [];
+      for (const [x, z] of [[-2.9, 0.75], [2.9, 0.75], [-2.9, -1.2], [2.9, -1.2]]) {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 1.3, 10), new THREE.MeshStandardMaterial({ color: 0x4a2c14, roughness: 0.8 })); p.position.set(x, 0.9, z); island.add(p);
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0x3a2412, roughness: 0.7 })); cup.position.set(x, 1.6, z); island.add(cup);
+        const f1 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff7a2a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); f1.position.set(x, 1.82, z); island.add(f1);
+        const f2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe08a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); f2.position.set(x, 1.76, z); island.add(f2);
+        flames.push([f1, f2, x * 3.1 + z]);
+      }
+
+      /* ---------- fruit cast ---------- */
+      const inkM = new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.3 });
+      const whiteM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 });
+      const mouthM = new THREE.MeshStandardMaterial({ color: 0x4a1018, roughness: 0.6 });
+      const glintM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const ell = (a, b, c, cy) => (x, y) => c * Math.sqrt(Math.max(0.04, 1 - (x / a) ** 2 - ((y - cy) / b) ** 2));
+      function makeFace(parent, { ex, ey, my, surf, s = 1, brows = false, dz = 0 }) {
+        const g = new THREE.Group(); parent.add(g);
+        const eyes = [], pupils = [], brs = [];
+        for (const sx of [-1, 1]) {
+          const x = sx * ex, e = new THREE.Group(); e.position.set(x, ey, surf(x, ey) + dz); e.rotation.y = sx * 0.25; g.add(e);
+          const w = new THREE.Mesh(new THREE.SphereGeometry(0.085 * s, 24, 16), whiteM); w.scale.set(1, 1.18, 0.6); e.add(w);
+          const p = new THREE.Mesh(new THREE.SphereGeometry(0.047 * s, 20, 12), inkM); p.position.z = 0.04 * s; p.scale.set(1, 1.12, 0.55); e.add(p);
+          const gl = new THREE.Mesh(new THREE.SphereGeometry(0.014 * s, 10, 8), glintM); gl.position.set(-0.016 * s, 0.022 * s, 0.03 * s); p.add(gl);
+          eyes.push(e); pupils.push(p);
+          if (brows) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.016 * s, 0.08 * s, 4, 8), inkM); b.rotation.z = Math.PI / 2; b.position.set(x, ey + 0.135 * s, surf(x, ey + 0.135 * s) + dz + 0.01); g.add(b); brs.push([b, b.position.y, sx]); }
+        }
+        const mz = surf(0, my) + dz;
+        const smile = new THREE.Mesh(new THREE.TorusGeometry(0.068 * s, 0.017 * s, 8, 24, Math.PI), inkM); smile.position.set(0, my, mz + 0.005); g.add(smile);
+        const open = new THREE.Mesh(new THREE.SphereGeometry(0.06 * s, 24, 16), mouthM); open.position.set(0, my - 0.01 * s, mz - 0.012); g.add(open);
+        return {
+          set({ blink = 0, talk = 0, mood = "smile", look = 0, lookY = 0 }) {
+            const wide = mood === "wide" || mood === "O" ? 1 : 0;
+            eyes.forEach((e) => { e.scale.set(1 + 0.28 * wide, (1 + 0.3 * wide) * (1 - 0.92 * blink), 1); });
+            pupils.forEach((p) => { p.position.x = look * 0.026 * s; p.position.y = lookY * 0.02 * s; p.scale.setScalar(wide ? 0.72 : 1); p.scale.y *= 1.12; p.scale.z = 0.55; });
+            const isOpen = talk > 0.05 || mood === "O";
+            open.visible = isOpen; smile.visible = !isOpen;
+            if (mood === "O") open.scale.set(0.8, 1.25 + 0.2 * talk, 0.5); else open.scale.set(1, 0.3 + 0.75 * talk, 0.45);
+            const frown = mood === "sad" || mood === "wide";
+            smile.rotation.set(0, 0, frown ? 0 : Math.PI + (mood === "smug" ? 0.32 : 0));
+            smile.position.y = frown ? my - 0.06 * s : my + 0.03 * s; smile.scale.set(mood === "smug" ? 0.85 : 1, frown ? 0.6 : 1, 1);
+            brs.forEach(([b, y0, sx]) => { if (mood === "O" || mood === "wide") { b.position.y = y0 + 0.05 * s; b.rotation.z = Math.PI / 2 + sx * 0.25; }
+              else if (mood === "smug") { b.position.y = y0 + (sx < 0 ? -0.02 : 0.02) * s; b.rotation.z = Math.PI / 2 + sx * -0.2; }
+              else if (mood === "sad") { b.position.y = y0 + 0.02 * s; b.rotation.z = Math.PI / 2 + sx * 0.35; }
+              else { b.position.y = y0; b.rotation.z = Math.PI / 2; } });
+          } };
+      }
+      const phys = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.18, ...o });
+      const cast = {};
+      const X = { grape: -2, tomato: -1, straw: 0, banana: 1, rasp: 2 }, Zarc = (x) => -0.12 * x * x;
+      const PODIUM_TOP = 0.8;
+      function podium(name, x, band) {
+        const g = new THREE.Group(); g.position.set(x, 0.25, Zarc(x)); island.add(g);
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.55, 40), new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.45 })); b.position.y = 0.275; g.add(b);
+        const r = new THREE.Mesh(new THREE.CylinderGeometry(0.375, 0.39, 0.07, 40), new THREE.MeshStandardMaterial({ color: band, roughness: 0.4 })); r.position.y = 0.46; g.add(r);
+        const tx = canvasTex(512, 112, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = "#2B1B14"; c.font = FONT(800, 74); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(name, w / 2, h / 2 + 4); }); textTex.push(tx);
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.136), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); plate.position.set(0, 0.26, 0.405); g.add(plate);
+        return g;
+      }
+      const pods = { grape: podium("Grape", X.grape, 0x6b2fa0), tomato: podium("Tomato", X.tomato, 0xe5362b), straw: podium("Strawberry", X.straw, 0xe3263a), banana: podium("Banana", X.banana, 0xf2c230), rasp: podium("Raspberry", X.rasp, 0xd42a5c) };
+      const fruitRoot = (k) => { const g = new THREE.Group(); g.position.set(X[k], PODIUM_TOP, Zarc(X[k])); island.add(g); const inner = new THREE.Group(); g.add(inner); return [g, inner]; };
+      // grape
+      { const [g, inner] = fruitRoot("grape"); const surf = ell(0.33, 0.39, 0.33, 0.39);
+        const b = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), phys(0x5b2a8c, { sheen: 0.6, sheenColor: new THREE.Color(0xc9a6ff) })); b.scale.set(0.33, 0.39, 0.33); b.position.y = 0.39; inner.add(b);
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.14, 8), new THREE.MeshStandardMaterial({ color: 0x6a5a2a })); st.position.set(0.02, 0.82, 0); st.rotation.z = -0.3; inner.add(st);
+        cast.grape = { g, inner, face: makeFace(inner, { ex: 0.11, ey: 0.46, my: 0.29, surf }), h: 0.8 }; }
+      // tomato
+      { const [g, inner] = fruitRoot("tomato"); const surf = ell(0.43, 0.34, 0.43, 0.34);
+        const b = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), phys(0xe5362b)); b.scale.set(0.43, 0.34, 0.43); b.position.y = 0.34; inner.add(b);
+        const lm = new THREE.MeshStandardMaterial({ color: 0x3f9a3f, roughness: 0.5 });
+        for (let i = 0; i < 6; i++) { const lg = new THREE.Group(); lg.position.y = 0.66; lg.rotation.y = i / 6 * Math.PI * 2; inner.add(lg); const lf = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), lm); lf.scale.set(0.035, 0.02, 0.15); lf.position.z = 0.11; lf.rotation.x = 0.25; lg.add(lf); }
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.12, 8), lm); st.position.y = 0.72; inner.add(st);
+        cast.tomato = { g, inner, face: makeFace(inner, { ex: 0.13, ey: 0.4, my: 0.22, surf }), h: 0.74 }; }
+      // banana (tapered tube along a gentle crescent)
+      { const [g, inner] = fruitRoot("banana");
+        const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0.1, 0.0, 0), new THREE.Vector3(-0.04, 0.28, 0), new THREE.Vector3(-0.05, 0.58, 0), new THREE.Vector3(0.07, 0.86, 0), new THREE.Vector3(0.2, 0.98, 0)]);
+        const TS = 64, RS = 24, geo = new THREE.TubeGeometry(curve, TS, 0.2, RS, false), P = geo.attributes.position, v = new THREE.Vector3();
+        for (let i = 0; i <= TS; i++) { const u = i / TS, c = curve.getPointAt(u), k = Math.pow(Math.sin(Math.PI * (0.05 + 0.9 * u)), 0.55);
+          for (let j = 0; j <= RS; j++) { const idx = i * (RS + 1) + j; v.fromBufferAttribute(P, idx).sub(c).multiplyScalar(k).add(c); P.setXYZ(idx, v.x, v.y, v.z); } }
+        geo.computeVertexNormals();
+        const b = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: 0xf5cf2f, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 })); inner.add(b);
+        const tipM = new THREE.MeshStandardMaterial({ color: 0x4a3418, roughness: 0.7 });
+        const t1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), tipM); t1.position.set(0.1, 0.01, 0); inner.add(t1);
+        const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.1, 10), tipM); t2.position.set(0.22, 1.02, 0); t2.rotation.z = -0.9; inner.add(t2);
+        const c = curve.getPointAt(0.52); const surf = (x, y) => Math.sqrt(Math.max(0.002, 0.19 ** 2 - (x - c.x) ** 2));
+        const face = makeFace(inner, { ex: 0.075, ey: c.y + 0.06, my: c.y - 0.1, surf: (x, y) => surf(x + c.x, y), s: 0.9 }); face; inner.children[inner.children.length - 1].position.x = c.x;
+        cast.banana = { g, inner, face, h: 1.05 }; }
+      // strawberry (lathe body, achenes, calyx, brows, shades)
+      const SPROF = new THREE.SplineCurve([[0, 0], [0.1, 0.05], [0.23, 0.17], [0.35, 0.34], [0.42, 0.5], [0.44, 0.62], [0.41, 0.73], [0.31, 0.81], [0.15, 0.85], [0.001, 0.86]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(60);
+      const Rst = (y) => { for (let i = 1; i < SPROF.length; i++) if (SPROF[i].y >= y) { const a = SPROF[i - 1], b = SPROF[i], k = (y - a.y) / Math.max(1e-6, b.y - a.y); return lerp(a.x, b.x, k); } return 0; };
+      const straw = {}; const achenes = []; const petals = [];
+      { const [g, inner] = fruitRoot("straw");
+        const body = new THREE.Mesh(new THREE.LatheGeometry(SPROF, 72), phys(0xe0223a, { sheen: 0.3, sheenColor: new THREE.Color(0xff8a9a) })); inner.add(body);
+        const am = new THREE.MeshStandardMaterial({ color: 0xf2d06a, roughness: 0.45 }), ag = new THREE.SphereGeometry(0.024, 10, 8);
+        const N = 150; for (let k = 0; k < N; k++) { const y = 0.06 + 0.7 * ((k + 0.5) / N), phi = k * 2.39996, r = Rst(y);
+          const x = r * Math.sin(phi), z = r * Math.cos(phi);
+          if (z > 0 && Math.abs(x) < 0.27 && y > 0.3 && y < 0.78) continue;
+          const m = new THREE.Mesh(ag, am); m.scale.set(0.7, 1.05, 0.7); m.position.set(x * 0.995, y, z * 0.995); m.lookAt(x * 3, y + 0.05, z * 3); m.rotateX(Math.PI / 2); inner.add(m);
+          achenes.push([m, m.position.clone(), new THREE.Vector3(x, 0.1, z).normalize()]); }
+        const lm = new THREE.MeshStandardMaterial({ color: 0x3fa34d, roughness: 0.5, side: THREE.DoubleSide });
+        for (let i = 0; i < 7; i++) { const lg = new THREE.Group(); lg.position.y = 0.83; lg.rotation.y = i / 7 * Math.PI * 2; inner.add(lg); const lf = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8), lm); lf.scale.set(0.06, 0.018, 0.17); lf.position.z = 0.14; lf.rotation.x = 0.45; lg.add(lf); }
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.14, 8), lm); st.position.y = 0.91; inner.add(st);
+        const pm = new THREE.MeshStandardMaterial({ color: 0xffd6e2, roughness: 0.5, side: THREE.DoubleSide, emissive: 0xffe0e8, emissiveIntensity: 0.15 });
+        for (let i = 0; i < 5; i++) { const lg = new THREE.Group(); lg.position.y = 0.88; lg.rotation.y = i / 5 * Math.PI * 2 + 0.3; inner.add(lg); const pt = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), pm); pt.scale.set(0.11, 0.018, 0.17); pt.position.set(0, 0.05, 0.17); pt.rotation.x = -0.7; lg.add(pt); petals.push(lg); }
+        const surf = (x, y) => Math.sqrt(Math.max(0.002, Rst(y) ** 2 - x * x));
+        const face = makeFace(inner, { ex: 0.13, ey: 0.6, my: 0.44, surf, brows: true, s: 1.1 });
+        const shades = new THREE.Group(); inner.add(shades);
+        const lensM = new THREE.MeshPhysicalMaterial({ color: 0x0b0b10, roughness: 0.05, metalness: 0.3, clearcoat: 1 });
+        for (const sx of [-1, 1]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.03, 28), lensM); l.rotation.x = Math.PI / 2; l.scale.set(1.15, 1, 0.85); l.position.set(sx * 0.135, 0, 0); shades.add(l); }
+        const br = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.022, 0.02), lensM); shades.add(br);
+        shades.userData.home = new THREE.Vector3(0, 0.61, surf(0, 0.61) + 0.09);
+        Object.assign(straw, { g, inner, face, shades }); cast.straw = { g, inner, face, h: 0.9 }; }
+      // raspberry (drupelets on an ellipsoid core)
+      const sweat = [];
+      { const [g, inner] = fruitRoot("rasp"); const a = 0.3, b = 0.37, c = 0.3, cy = 0.38;
+        const core = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshStandardMaterial({ color: 0x8a1236, roughness: 0.6 })); core.scale.set(a, b, c); core.position.y = cy; inner.add(core);
+        const dm = phys(0xd42a5c, { roughness: 0.25 }), dg = new THREE.SphereGeometry(0.066, 14, 10); const N = 140;
+        for (let k = 0; k < N; k++) { const yy = 1 - 2 * (k + 0.5) / N, rr = Math.sqrt(1 - yy * yy), ph = k * 2.39996; const x = a * rr * Math.sin(ph), y = cy + b * yy, z = c * rr * Math.cos(ph);
+          if (z > 0.05 && Math.abs(x) < 0.25 && y > cy - 0.22 && y < cy + 0.24) continue; if (yy > 0.92) continue;
+          const m = new THREE.Mesh(dg, dm); m.position.set(x * 1.06, y, z * 1.06); inner.add(m); }
+        const face = makeFace(inner, { ex: 0.1, ey: cy + 0.07, my: cy - 0.11, surf: ell(a, b, c, cy), dz: 0.05, s: 0.95, brows: true });
+        const swM = new THREE.MeshPhysicalMaterial({ color: 0xbfe8ff, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.9 });
+        for (let i = 0; i < 3; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), swM); d.scale.set(0.8, 1.2, 0.8); inner.add(d); sweat.push([d, i * 0.37, i % 2 ? 1 : -1]); }
+        cast.rasp = { g, inner, face, h: 0.8 }; }
+      // splash particles + ring
+      const SPLASH = new THREE.Vector3(1.9, -0.35, 4.7), drops = [];
+      { const R = rng(19), dm = new THREE.MeshPhysicalMaterial({ color: 0xdaf4ff, roughness: 0.05, clearcoat: 1, emissive: 0x3a7a9a, emissiveIntensity: 0.25 });
+        for (let i = 0; i < 80; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.025 + R() * 0.035, 10, 8), dm); m.visible = false; island.add(m); const a = R() * 6.28, sp = 0.6 + R() * 1.2; drops.push([m, Math.cos(a) * sp, 2.5 + R() * 3.2, Math.sin(a) * sp]); } }
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 48), new THREE.MeshBasicMaterial({ color: 0xe8fbff, transparent: true })); ring.rotation.x = Math.PI / 2; ring.position.copy(SPLASH); ring.position.y = -0.33; island.add(ring);
+      // spotlight cone for the next victim
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 4.2, 40, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff1c8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      cone.geometry.translate(0, -2.1, 0); island.add(cone);
+
+      /* ---------- the rule set: a halved grape on a cutting board ---------- */
+      const RULE = new THREE.Vector3(140, 0, 0);
+      const ruleSet = new THREE.Group(); ruleSet.position.copy(RULE); scene.add(ruleSet);
+      const ruleSky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ map: canvasTex(64, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#ffd9b0"); gr.addColorStop(0.5, "#f6c8a8"); gr.addColorStop(1, "#8a5a7a"); g.fillStyle = gr; g.fillRect(0, 0, w, h); const R = rng(5); for (let i = 0; i < 50; i++) { g.fillStyle = `rgba(255,255,255,${0.05 + R() * 0.1})`; g.beginPath(); g.arc(R() * w, R() * h, 1 + R() * 4, 0, 7); g.fill(); } }), side: THREE.BackSide, fog: false }));
+      ruleSet.add(ruleSky);
+      const cutBoard = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.12, 64), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.5 })); cutBoard.position.y = -0.06; ruleSet.add(cutBoard);
+      const fleshTex = canvasTex(512, 512, (g) => { g.fillStyle = "#4a1f78"; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
+        const gr = g.createRadialGradient(256, 256, 10, 256, 256, 236); gr.addColorStop(0, "#f3fbd2"); gr.addColorStop(0.55, "#d3ee9c"); gr.addColorStop(1, "#a9d36e"); g.fillStyle = gr; g.beginPath(); g.arc(256, 256, 238, 0, 7); g.fill();
+        g.strokeStyle = "rgba(150,190,90,0.35)"; g.lineWidth = 3; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28; g.beginPath(); g.moveTo(256 + Math.cos(a) * 40, 256 + Math.sin(a) * 40); g.lineTo(256 + Math.cos(a) * 220, 256 + Math.sin(a) * 220); g.stroke(); }
+        for (const [x, y, r] of [[200, 268, -0.5], [312, 262, 0.5]]) { g.save(); g.translate(x, y); g.rotate(r); g.fillStyle = "#ecd391"; g.strokeStyle = "#9a7640"; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -46); g.bezierCurveTo(34, -30, 30, 40, 0, 46); g.bezierCurveTo(-30, 40, -34, -30, 0, -46); g.fill(); g.stroke(); g.restore(); } });
+      const halfA = new THREE.Group(); halfA.position.set(-0.2, 0.4, 0); ruleSet.add(halfA);
+      { const inner = new THREE.Group(); inner.scale.set(0.38, 0.44, 0.38); halfA.add(inner);
+        const skin = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32, 0, Math.PI), phys(0x5b2a8c, { side: THREE.DoubleSide })); skin.rotation.y = Math.PI; inner.add(skin);
+        const capM = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshPhysicalMaterial({ map: fleshTex, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1 })); capM.position.z = 0.001; inner.add(capM); }
+      halfA.rotation.set(-0.35, 0.25, 0);
+      const halfB = new THREE.Group(); halfB.position.set(0.75, 0.34, -0.55); ruleSet.add(halfB);
+      { const inner = new THREE.Group(); inner.scale.set(0.38, 0.44, 0.38); halfB.add(inner);
+        const skin = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32, 0, Math.PI), phys(0x5b2a8c, { side: THREE.DoubleSide })); inner.add(skin); }
+      halfB.rotation.set(0.2, -0.9, 0.1);
+      const wholeGrape = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), phys(0x5b2a8c, { sheen: 0.6, sheenColor: new THREE.Color(0xc9a6ff) })); wholeGrape.scale.set(0.33, 0.38, 0.33); wholeGrape.position.set(-0.95, 0.38, -0.7); ruleSet.add(wholeGrape);
+
+      /* ---------- per-frame ---------- */
+      const shotAt = (t) => { let i = 0; while (i < D.shots.length - 1 && t >= D.shots[i + 1][0]) i++; return [i, D.shots[i][0], D.shots[i + 1] ? D.shots[i + 1][0] : DUR]; };
+      const willWords = LINES.filter((l) => l.who === "will").flatMap((l) => l.words);
+      const talkAt = (t) => { for (const w of willWords) if (t >= w.s && t < w.e) { const u = (t - w.s) / (w.e - w.s), syl = Math.max(1, Math.round((w.e - w.s) / 0.17)); return 0.3 + 0.7 * Math.abs(Math.sin(Math.PI * u * syl)); } return 0; };
+      const blinkAt = (t, ph) => { const p = ((t + ph) % 3.3); return bell(p, 0, 0.16); };
+      const _v = new THREE.Vector3();
+      const world = (k, x, y, z) => cast[k].g.localToWorld(_v.set(x, y, z)).clone();
+      const fx = (t) => { // lineup focus: grape → tomato → (past strawberry) → banana
+        let x = X.grape; x = lerp(x, X.tomato, seg(t, C.tomato - 0.2, C.tomato + 0.08)); x = lerp(x, X.banana, seg(t, C.banana - 0.22, C.banana + 0.1)); return x; };
+
+      function strawPose(t) {
+        const s = straw; let y = 0, x = 0, z = 0, rx = 0, rz = 0, sc = 1, sy = 1;
+        const puff = seg(t, C.shades - 0.15, C.shades + 0.25) * (1 - seg(t, SH.reveal[0], SH.reveal[0] + 0.4));
+        sc = 1 + 0.1 * puff; y += 0.06 * Math.abs(Math.sin(t * 7)) * puff;
+        if (t > C.notBerry && t < C.launch) { const sh = 0.012; x += Math.sin(t * 61) * sh; rz += Math.sin(t * 47) * 0.03; }
+        if (t > C.launch - 0.45 && t < C.launch) sy = 1 - 0.22 * seg(t, C.launch - 0.45, C.launch - 0.05);
+        if (t >= C.launch) { const p = clamp((t - C.launch) / (C.splash - C.launch), 0, 1); sy = 1 + 0.15 * bell(p, 0, 0.3);
+          x = lerp(0, SPLASH.x, p); z = lerp(0, SPLASH.z, p); y = lerp(0, SPLASH.y - PODIUM_TOP - 0.3, p) + 3.6 * 4 * p * (1 - p); rx = -p * 6.5; rz = p * 1.2; }
+        s.g.position.set(X.straw + x, PODIUM_TOP + y, Zarc(X.straw) + z); s.g.rotation.set(rx, 0, rz); s.inner.scale.set(sc * (1 + (1 - sy) * 0.5), sc * sy, sc * (1 + (1 - sy) * 0.5));
+        s.g.visible = t < C.splash;
+        // shades: drop on "literally", fly off when the reveal starts
+        const sOn = seg(t, C.shades - 0.12, C.shades + 0.08), sOff = seg(t, SH.reveal[0] - 0.05, SH.reveal[0] + 0.45), h = s.shades.userData.home;
+        s.shades.visible = sOn > 0.001 && sOff < 0.999;
+        s.shades.position.set(h.x + sOff * 0.9, h.y + (1 - backOut(sOn, 2.5)) * 0.7 + sOff * 1.4, h.z + sOff * 0.4); s.shades.rotation.z = sOff * 2.2;
+        // mood
+        let mood = "smile";
+        if (t >= SH.lineup[0] && t < SH.brag[0]) mood = "smile";
+        if (t >= SH.brag[0]) mood = "smug";
+        if (t >= C.ovary - 0.1) mood = "sad";
+        if (t >= C.wait - 0.05) mood = "O";
+        const look = t >= SH.lineup[0] && t < SH.brag[0] ? Math.sin(t * 2.2) * 0.7 : t >= SH.reveal[0] && t < SH.dots[0] ? lerp(-0.6, 0.8, seg(t, C.ovary, C.base)) : 0;
+        s.face.set({ blink: mood === "O" ? 0 : blinkAt(t, 0.4), talk: talkAt(t), mood, look });
+        // petals bloom on "swollen base of the flower"
+        const bloomK = seg(t, C.base - 0.05, C.base + 0.45) * (1 - seg(t, SH.dots[0] - 0.4, SH.dots[0]));
+        petals.forEach((p, i) => { p.scale.setScalar(Math.max(0.001, backOut(clamp((t - C.base - i * 0.06) / 0.4, 0, 1), 1.6) * bloomK)); p.rotation.x = 0; });
+        // achenes pop on "seed", the nearest one lifts out on "fruit"
+        achenes.forEach(([m, p0, n], i) => { const d = m.userData.d ?? (m.userData.d = p0.distanceTo(new THREE.Vector3(-0.33, 0.35, 0.16)));
+          const pop = seg(t, C.seed + d * 0.6, C.seed + d * 0.6 + 0.2) * (1 - seg(t, SH.shock[0], SH.shock[0] + 0.3));
+          const hero = i === heroAchene ? seg(t, C.fruit - 0.25, C.fruit + 0.15) * (1 - seg(t, SH.shock[0], SH.shock[0] + 0.2)) : 0;
+          m.scale.set(0.7 * (1 + 0.6 * pop + 2.4 * hero), 1.05 * (1 + 0.6 * pop + 2.4 * hero), 0.7 * (1 + 0.6 * pop + 2.4 * hero));
+          m.position.copy(p0).addScaledVector(n, 0.012 * pop + 0.14 * hero); });
+      }
+      let heroAchene = 0; { let best = 1e9; achenes.forEach(([m, p0], i) => { const d = p0.distanceTo(new THREE.Vector3(-0.36, 0.42, 0.14)); if (d < best) { best = d; heroAchene = i; } }); }
+
+      function castPose(t) {
+        const hop = (k, v) => { const h = bell(t, v, v + 0.38); cast[k].inner.position.y = 0.16 * h; cast[k].inner.scale.set(1 + 0.05 * h, 1 - 0.04 * h + 0.06 * bell(t, v - 0.1, v + 0.05), 1 + 0.05 * h); };
+        ["grape", "tomato", "banana", "rasp"].forEach((k, i) => { cast[k].inner.position.y = 0.018 * Math.sin(t * 2.1 + i * 1.7); cast[k].inner.rotation.z = 0.03 * Math.sin(t * 1.6 + i); });
+        hop("grape", C.v1); hop("tomato", C.v2); hop("banana", C.v3);
+        const moodOf = (k, v) => (t >= v ? "smile" : t >= SH.lineup[0] ? "wide" : "smile");
+        cast.grape.face.set({ blink: blinkAt(t, 1.1), mood: moodOf("grape", C.v1), look: t > C.notBerry ? 1 : 0 });
+        cast.tomato.face.set({ blink: blinkAt(t, 2.0), mood: moodOf("tomato", C.v2), look: t > C.notBerry ? 1 : 0 });
+        cast.banana.face.set({ blink: blinkAt(t, 0.2), mood: moodOf("banana", C.v3), look: t > C.notBerry ? -1 : 0 });
+        const scared = t >= C.notBerry;
+        cast.rasp.face.set({ blink: scared ? 0 : blinkAt(t, 2.7), mood: t >= C.rasp ? "wide" : scared ? "sad" : "smile", look: t >= C.rasp ? Math.sin(t * 9) * 0.9 : scared ? -1 : 0 });
+        if (t >= C.rasp) { cast.rasp.inner.position.x = Math.sin(t * 55) * 0.008; cast.rasp.inner.scale.set(1, 1 - 0.03 * Math.abs(Math.sin(t * 6)), 1); }
+        sweat.forEach(([d, off, side]) => { const p = ((t - C.rasp + off * 1.2) / 1.1); const on = t >= C.rasp && p >= 0; const q = on ? p % 1 : 0;
+          d.visible = on; const y = lerp(0.72, 0.3, q), ang = side * (0.55 + 0.1 * off); d.position.set(Math.sin(ang) * Math.sqrt(Math.max(0.01, 0.3 * 0.3 * (1 - ((y - 0.38) / 0.37) ** 2))) * 1.15, y, 0.16); d.scale.setScalar(on ? 1 - 0.3 * q : 0.01); });
+      }
+
+      function renderAt(t) {
+        const [i, a, b] = shotAt(t), name = D.shots[i][1], u = (t - a) / (b - a);
+        let pos, tgt, whip = 0, roll = 0;
+        const onRule = name === "rule";
+        island.visible = sky.visible = sun.visible = sunCore.visible = !onRule; ruleSet.visible = onRule;
+        strawPose(t); castPose(t);
+        flames.forEach(([f1, f2, ph]) => { const k = 1 + 0.12 * Math.sin(t * 13 + ph) + 0.08 * Math.sin(t * 21 + ph * 2); f1.scale.set(0.55 * k, 0.75 * k, 1); f2.scale.set(0.22 * k, 0.34 * k, 1); });
+        glints.forEach(([s, ph, f]) => { const tw = Math.max(0, Math.sin(t * f * 2 + ph)); s.material.opacity = 0.8 * tw * tw; const sc = 0.16 + 0.22 * tw; s.scale.set(sc * 2, sc * 0.5, 1); });
+        // splash
+        const sp = t - C.splash; drops.forEach(([m, vx, vy, vz]) => { m.visible = sp > 0 && sp < 1.4; if (!m.visible) return; m.position.set(SPLASH.x + vx * sp, SPLASH.y + vy * sp - 4.9 * sp * sp, SPLASH.z + vz * sp); if (m.position.y < -0.4) m.visible = false; });
+        ring.visible = sp > 0 && sp < 1.6; if (ring.visible) { const k = expoOut(sp / 1.4); ring.scale.setScalar(0.2 + 2.2 * k); ring.material.opacity = 0.9 * (1 - sp / 1.6); }
+        // spotlight swings from the empty podium to Raspberry
+        const swing = seg(t, C.rasp - 0.1, C.rasp + 0.35); cone.material.opacity = name === "exit" ? 0.05 * seg(t, SH.exit[0], SH.exit[0] + 0.2) : 0;
+        cone.position.set(lerp(X.straw, X.rasp, swing), 4.3, lerp(Zarc(0), Zarc(2), swing)); cone.rotation.z = 0;
+
+        if (name === "island") { const k = smooth(t / 4.2); pos = [lerp(0.35, 0.15, k), lerp(2.7, 2.25, k), lerp(11.0, 9.2, k)]; tgt = [0, lerp(1.35, 1.25, k), -0.3]; }
+        else if (name === "rule") { const k = smooth(u); pos = [RULE.x + lerp(0.6, -0.1, k), lerp(1.25, 1.05, k), lerp(4.1, 3.4, k)]; tgt = [RULE.x + 0.05, 0.12, -0.2]; whip = bell(t, a - 0.05, a + 0.3);
+          halfA.rotation.y = 0.25 + 0.25 * Math.sin(t * 0.8); }
+        else if (name === "lineup") { const x = fx(t), z = Zarc(x); pos = [x + 0.45, 1.55, z + 3.0]; tgt = [x, 1.18, z]; whip = Math.max(bell(t, a - 0.05, a + 0.3), bell(t, C.tomato - 0.22, C.tomato + 0.1), bell(t, C.banana - 0.24, C.banana + 0.12)); roll = whip * 0.03; }
+        else if (name === "brag") { const k = smooth(u); pos = [lerp(0.6, 0.35, k), lerp(1.0, 1.05, k), lerp(3.3, 2.75, k)]; tgt = [0, 1.25, 0]; whip = bell(t, a - 0.05, a + 0.25); }
+        else if (name === "reveal") { const k = smooth(u), ang = lerp(-0.75, 0.55, k), R = lerp(2.5, 2.2, k); pos = [Math.sin(ang) * R, lerp(1.75, 1.45, k), Math.cos(ang) * R]; tgt = [0, 1.22, 0]; whip = bell(t, a - 0.05, a + 0.3); }
+        else if (name === "dots") { const k = smooth(u); const P = world("straw", -0.34, 0.4, 0.16), dir = new THREE.Vector3(-0.85, 0.22, 0.55).normalize(); const d = lerp(1.25, 0.82, k);
+          pos = [P.x + dir.x * d, P.y + dir.y * d, P.z + dir.z * d]; tgt = [P.x + 0.05, P.y + 0.02, P.z]; whip = bell(t, a - 0.05, a + 0.25); }
+        else if (name === "shock") { const k = expoOut(seg(t, C.wait - 0.05, C.wait + 0.35)); pos = [lerp(0.4, 0, k), lerp(1.3, 1.42, k), lerp(3.0, 2.05, k)]; tgt = [0, 1.3, 0];
+          const bump = Math.max(bell(t, C.wait, C.wait + 0.35), bell(t, C.notBerry, C.notBerry + 0.3)); pos[0] += Math.sin(t * 70) * 0.025 * bump; pos[1] += Math.cos(t * 63) * 0.025 * bump; whip = bell(t, a - 0.05, a + 0.25); }
+        else if (name === "launch") { const sy = straw.g.position.y, sz = straw.g.position.z, k = seg(t, C.launch, C.launch + 0.5);
+          const kf = seg(t, C.launch, C.splash + 0.2); pos = [lerp(0.3, 0.2, k), lerp(1.7, 2.2, k), lerp(5.2, 8.9, k)]; tgt = [lerp(0.1, 1.6, kf), lerp(1.3, 1.9, k) - 1.4 * seg(t, C.splash - 0.4, C.splash + 0.05), lerp(0, 3.4, kf)];
+          if (t > C.splash && t < C.splash + 0.4) { const sh = 0.04 * (1 - (t - C.splash) / 0.4); pos[0] += Math.sin(t * 70) * sh; pos[1] += Math.cos(t * 60) * sh; } }
+        else { const k = smooth(u); const x = X.rasp, z = Zarc(x); pos = [x + lerp(-0.7, -0.25, k), lerp(1.45, 1.3, k), z + lerp(3.6, 2.7, k)]; tgt = [x - 0.15, 1.12, z]; whip = bell(t, a - 0.05, a + 0.3); }
+        camera.position.set(...pos); camera.lookAt(...tgt); if (whip > 0.02 || roll) camera.rotateZ(whip * 0.05 + roll); camera.updateMatrixWorld();
+        composer.render();
+        hud(t, name, whip);
+      }
+
+      /* ---------- HUD ---------- */
+      const proj = (v) => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1920, p.z < 1]; };
+      const put = (id, x, y, op, sc = 1, rot = 0, safe = true) => { const el = $(id), w = el.offsetWidth, h = el.offsetHeight;
+        const cx = safe ? clamp(x, 90 + w / 2, 990 - w / 2) : x, cy = safe ? clamp(y, 220 + h / 2, 1600 - h / 2) : y;
+        el.style.opacity = op; el.style.transform = `translate(${(cx - w / 2).toFixed(1)}px, ${(cy - h / 2).toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`; return [cx, cy, w, h]; };
+      const stampScale = (t, t0) => 1.6 - 0.6 * backOut((t - t0) / 0.22, 2.0);
+      const lead = (n, ax, ay, bx, by, op) => { const ln = $("ln" + n), pn = $("pn" + n), dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy);
+        ln.style.width = L.toFixed(1) + "px"; ln.style.opacity = op; ln.style.transform = `translate(${ax.toFixed(1)}px, ${(ay - 2).toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(4)}rad)`;
+        pn.style.opacity = op; pn.style.transform = `translate(${(ax - 11).toFixed(1)}px, ${(ay - 11).toFixed(1)}px)`; };
+      const lineAt = (t) => { let i = 0; while (i < LINES.length - 1 && t >= LINES[i + 1].s - 0.05) i++; return i; };
+      const fadeIn = (t, t0, d = 0.18) => seg(t, t0, t0 + d);
+      function hud(t, name, whip) {
+        // hook
+        const hOn = name === "island" ? 1 - seg(t, SH.rule[0] - 0.2, SH.rule[0]) : 0;
+        put("show", 540, 262, hOn * fadeIn(t, 0.0, 0.2), 1); put("hook", 540, 440, hOn, 1.14 - 0.14 * expoOut(t / 0.25));
+        // rule card
+        const rOn = name === "rule" ? fadeIn(t, SH.rule[0] + 0.1, 0.25) : 0; put("rule", 540, 430, rOn, 0.96 + 0.04 * expoOut((t - SH.rule[0]) / 0.3));
+        const one = LINES[1].words.find((w) => w.w.toLowerCase().startsWith("one")).s;
+        [["r1", one], ["r2", C.ovary1], ["r3", C.seeds]].forEach(([id, t0]) => { const k = fadeIn(t, t0 - 0.05, 0.2); $(id).style.opacity = k; $(id).style.transform = `translateX(${(1 - expoOut(k)) * -24}px)`; });
+        // lineup stamps
+        [["st1", "grape", C.v1, -6], ["st2", "tomato", C.v2, 5], ["st3", "banana", C.v3, -4]].forEach(([id, k, t0, rot]) => {
+          const on = name === "lineup" && t >= t0; if (!on) { $(id).style.opacity = 0; return; }
+          const [x, y] = proj(world(k, 0, cast[k].h + 0.32, 0)); const vis = x > 140 && x < 940 ? 1 : 0; put(id, x, y - 20, vis * fadeIn(t, t0, 0.06), stampScale(t, t0), rot, false); });
+        // reveal labels with leader lines
+        const rvOn = name === "reveal" ? 1 : 0;
+        { const [ax, ay] = proj(world("straw", -0.18, 0.18, 0.28)); const k = rvOn * fadeIn(t, C.ovary - 0.05, 0.2); const [cx, cy, w, h] = put("lb1", 360, 640, k, 0.94 + 0.06 * expoOut((t - C.ovary) / 0.25)); lead(1, ax, ay, cx, cy + h / 2, k); }
+        { const [ax, ay] = proj(world("straw", 0.18, 0.84, 0.16)); const k = rvOn * fadeIn(t, C.base - 0.05, 0.2); const [cx, cy, w, h] = put("lb2", 700, 470, k, 0.94 + 0.06 * expoOut((t - C.base) / 0.25)); lead(2, ax, ay, cx, cy + h / 2, k); }
+        { const dOn = name === "dots" ? 1 : 0; const P = achenes[heroAchene][0]; P.updateWorldMatrix(true, false); const [ax, ay] = proj(P.getWorldPosition(new THREE.Vector3()));
+          const k = dOn * fadeIn(t, C.seed + 0.2, 0.2); const [cx, cy, w, h] = put("lb3", 540, 520, k, 0.94 + 0.06 * expoOut((t - C.seed - 0.2) / 0.25)); lead(3, ax, ay, cx, cy + h / 2, k); }
+        // not a berry
+        const nOn = (name === "shock" || name === "launch") && t >= C.notBerry ? 1 - seg(t, C.splash, C.splash + 0.2) : 0; put("notb", 540, 560, nOn, nOn ? stampScale(t, C.notBerry) : 1, -5);
+        // voted off, CTA
+        const oOn = t >= C.splash - 0.2 ? fadeIn(t, C.splash - 0.2, 0.2) * (1 - seg(t, C.comment - 0.3, C.comment - 0.1)) : 0; put("out", 540, 300, oOn, 1.1 - 0.1 * expoOut((t - C.splash + 0.2) / 0.3));
+        const cOn = t >= C.comment - 0.1 ? fadeIn(t, C.comment - 0.1, 0.15) : 0; put("cta", 540, 520, cOn, 0.9 + 0.1 * backOut((t - C.comment + 0.1) / 0.3, 2));
+        $("smear").style.opacity = clamp(whip, 0, 1).toFixed(3);
+        // captions
+        const L = LINES[lineAt(t)], on = t >= L.s - 0.03 && t < L.e;
+        $("cap").style.opacity = on ? 1 : 0; $("cap").className = L.who === "will" ? "will" : "";
+        if (on) { const ws = L.words, chunks = [[]];
+          ws.forEach((w, j) => { let cur = chunks[chunks.length - 1]; const len = cur.reduce((n, i) => n + ws[i].w.length + 1, 0);
+            if (cur.length && len + w.w.length > 20) { chunks.push([]); cur = chunks[chunks.length - 1]; }
+            cur.push(j); if (/[.,!?:]$/.test(w.w) || cur.length >= 3) chunks.push([]); });
+          let act = ws.findIndex((w) => t < w.e); if (act < 0) act = ws.length - 1;
+          const ch = chunks.find((c) => c.includes(act)) || chunks[0];
+          $("cap").innerHTML = '<span class="ch">' + ch.map((j) => `<span class="${j === act && t >= ws[j].s ? "on" : ""}">${ws[j].w}</span>`).join(" ") + "</span>"; }
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      const root = window.__timelines["berry-island"];
+      root.eventCallback("onUpdate", () => renderAt(root.time()));
+      renderAt(window.__hfThreeTime || root.time() || 0);
+      document.fonts.load(FONT(900, 100)).then(() => document.fonts.load(FONT(800, 60))).then(() => { textTex.forEach((tx) => tx.userData.redraw()); renderAt(root.time() || 0); });
+    </script>
+  </body>
+</html>
