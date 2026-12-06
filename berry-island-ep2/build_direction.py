@@ -62,7 +62,7 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
       "texts": [{"id": "hook", "text": "Is a raspberry a berry?", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [178, 338, 724, 204]},
                 {"id": "rule", "text": "A berry: one ovary. This flower: dozens", "from": r(cues["ovary"] + 0.2), "to": r(S(3) - 0.1), "role": "label", "px": 46, "box": [164, 288, 752, 204]},
-                {"id": "drupelet", "text": "Drupelet: its own seed inside", "from": r(cues["drupelet"] - 0.7), "to": r(S(4) - 0.1), "role": "term", "px": 48, "box": [226, 391, 629, 58]},
+                {"id": "drupelet", "text": "Drupelet: its own seed inside", "from": r(cues["drupelet"] - 0.3), "to": r(S(4) - 0.1), "role": "term", "px": 52, "box": [158, 390, 764, 60]},
                 {"id": "count", "text": "about 100 mini fruits", "from": r(cues["hundred"] + 0.1), "to": r(cues["notBerry"] - 0.1), "role": "label", "px": 64, "box": [191, 268, 698, 64]},
                 {"id": "notBerry", "text": "Not a berry", "from": r(cues["notBerry"] + 0.3), "to": r(cues["core"] - 0.1), "role": "term", "px": 72, "box": [287, 503, 506, 113]},
                 {"id": "out", "text": "Raspberry: voted off", "from": r(cues["out"] + 0.3), "to": r(DUR - 0.1), "role": "term", "px": 56, "box": [235, 271, 610, 58]},

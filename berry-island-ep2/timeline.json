@@ -706,15 +706,15 @@
   {
    "id": "drupelet",
    "text": "Drupelet: its own seed inside",
-   "from": 16.406,
+   "from": 16.806,
    "to": 19.167,
    "role": "term",
-   "px": 48,
+   "px": 52,
    "box": [
-    226,
-    391,
-    629,
-    58
+    158,
+    390,
+    764,
+    60
    ]
   },
   {
