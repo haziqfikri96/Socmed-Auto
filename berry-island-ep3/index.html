@@ -499,14 +499,14 @@
 
         if (name === "island") { const k = smooth(t / SH.reveal[0]); pos = [lerp(-0.25, 0.05, k), lerp(1.95, 1.8, k), lerp(11.4, 10.4, k)]; tgt = [lerp(-0.6, 0.0, k), 0.57, 0]; }
         else if (name === "reveal") { const k = smooth(u), rp = R1.raft.position; pos = [rp.x + lerp(0.35, 0.12, k), lerp(0.85, 0.75, k), rp.z + lerp(3.4, 3.0, k)]; tgt = [rp.x, lerp(0.35, 0.3, k), rp.z]; whip = bell(t, a - 0.05, a + 0.25); }
-        else if (name === "doubt") { const k = smooth(u), bump = bell(t, C.huge, C.huge + 0.3); sign.visible = false; pos = [lerp(1.25, 1.0, k), lerp(0.62, 0.6, k), lerp(3.1, 2.75, k)]; tgt = [-0.15, 1.12, 0];
+        else if (name === "doubt") { const k = smooth(u), bump = bell(t, C.huge, C.huge + 0.3); sign.visible = false; pos = [lerp(1.25, 1.0, k), lerp(0.75, 0.72, k), lerp(3.1, 2.8, k)]; tgt = [-0.15, 1.32, 0];
           pos[0] += Math.sin(t * 23) * 0.02 * bump; pos[1] += Math.cos(t * 19) * 0.02 * bump; whip = bell(t, a - 0.05, a + 0.25); }
-        else if (name === "flower") { const k = smooth(u); pos = [RULE.x + lerp(0.22, 0.05, k), lerp(1.2, 1.0, k), lerp(1.75, 1.5, k)]; tgt = [RULE.x, 0.02, 0]; whip = bell(t, a - 0.05, a + 0.3); }
-        else if (name === "ovary") { const k = smooth(u), g = smooth(seg(t, C.swells - 0.2, C.swells + 1.0)), oy = GROUND + 0.78 * ovR(t) + 0.08;
-          pos = [RULE.x + lerp(0.18, 0.1, k) + 0.2 * g, lerp(-0.04, 0.0, k) + 0.45 * g, lerp(0.85, 0.75, k) + 1.15 * g]; tgt = [RULE.x, lerp(-0.1, oy + 0.02, g), 0]; whip = bell(t, a - 0.05, a + 0.25); }
+        else if (name === "flower") { const k = smooth(u); const ang = lerp(0.55, -0.35, k), rad = lerp(2.0, 1.7, k); pos = [RULE.x + Math.sin(ang) * rad, lerp(0.95, 0.8, k), Math.cos(ang) * rad]; tgt = [RULE.x, 0.12, 0]; whip = bell(t, a - 0.05, a + 0.3); }
+        else if (name === "ovary") { const k = smooth(u), g = expoOut(seg(t, C.swells - 0.2, C.swells + 1.0)), oy = GROUND + 0.78 * ovR(t) + 0.08;
+          pos = [RULE.x + lerp(0.18, 0.1, k) + 0.2 * g, lerp(-0.04, 0.0, k) + 0.6 * g, lerp(0.85, 0.75, k) + 1.75 * g]; tgt = [RULE.x, lerp(-0.1, oy + 0.02, g), 0]; whip = bell(t, a - 0.05, a + 0.25); }
         else if (name === "pepo") { const k = smooth(u); pos = [RULE.x + lerp(0.08, -0.05, k), lerp(1.65, 1.5, k), lerp(1.75, 1.55, k)]; tgt = [RULE.x, 0.12, -0.05]; whip = bell(t, a - 0.05, a + 0.3); }
         else if (name === "told") { const k = smooth(u); pos = [lerp(0.3, 0.2, k), lerp(1.3, 1.27, k), lerp(2.6, 2.35, k)]; tgt = [0, 1.18, 0]; whip = bell(t, a - 0.05, a + 0.25); }
-        else if (name === "safe") { const k = smooth(u); pos = [lerp(-0.15, 0.1, k), lerp(1.55, 1.7, k), lerp(4.6, 5.4, k)]; tgt = [0, 1.0, 0];
+        else if (name === "safe") { const k = smooth(u); sign.visible = false; pos = [lerp(-0.15, 0.1, k), lerp(1.55, 1.7, k), lerp(4.6, 5.4, k)]; tgt = [0, 1.0, 0];
           if (t > C.safe && t < C.safe + 0.4) { const sh = 0.03 * (1 - (t - C.safe) / 0.4); pos[0] += Math.sin(t * 70) * sh; pos[1] += Math.cos(t * 60) * sh; } whip = bell(t, a - 0.05, a + 0.25); }
         else { const k = smooth(u), rx = R2.raft.position.x; pos = [rx * 0.35, lerp(1.7, 1.5, k), lerp(2.6, 3.2, k)]; tgt = [rx * 0.85 + 0.1, 0.3, 8.2]; whip = bell(t, a - 0.05, a + 0.3); }
         camera.position.set(...pos); camera.lookAt(...tgt); if (whip > 0.02) camera.rotateZ(whip * 0.05); camera.updateMatrixWorld();
