@@ -2,7 +2,7 @@
 
 **Idea in one sentence:** the huge, hard-shelled newcomer everyone doubts turns out to be a real berry, and becomes the first contestant the show keeps.
 
-**Hook copy:** "Is a pumpkin a berry?" (card over the island while the covered raft lands).
+**Hook copy:** "Who's the new berry?" (card over the island while the covered raft lands; the identity stays secret until the sheet comes off, and the third podium reads "???" until 8.5 s).
 
 ## Three candidate structures
 1. **Unveil → doubt → test → safe** (chosen). Pays off episode 2's teaser (the covered raft), then runs the same rule card as before, but this time both rows tick green. It flips the format: the first "safe" verdict.

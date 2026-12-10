@@ -61,7 +61,7 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "hero": {"t": cues["safe"], "what": "Green SAFE stamp: Pumpkin is the first contestant kept"},
       "silences": [{"from": r(E(6) + 0.05), "to": r(S(7) - 0.05), "why": "the beat after 'Told you!'"}],
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
-      "texts": [{"id": "hook", "text": "Is a pumpkin a berry?", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [214, 338, 653, 204]},
+      "texts": [{"id": "hook", "text": "Who's the new berry?", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [241, 338, 598, 204]},
                 {"id": "rule", "text": "The berry rule: one flower, one ovary. Seeds inside", "from": r(cues["seeds"] + 0.2), "to": r(S(6) - 0.1), "role": "label", "px": 46, "box": [164, 286, 752, 208]},
                 {"id": "ovary", "text": "Ovary", "from": r(cues["ovary2"] + 0.1), "to": r(S(5) - 0.1), "role": "term", "px": 52, "box": [449, 1087, 182, 66]},
                 {"id": "pepo", "text": "Pepo: a berry with a hard rind", "from": r(cues["pepo"] + 0.1), "to": r(S(7) - 0.1), "role": "term", "px": 52, "box": [148, 1197, 785, 76]},

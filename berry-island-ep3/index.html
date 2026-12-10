@@ -73,7 +73,7 @@
       <canvas id="three" class="clip" width="1080" height="1920" data-start="0" data-duration="41.74" data-track-index="0"></canvas>
       <div id="hud" class="clip" data-start="0" data-duration="41.74" data-track-index="1" data-layout-allow-overlap data-layout-allow-overflow>
         <div class="card" id="show">Berry Island · episode 3</div>
-        <div class="card" id="hook">Is a <em>pumpkin</em><br />a berry?</div>
+        <div class="card" id="hook">Who's the<br /><em>new berry</em>?</div>
         <div class="card" id="rule">
           <h2>The berry rule</h2>
           <div class="row" id="r1"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#145A31"/><path d="M12 23l7 7 13-15" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>One flower, one ovary</div>
@@ -316,6 +316,10 @@
           const pole = 0.78 * (0.8 + 0.2 * smooth(rr / 0.45));
           P.setXYZ(i, v.x * rib, v.y * pole, v.z * rib); const c = 0.74 + 0.26 * lobe; col.push(c, c * 0.97, c * 0.95); }
         geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals(); return geo; }
+      // the empty podium's nameplate reads "???" until the reveal lands, then "Pumpkin" (two textures, swapped by time)
+      const NAME_AT = 8.5;
+      const namePlate = pods.pump.children.find((c) => c.geometry && c.geometry.type === "PlaneGeometry"), nameTex = namePlate.material.map;
+      const mysteryTex = canvasTex(512, 112, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = "#2B1B14"; c.font = FONT(800, 74); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("???", w / 2, h / 2 + 4); }); textTex.push(mysteryTex);
       const PGEO = pumpkinGeo();
       const stemM = new THREE.MeshStandardMaterial({ color: 0x6e6a2c, roughness: 0.75 }), vineM = new THREE.MeshStandardMaterial({ color: 0x4f8f3a, roughness: 0.55 });
       const tendril = (len, turns, r0) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 40 }, (_, i) => { const u = i / 39, a = u * turns * Math.PI * 2, rr = r0 * (1 - 0.6 * u); return new THREE.Vector3(Math.cos(a) * rr, u * len, Math.sin(a) * rr); })), 80, 0.008, 6), vineM);
@@ -491,7 +495,7 @@
         const [i, a, b] = shotAt(t), name = D.shots[i][1], u = (t - a) / (b - a);
         let pos, tgt, whip = 0;
         const onRule = name === "flower" || name === "ovary" || name === "pepo";
-        island.visible = sky.visible = sun.visible = sunCore.visible = !onRule; ruleSet.visible = onRule; sign.visible = true;
+        namePlate.material.map = t < NAME_AT ? mysteryTex : nameTex; island.visible = sky.visible = sun.visible = sunCore.visible = !onRule; ruleSet.visible = onRule; sign.visible = true;
         raftPose(t); pumpPose(t); castPose(t); flowerPose(t);
         flames.forEach(([f1, f2, ph]) => { const k = 1 + 0.12 * Math.sin(t * 13 + ph) + 0.08 * Math.sin(t * 21 + ph * 2); f1.scale.set(0.55 * k, 0.75 * k, 1); f2.scale.set(0.22 * k, 0.34 * k, 1); });
         glints.forEach(([s, ph, f]) => { const tw = Math.max(0, Math.sin(t * f * 2 + ph)); s.material.opacity = 0.8 * tw * tw; const sc = 0.16 + 0.22 * tw; s.scale.set(sc * 2, sc * 0.5, 1); });

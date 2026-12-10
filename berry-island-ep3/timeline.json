@@ -725,15 +725,15 @@
  "texts": [
   {
    "id": "hook",
-   "text": "Is a pumpkin a berry?",
+   "text": "Who's the new berry?",
    "from": 0.4,
    "to": 5.33,
    "role": "hook",
    "px": 96,
    "box": [
-    214,
+    241,
     338,
-    653,
+    598,
     204
    ]
   },
