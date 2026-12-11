@@ -1,0 +1,929 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 43.63,
+  "clock": "voice",
+  "register": "playful",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": "Series episode: the comment CTA closes it and sets up episode 5; the hook text is on screen from 0.4 s.",
+  "vo": {
+   "status": "RENDERED",
+   "file": "assets/dialogue.wav",
+   "rateWps": null
+  }
+ },
+ "vo": [
+  {
+   "id": "L1",
+   "text": "Last week, Pumpkin proved it's a berry. Tonight's newcomer has one giant seed.",
+   "from": 0.05,
+   "to": 5.611,
+   "words": [
+    {
+     "w": "Last",
+     "t": 0.259
+    },
+    {
+     "w": "week,",
+     "t": 0.537
+    },
+    {
+     "w": "Pumpkin",
+     "t": 1.024
+    },
+    {
+     "w": "proved",
+     "t": 1.441
+    },
+    {
+     "w": "it's",
+     "t": 1.928
+    },
+    {
+     "w": "a",
+     "t": 2.102
+    },
+    {
+     "w": "berry.",
+     "t": 2.276
+    },
+    {
+     "w": "Tonight's",
+     "t": 3.18
+    },
+    {
+     "w": "newcomer",
+     "t": 3.459
+    },
+    {
+     "w": "has",
+     "t": 3.946
+    },
+    {
+     "w": "one",
+     "t": 4.293
+    },
+    {
+     "w": "giant",
+     "t": 4.711
+    },
+    {
+     "w": "seed.",
+     "t": 5.198
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "text": "Hello, darlings! I'm Avocado, and yes, I'm a berry.",
+   "from": 5.731,
+   "to": 9.546,
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 5.801
+    },
+    {
+     "w": "darlings!",
+     "t": 6.149
+    },
+    {
+     "w": "I'm",
+     "t": 6.983
+    },
+    {
+     "w": "Avocado,",
+     "t": 7.192
+    },
+    {
+     "w": "and",
+     "t": 8.096
+    },
+    {
+     "w": "yes,",
+     "t": 8.375
+    },
+    {
+     "w": "I'm",
+     "t": 9.001
+    },
+    {
+     "w": "a",
+     "t": 9.14
+    },
+    {
+     "w": "berry.",
+     "t": 9.418
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "text": "One big seed? That sounds like a pit. Peaches have those, and they're not berries.",
+   "from": 9.666,
+   "to": 14.629,
+   "words": [
+    {
+     "w": "One",
+     "t": 9.666
+    },
+    {
+     "w": "big",
+     "t": 10.014
+    },
+    {
+     "w": "seed?",
+     "t": 10.292
+    },
+    {
+     "w": "That",
+     "t": 11.057
+    },
+    {
+     "w": "sounds",
+     "t": 11.231
+    },
+    {
+     "w": "like",
+     "t": 11.405
+    },
+    {
+     "w": "a",
+     "t": 11.544
+    },
+    {
+     "w": "pit.",
+     "t": 11.788
+    },
+    {
+     "w": "Peaches",
+     "t": 12.414
+    },
+    {
+     "w": "have",
+     "t": 12.796
+    },
+    {
+     "w": "those,",
+     "t": 12.936
+    },
+    {
+     "w": "and",
+     "t": 13.527
+    },
+    {
+     "w": "they're",
+     "t": 13.701
+    },
+    {
+     "w": "not",
+     "t": 13.944
+    },
+    {
+     "w": "berries.",
+     "t": 14.292
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "text": "In a peach, the seed is locked inside a hard stone. That makes it a drupe.",
+   "from": 14.749,
+   "to": 19.054,
+   "words": [
+    {
+     "w": "In",
+     "t": 14.749
+    },
+    {
+     "w": "a",
+     "t": 14.934
+    },
+    {
+     "w": "peach,",
+     "t": 15.027
+    },
+    {
+     "w": "the",
+     "t": 15.653
+    },
+    {
+     "w": "seed",
+     "t": 15.792
+    },
+    {
+     "w": "is",
+     "t": 16.071
+    },
+    {
+     "w": "locked",
+     "t": 16.279
+    },
+    {
+     "w": "inside",
+     "t": 16.592
+    },
+    {
+     "w": "a",
+     "t": 16.801
+    },
+    {
+     "w": "hard",
+     "t": 16.905
+    },
+    {
+     "w": "stone.",
+     "t": 17.184
+    },
+    {
+     "w": "That",
+     "t": 18.018
+    },
+    {
+     "w": "makes",
+     "t": 18.227
+    },
+    {
+     "w": "it",
+     "t": 18.436
+    },
+    {
+     "w": "a",
+     "t": 18.645
+    },
+    {
+     "w": "drupe.",
+     "t": 18.784
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "text": "Avocado, open up.",
+   "from": 19.174,
+   "to": 20.594,
+   "words": [
+    {
+     "w": "Avocado,",
+     "t": 19.174
+    },
+    {
+     "w": "open",
+     "t": 20.148
+    },
+    {
+     "w": "up.",
+     "t": 20.426
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "text": "No stone! Just a paper-thin layer around the seed, and soft flesh right up to it.",
+   "from": 20.714,
+   "to": 25.824,
+   "words": [
+    {
+     "w": "No",
+     "t": 20.714
+    },
+    {
+     "w": "stone!",
+     "t": 20.993
+    },
+    {
+     "w": "Just",
+     "t": 21.967
+    },
+    {
+     "w": "a",
+     "t": 22.21
+    },
+    {
+     "w": "paper-thin",
+     "t": 22.453
+    },
+    {
+     "w": "layer",
+     "t": 22.94
+    },
+    {
+     "w": "around",
+     "t": 23.219
+    },
+    {
+     "w": "the",
+     "t": 23.497
+    },
+    {
+     "w": "seed,",
+     "t": 23.636
+    },
+    {
+     "w": "and",
+     "t": 24.158
+    },
+    {
+     "w": "soft",
+     "t": 24.332
+    },
+    {
+     "w": "flesh",
+     "t": 24.68
+    },
+    {
+     "w": "right",
+     "t": 25.167
+    },
+    {
+     "w": "up",
+     "t": 25.375
+    },
+    {
+     "w": "to",
+     "t": 25.514
+    },
+    {
+     "w": "it.",
+     "t": 25.653
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "text": "Botanists call that a single-seeded berry.",
+   "from": 25.944,
+   "to": 28.338,
+   "words": [
+    {
+     "w": "Botanists",
+     "t": 25.944
+    },
+    {
+     "w": "call",
+     "t": 26.605
+    },
+    {
+     "w": "that",
+     "t": 26.848
+    },
+    {
+     "w": "a",
+     "t": 27.057
+    },
+    {
+     "w": "single-seeded",
+     "t": 27.265
+    },
+    {
+     "w": "berry.",
+     "t": 27.961
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "text": "Pit? Never heard of her.",
+   "from": 28.458,
+   "to": 30.155,
+   "words": [
+    {
+     "w": "Pit?",
+     "t": 28.527
+    },
+    {
+     "w": "Never",
+     "t": 29.292
+    },
+    {
+     "w": "heard",
+     "t": 29.571
+    },
+    {
+     "w": "of",
+     "t": 29.814
+    },
+    {
+     "w": "her.",
+     "t": 29.918
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "text": "Avocado, you're safe! And avocados never ripen on the tree. They soften only after they're picked.",
+   "from": 30.875,
+   "to": 36.97,
+   "words": [
+    {
+     "w": "Avocado,",
+     "t": 30.875
+    },
+    {
+     "w": "you're",
+     "t": 31.71
+    },
+    {
+     "w": "safe!",
+     "t": 32.197
+    },
+    {
+     "w": "And",
+     "t": 32.753
+    },
+    {
+     "w": "avocados",
+     "t": 32.962
+    },
+    {
+     "w": "never",
+     "t": 33.658
+    },
+    {
+     "w": "ripen",
+     "t": 33.936
+    },
+    {
+     "w": "on",
+     "t": 34.284
+    },
+    {
+     "w": "the",
+     "t": 34.388
+    },
+    {
+     "w": "tree.",
+     "t": 34.492
+    },
+    {
+     "w": "They",
+     "t": 35.119
+    },
+    {
+     "w": "soften",
+     "t": 35.362
+    },
+    {
+     "w": "only",
+     "t": 35.745
+    },
+    {
+     "w": "after",
+     "t": 36.162
+    },
+    {
+     "w": "they're",
+     "t": 36.44
+    },
+    {
+     "w": "picked.",
+     "t": 36.753
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "text": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+   "from": 37.09,
+   "to": 42.233,
+   "words": [
+    {
+     "w": "Next",
+     "t": 37.09
+    },
+    {
+     "w": "week,",
+     "t": 37.438
+    },
+    {
+     "w": "a",
+     "t": 37.89
+    },
+    {
+     "w": "contestant",
+     "t": 37.995
+    },
+    {
+     "w": "that",
+     "t": 38.551
+    },
+    {
+     "w": "grows",
+     "t": 38.69
+    },
+    {
+     "w": "on",
+     "t": 39.003
+    },
+    {
+     "w": "a",
+     "t": 39.108
+    },
+    {
+     "w": "cactus.",
+     "t": 39.177
+    },
+    {
+     "w": "Berry",
+     "t": 40.082
+    },
+    {
+     "w": "or",
+     "t": 40.568
+    },
+    {
+     "w": "not?",
+     "t": 40.777
+    },
+    {
+     "w": "Comment",
+     "t": 41.403
+    },
+    {
+     "w": "your",
+     "t": 41.751
+    },
+    {
+     "w": "guess!",
+     "t": 42.029
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "island",
+   "start": 0.0,
+   "end": 5.671,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Last week, Pumpkin proved it's a berry. Tonight's newcomer has one giant seed.",
+     "from": 0.05,
+     "to": 5.611
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "reveal",
+   "start": 5.671,
+   "end": 9.606,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Hello, darlings! I'm Avocado, and yes, I'm a berry.",
+     "from": 5.731,
+     "to": 9.546
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "doubt",
+   "start": 9.606,
+   "end": 12.294,
+   "beats": {},
+   "reads": [
+    {
+     "what": "One big seed? That sounds like a pit. Peaches have those, and they're not berries.",
+     "from": 9.666,
+     "to": 14.629
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "peach",
+   "start": 12.294,
+   "end": 19.114,
+   "beats": {},
+   "reads": [
+    {
+     "what": "In a peach, the seed is locked inside a hard stone. That makes it a drupe.",
+     "from": 14.749,
+     "to": 19.054
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "avo",
+   "start": 19.114,
+   "end": 24.582,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Avocado, open up.",
+     "from": 19.174,
+     "to": 20.594
+    },
+    {
+     "what": "No stone! Just a paper-thin layer around the seed, and soft flesh right up to it.",
+     "from": 20.714,
+     "to": 25.824
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "halves",
+   "start": 24.582,
+   "end": 28.398,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Botanists call that a single-seeded berry.",
+     "from": 25.944,
+     "to": 28.338
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "quip",
+   "start": 28.398,
+   "end": 30.815,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Pit? Never heard of her.",
+     "from": 28.458,
+     "to": 30.155
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "safe",
+   "start": 30.815,
+   "end": 36.94,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Avocado, you're safe! And avocados never ripen on the tree. They soften only after they're picked.",
+     "from": 30.875,
+     "to": 36.97
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  },
+  {
+   "id": "raft",
+   "start": 36.94,
+   "end": 43.63,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+     "from": 37.09,
+     "to": 42.233
+    }
+   ],
+   "transitionOut": {
+    "type": "whip-pan / scale push into the next shot",
+    "dur": 0.3,
+    "why": "next beat of the verdict"
+   }
+  }
+ ],
+ "cuts": [
+  5.671,
+  9.606,
+  12.294,
+  19.114,
+  24.582,
+  28.398,
+  30.815,
+  36.94
+ ],
+ "hero": {
+  "t": 32.197,
+  "what": "Green SAFE stamp: Avocado is a berry"
+ },
+ "silences": [
+  {
+   "from": 30.205,
+   "to": 30.825,
+   "why": "the beat after the quip"
+  }
+ ],
+ "captions": [
+  {
+   "from": 0.05,
+   "to": 5.611,
+   "text": "Last week, Pumpkin proved it's a berry. Tonight's newcomer has one giant seed.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 5.731,
+   "to": 9.546,
+   "text": "Hello, darlings! I'm Avocado, and yes, I'm a berry.",
+   "src": "vo:L2"
+  },
+  {
+   "from": 9.666,
+   "to": 14.629,
+   "text": "One big seed? That sounds like a pit. Peaches have those, and they're not berries.",
+   "src": "vo:L3"
+  },
+  {
+   "from": 14.749,
+   "to": 19.054,
+   "text": "In a peach, the seed is locked inside a hard stone. That makes it a drupe.",
+   "src": "vo:L4"
+  },
+  {
+   "from": 19.174,
+   "to": 20.594,
+   "text": "Avocado, open up.",
+   "src": "vo:L5"
+  },
+  {
+   "from": 20.714,
+   "to": 25.824,
+   "text": "No stone! Just a paper-thin layer around the seed, and soft flesh right up to it.",
+   "src": "vo:L6"
+  },
+  {
+   "from": 25.944,
+   "to": 28.338,
+   "text": "Botanists call that a single-seeded berry.",
+   "src": "vo:L7"
+  },
+  {
+   "from": 28.458,
+   "to": 30.155,
+   "text": "Pit? Never heard of her.",
+   "src": "vo:L8"
+  },
+  {
+   "from": 30.875,
+   "to": 36.97,
+   "text": "Avocado, you're safe! And avocados never ripen on the tree. They soften only after they're picked.",
+   "src": "vo:L9"
+  },
+  {
+   "from": 37.09,
+   "to": 42.233,
+   "text": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+   "src": "vo:L10"
+  }
+ ],
+ "texts": [
+  {
+   "id": "hook",
+   "text": "One seed. Berry or pit?",
+   "from": 0.4,
+   "to": 5.631,
+   "role": "hook",
+   "px": 96,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "q1",
+   "text": "Seed in a hard stone?",
+   "from": 9.914,
+   "to": 12.194,
+   "role": "label",
+   "px": 52,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "drupe",
+   "text": "Stone around the seed: drupe",
+   "from": 16.579,
+   "to": 19.074,
+   "role": "term",
+   "px": 52,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "nost",
+   "text": "No stone, soft flesh",
+   "from": 20.814,
+   "to": 24.482,
+   "role": "term",
+   "px": 52,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ssb",
+   "text": "Single-seeded berry",
+   "from": 25.944,
+   "to": 28.358,
+   "role": "term",
+   "px": 64,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "safe",
+   "text": "Safe",
+   "from": 32.497,
+   "to": 36.99,
+   "role": "term",
+   "px": 84,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ripe",
+   "text": "Ripens only after picking",
+   "from": 34.036,
+   "to": 36.84,
+   "role": "label",
+   "px": 56,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cta",
+   "text": "Berry or not?",
+   "from": 40.382,
+   "to": 43.53,
+   "role": "cta",
+   "px": 54,
+   "box": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "terms": [
+  "berry",
+  "avocado",
+  "drupe",
+  "stone",
+  "seed"
+ ]
+}
