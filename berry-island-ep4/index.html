@@ -232,7 +232,7 @@
       }
       const phys = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.18, ...o });
       const cast = {};
-      const X = { grape: -2.1, tomato: -1.05, avo: 0, banana: 1.05, pump: 2.1, straw: 0 }, Zarc = (x) => -0.12 * x * x;
+      const X = { grape: -1.92, tomato: -0.96, avo: 0, banana: 0.96, pump: 1.92, straw: 0 }, Zarc = (x) => -0.12 * x * x;
       const PODIUM_TOP = 0.8;
       function podium(name, x, band) {
         const g = new THREE.Group(); g.position.set(x, 0.25, Zarc(x)); island.add(g);
@@ -481,7 +481,7 @@
         glints.forEach(([s, ph, f]) => { const tw = Math.max(0, Math.sin(t * f * 2 + ph)); s.material.opacity = 0.8 * tw * tw; const sc = 0.16 + 0.22 * tw; s.scale.set(sc * 2, sc * 0.5, 1); });
         cone.material.opacity = t >= C.safe ? 0.05 + 0.04 * (1 - seg(t, C.safe, C.safe + 1.2)) : 0.05;
 
-        if (name === "island") { const k = smooth(t / SH.reveal[0]); sign.visible = false; pos = [lerp(-0.25, 0.05, k), lerp(2.15, 1.95, k), lerp(13.2, 12.2, k)]; tgt = [lerp(-0.5, 0.0, k), 0.6, 0]; }
+        if (name === "island") { const k = smooth(t / SH.reveal[0]); sign.visible = false; pos = [lerp(-0.1, 0.1, k), lerp(2.2, 2.0, k), lerp(14.0, 13.1, k)]; tgt = [lerp(-0.25, 0.1, k), 0.6, 0]; }
         else if (name === "reveal") { const k = smooth(u), rp = R1.raft.position; pos = [rp.x + lerp(0.35, 0.12, k), lerp(0.85, 0.75, k), rp.z + lerp(3.4, 3.0, k)]; tgt = [rp.x, lerp(0.38, 0.33, k), rp.z]; whip = bell(t, a - 0.05, a + 0.25); }
         else if (name === "doubt") { const k = smooth(u), bump = bell(t, C.pit, C.pit + 0.3); sign.visible = false; pos = [lerp(1.2, 0.95, k), lerp(0.75, 0.72, k), lerp(3.1, 2.8, k)]; tgt = [-0.15, 1.3, 0];
           pos[0] += Math.sin(t * 23) * 0.02 * bump; pos[1] += Math.cos(t * 19) * 0.02 * bump; whip = bell(t, a - 0.05, a + 0.25); }

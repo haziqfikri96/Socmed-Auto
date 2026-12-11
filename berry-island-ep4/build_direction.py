@@ -67,14 +67,14 @@ tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "r
       "hero": {"t": cues["safe"], "what": "Green SAFE stamp: Avocado is a berry"},
       "silences": [{"from": r(E(7) + 0.05), "to": r(S(8) - 0.05), "why": "the beat after the quip"}],
       "captions": [{"from": l["s"], "to": l["e"], "text": l["text"], "src": f"vo:L{i + 1}"} for i, l in enumerate(L)],
-      "texts": [{"id": "hook", "text": "One seed. Berry or pit?", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [0, 0, 0, 0]},
-                {"id": "q1", "text": "Seed in a hard stone?", "from": r(cues["bigseed"] - 0.1), "to": r(SH_end("doubt") - 0.1), "role": "label", "px": 52, "box": [0, 0, 0, 0]},
-                {"id": "drupe", "text": "Stone around the seed: drupe", "from": r(cues["locked"] + 0.3), "to": r(S(4) - 0.1), "role": "term", "px": 52, "box": [0, 0, 0, 0]},
-                {"id": "nost", "text": "No stone, soft flesh", "from": r(cues["nostone"] + 0.1), "to": r(SH_end("avo") - 0.1), "role": "term", "px": 52, "box": [0, 0, 0, 0]},
-                {"id": "ssb", "text": "Single-seeded berry", "from": r(cues["botanists"]), "to": r(S(7) - 0.1), "role": "term", "px": 64, "box": [0, 0, 0, 0]},
-                {"id": "safe", "text": "Safe", "from": r(cues["safe"] + 0.3), "to": r(S(9) - 0.1), "role": "term", "px": 84, "box": [0, 0, 0, 0]},
-                {"id": "ripe", "text": "Ripens only after picking", "from": r(cues["ripen"] + 0.1), "to": r(W(9, "next") - 0.25), "role": "label", "px": 56, "box": [0, 0, 0, 0]},
-                {"id": "cta", "text": "Berry or not?", "from": r(cues["berryQ"] + 0.3), "to": r(DUR - 0.1), "role": "cta", "px": 54, "box": [0, 0, 0, 0]}],
+      "texts": [{"id": "hook", "text": "One giant seed. Berry or pit?", "from": 0.4, "to": r(S(1) - 0.1), "role": "hook", "px": 96, "box": [143, 338, 795, 204]},
+                {"id": "q1", "text": "Seed in a hard stone?", "from": r(cues["bigseed"] + 0.15), "to": r(SH_end("doubt") - 0.1), "role": "label", "px": 52, "box": [249, 1147, 582, 66]},
+                {"id": "drupe", "text": "Stone around the seed: drupe", "from": r(cues["locked"] + 0.55), "to": r(S(4) - 0.1), "role": "term", "px": 52, "box": [143, 1147, 795, 66]},
+                {"id": "nost", "text": "No stone, soft flesh", "from": r(cues["nostone"] + 0.35), "to": r(SH_end("avo") - 0.1), "role": "term", "px": 52, "box": [274, 1147, 533, 66]},
+                {"id": "ssb", "text": "Single-seeded berry", "from": r(cues["botanists"] + 0.25), "to": r(S(7) - 0.1), "role": "term", "px": 64, "box": [204, 1193, 673, 54]},
+                {"id": "safe", "text": "Safe", "from": r(cues["safe"] + 0.3), "to": r(S(9) - 0.1), "role": "term", "px": 84, "box": [390, 549, 300, 101]},
+                {"id": "ripe", "text": "Ripens only after picking", "from": r(cues["ripen"] + 0.3), "to": r(W(9, "next") - 0.25), "role": "label", "px": 56, "box": [174, 271, 733, 58]},
+                {"id": "cta", "text": "Berry or not?", "from": r(cues["berryQ"] + 0.3), "to": r(DUR - 0.1), "role": "cta", "px": 54, "box": [154, 441, 772, 159]}],
       "terms": ["berry", "avocado", "drupe", "stone", "seed"]}
 (HERE / "timeline.json").write_text(json.dumps(tl, indent=1))
 print("shots", shots); print("cues", cues); print(len(sfx), "sfx")

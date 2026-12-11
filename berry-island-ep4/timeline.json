@@ -808,72 +808,72 @@
  "texts": [
   {
    "id": "hook",
-   "text": "One seed. Berry or pit?",
+   "text": "One giant seed. Berry or pit?",
    "from": 0.4,
    "to": 5.631,
    "role": "hook",
    "px": 96,
    "box": [
-    0,
-    0,
-    0,
-    0
+    143,
+    338,
+    795,
+    204
    ]
   },
   {
    "id": "q1",
    "text": "Seed in a hard stone?",
-   "from": 9.914,
+   "from": 10.164,
    "to": 12.194,
    "role": "label",
    "px": 52,
    "box": [
-    0,
-    0,
-    0,
-    0
+    249,
+    1147,
+    582,
+    66
    ]
   },
   {
    "id": "drupe",
    "text": "Stone around the seed: drupe",
-   "from": 16.579,
+   "from": 16.829,
    "to": 19.074,
    "role": "term",
    "px": 52,
    "box": [
-    0,
-    0,
-    0,
-    0
+    143,
+    1147,
+    795,
+    66
    ]
   },
   {
    "id": "nost",
    "text": "No stone, soft flesh",
-   "from": 20.814,
+   "from": 21.064,
    "to": 24.482,
    "role": "term",
    "px": 52,
    "box": [
-    0,
-    0,
-    0,
-    0
+    274,
+    1147,
+    533,
+    66
    ]
   },
   {
    "id": "ssb",
    "text": "Single-seeded berry",
-   "from": 25.944,
+   "from": 26.194,
    "to": 28.358,
    "role": "term",
    "px": 64,
    "box": [
-    0,
-    0,
-    0,
-    0
+    204,
+    1193,
+    673,
+    54
    ]
   },
   {
@@ -884,24 +884,24 @@
    "role": "term",
    "px": 84,
    "box": [
-    0,
-    0,
-    0,
-    0
+    390,
+    549,
+    300,
+    101
    ]
   },
   {
    "id": "ripe",
    "text": "Ripens only after picking",
-   "from": 34.036,
+   "from": 34.236,
    "to": 36.84,
    "role": "label",
    "px": 56,
    "box": [
-    0,
-    0,
-    0,
-    0
+    174,
+    271,
+    733,
+    58
    ]
   },
   {
@@ -912,10 +912,10 @@
    "role": "cta",
    "px": 54,
    "box": [
-    0,
-    0,
-    0,
-    0
+    154,
+    441,
+    772,
+    159
    ]
   }
  ],
