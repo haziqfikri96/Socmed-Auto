@@ -23,8 +23,10 @@
 | term | L7 | Term label "Single-seeded berry". |
 | quip | L8 | Avocado, smug. Silence (0.6 s). |
 | safe | L9 | Hero: green "Safe" stamp, cast cheer; a small tree icon with "ripens after picking". |
-| next | L10 | A new covered raft with a spiky lump. CTA "Berry or not?" |
+| finale | L10 | Season finale (no teaser). Camera on Strawberry, pans to Raspberry on their rings, then Pumpkin and Avocado on the podiums, then cranes out over the whole island. Recap card: ✗ Not berries: Strawberry, Raspberry / ✓ Berries: Pumpkin, Avocado. CTA "Which one surprised you?" |
 
 ## Sound plan
 - Bed: the island bed from episodes 1–3, ducked under the voice, cut out for the silence before "safe".
-- Hits from the existing `sfx/elevenlabs/` library: whoosh on the reveal; veg-slice on both cuts; a crack on the stone; pops as rule rows tick; stamp thunk + chime + sparkle on "safe"; water splash for the raft. The AI clips' own audio is muted. No new SFX generations.
+- Hits from the existing `sfx/elevenlabs/` library: whoosh on the reveal; veg-slice on both cuts; a crack on the stone; pops as rule rows tick; stamp thunk + chime + sparkle on "safe"; sparkle, thud and chime on the recap rows. The AI clips' own audio is muted. No new SFX generations.
+
+**Update (12 Dec):** the user ended the series here. L10 became the season-finale recap (only that line was re-voiced); the cactus teaser and spiky raft were dropped.

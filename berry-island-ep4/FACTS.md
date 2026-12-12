@@ -9,7 +9,7 @@ Every claim the narration or picture makes, with its source and quoted wording. 
 | 3 | L4 | In a drupe the seed sits inside a hard stone | Wikipedia, "Drupe": "a drupe, or stone fruit, is a type of fruit in which an outer fleshy part" … "surrounds a single shell (the pit, stone, or pyrena) of hardened endocarp with a seed (kernel) inside." |
 | 4 | L6 | In an avocado, only a paper-thin layer covers the seed (no stone) | Wikipedia, "Avocado": "an imperceptible endocarp covering the seed". |
 | 5 | L9 | Avocados mature on the tree but ripen (soften) only after picking | Wikipedia, "Avocado": "Like the banana, the avocado is a climacteric fruit, which matures on the tree, but ripens off the tree." and "the fruits are picked while unripe and ripened after harvesting." |
-| 6 | L10 | Teaser: next contestant grows on a cactus (dragon fruit, episode 5) | Wikipedia, "Pitaya": pitaya / dragon fruit is the fruit of cactus species (Selenicereus). No berry claim is made yet. |
+| 6 | L10 | Season recap: strawberries and raspberries aren't botanical berries; pumpkins and avocados are | Episodes 1–3 FACTS.md. Wikipedia, "Berry (botany)": strawberries and raspberries are aggregate/accessory fruits, not true berries; "Pumpkin": "a type of berry known as a pepo"; "Avocado": "botanically a large berry". |
 
 ## Caveats kept out of the script
 - Some sources call the avocado a drupe (Wikipedia, "Drupe": "some sources describe the fruit of species from the genus Persea, which includes the avocado, as a drupe"; "Berry (botany)": "Avocados are, however, also sometimes classified as drupes."). The script follows the botanical definition used by Wikipedia "Avocado" and McGill; the description mentions the debate.

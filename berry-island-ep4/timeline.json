@@ -3,12 +3,12 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "dur": 43.63,
+  "dur": 47.08,
   "clock": "voice",
   "register": "playful",
   "loop": false,
   "grid": "none",
-  "hookWaiver": "Series episode: the comment CTA closes it and sets up episode 5; the hook text is on screen from 0.4 s.",
+  "hookWaiver": "Series episode: season finale: a recap card and a comment CTA close the series; the hook text is on screen from 0.4 s.",
   "vo": {
    "status": "RENDERED",
    "file": "assets/dialogue.wav",
@@ -486,69 +486,85 @@
   },
   {
    "id": "L10",
-   "text": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+   "text": "That's the season finale! Strawberry and raspberry? Not berries. Pumpkin and avocado? Berries! Which one surprised you? Comment below!",
    "from": 37.09,
-   "to": 42.233,
+   "to": 45.685,
    "words": [
     {
-     "w": "Next",
-     "t": 37.09
+     "w": "That's",
+     "t": 37.229
     },
     {
-     "w": "week,",
-     "t": 37.438
+     "w": "the",
+     "t": 37.508
     },
     {
-     "w": "a",
-     "t": 37.89
+     "w": "season",
+     "t": 37.647
     },
     {
-     "w": "contestant",
+     "w": "finale!",
      "t": 37.995
     },
     {
-     "w": "that",
-     "t": 38.551
+     "w": "Strawberry",
+     "t": 38.899
     },
     {
-     "w": "grows",
-     "t": 38.69
+     "w": "and",
+     "t": 39.351
     },
     {
-     "w": "on",
-     "t": 39.003
+     "w": "raspberry?",
+     "t": 39.455
     },
     {
-     "w": "a",
-     "t": 39.108
+     "w": "Not",
+     "t": 40.29
     },
     {
-     "w": "cactus.",
-     "t": 39.177
+     "w": "berries.",
+     "t": 40.638
     },
     {
-     "w": "Berry",
-     "t": 40.082
-    },
-    {
-     "w": "or",
-     "t": 40.568
-    },
-    {
-     "w": "not?",
-     "t": 40.777
-    },
-    {
-     "w": "Comment",
+     "w": "Pumpkin",
      "t": 41.403
     },
     {
-     "w": "your",
-     "t": 41.751
+     "w": "and",
+     "t": 41.786
     },
     {
-     "w": "guess!",
-     "t": 42.029
+     "w": "avocado?",
+     "t": 41.89
+    },
+    {
+     "w": "Berries!",
+     "t": 42.795
+    },
+    {
+     "w": "Which",
+     "t": 43.699
+    },
+    {
+     "w": "one",
+     "t": 43.908
+    },
+    {
+     "w": "surprised",
+     "t": 44.047
+    },
+    {
+     "w": "you?",
+     "t": 44.464
+    },
+    {
+     "w": "Comment",
+     "t": 44.951
+    },
+    {
+     "w": "below!",
+     "t": 45.438
     }
    ]
   }
@@ -688,7 +704,7 @@
   {
    "id": "safe",
    "start": 30.815,
-   "end": 36.94,
+   "end": 37.03,
    "beats": {},
    "reads": [
     {
@@ -704,15 +720,15 @@
    }
   },
   {
-   "id": "raft",
-   "start": 36.94,
-   "end": 43.63,
+   "id": "finale",
+   "start": 37.03,
+   "end": 47.08,
    "beats": {},
    "reads": [
     {
-     "what": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+     "what": "That's the season finale! Strawberry and raspberry? Not berries. Pumpkin and avocado? Berries! Which one surprised you? Comment below!",
      "from": 37.09,
-     "to": 42.233
+     "to": 45.685
     }
    ],
    "transitionOut": {
@@ -730,7 +746,7 @@
   24.582,
   28.398,
   30.815,
-  36.94
+  37.03
  ],
  "hero": {
   "t": 32.197,
@@ -800,8 +816,8 @@
   },
   {
    "from": 37.09,
-   "to": 42.233,
-   "text": "Next week, a contestant that grows on a cactus. Berry or not? Comment your guess!",
+   "to": 45.685,
+   "text": "That's the season finale! Strawberry and raspberry? Not berries. Pumpkin and avocado? Berries! Which one surprised you? Comment below!",
    "src": "vo:L10"
   }
  ],
@@ -905,16 +921,30 @@
    ]
   },
   {
+   "id": "recap",
+   "text": "Not berries: Strawberry, Raspberry. Berries: Pumpkin, Avocado",
+   "from": 41.603,
+   "to": 46.98,
+   "role": "label",
+   "px": 46,
+   "box": [
+    124,
+    301,
+    832,
+    198
+   ]
+  },
+  {
    "id": "cta",
-   "text": "Berry or not?",
-   "from": 40.382,
-   "to": 43.53,
+   "text": "Which one surprised you?",
+   "from": 43.999,
+   "to": 46.98,
    "role": "cta",
    "px": 54,
    "box": [
-    154,
-    441,
-    772,
+    114,
+    581,
+    852,
     159
    ]
   }
