@@ -1,0 +1,596 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 30.833,
+  "clock": "voice",
+  "register": "dramatic",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": "Drama short: the hook is the first spoken line (the manager's insult) over a two-shot from frame 1; one-word dialogue captions, no title text, matching the reference format.",
+  "vo": {
+   "status": "RENDERED",
+   "file": "assets/mix.wav",
+   "rateWps": null
+  }
+ },
+ "vo": [
+  {
+   "id": "L1",
+   "speaker": "Victor",
+   "text": "Sir. One tea... for three hours?",
+   "from": 0.06,
+   "to": 2.9,
+   "words": [
+    {
+     "w": "Sir.",
+     "t": 0.06
+    },
+    {
+     "w": "One",
+     "t": 0.9
+    },
+    {
+     "w": "tea",
+     "t": 1.22
+    },
+    {
+     "w": "for",
+     "t": 1.6
+    },
+    {
+     "w": "three",
+     "t": 1.78
+    },
+    {
+     "w": "hours?",
+     "t": 2.16
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "speaker": "Walter",
+   "text": "It's very good tea.",
+   "from": 2.9,
+   "to": 4.69,
+   "words": [
+    {
+     "w": "It's",
+     "t": 2.9
+    },
+    {
+     "w": "very",
+     "t": 3.26
+    },
+    {
+     "w": "good",
+     "t": 3.64
+    },
+    {
+     "w": "tea.",
+     "t": 3.96
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "speaker": "Victor",
+   "text": "A food critic comes at two. I need this table.",
+   "from": 5.56,
+   "to": 8.933,
+   "words": [
+    {
+     "w": "A",
+     "t": 5.56
+    },
+    {
+     "w": "food",
+     "t": 5.74
+    },
+    {
+     "w": "critic",
+     "t": 6.04
+    },
+    {
+     "w": "comes",
+     "t": 6.4
+    },
+    {
+     "w": "at",
+     "t": 6.64
+    },
+    {
+     "w": "two.",
+     "t": 6.86
+    },
+    {
+     "w": "I",
+     "t": 7.74
+    },
+    {
+     "w": "need",
+     "t": 7.88
+    },
+    {
+     "w": "this",
+     "t": 8.12
+    },
+    {
+     "w": "table.",
+     "t": 8.36
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "speaker": "Mia",
+   "text": "On me. It's freezing out there.",
+   "from": 9.313,
+   "to": 11.823,
+   "words": [
+    {
+     "w": "On",
+     "t": 9.313
+    },
+    {
+     "w": "me.",
+     "t": 9.553
+    },
+    {
+     "w": "It's",
+     "t": 10.333
+    },
+    {
+     "w": "freezing",
+     "t": 10.613
+    },
+    {
+     "w": "out",
+     "t": 11.053
+    },
+    {
+     "w": "there.",
+     "t": 11.233
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "speaker": "Walter",
+   "text": "You'll get in trouble, dear.",
+   "from": 12.187,
+   "to": 14.637,
+   "words": [
+    {
+     "w": "You'll",
+     "t": 12.187
+    },
+    {
+     "w": "get",
+     "t": 12.587
+    },
+    {
+     "w": "in",
+     "t": 12.827
+    },
+    {
+     "w": "trouble,",
+     "t": 13.127
+    },
+    {
+     "w": "dear.",
+     "t": 13.767
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "speaker": "Victor",
+   "text": "Out. Now.",
+   "from": 14.827,
+   "to": 16.717,
+   "words": [
+    {
+     "w": "Out.",
+     "t": 14.827
+    },
+    {
+     "w": "Now.",
+     "t": 15.767
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "speaker": "Walter",
+   "text": "Thank you for the soup, Mia.",
+   "from": 17.287,
+   "to": 19.237,
+   "words": [
+    {
+     "w": "Thank",
+     "t": 17.287
+    },
+    {
+     "w": "you",
+     "t": 17.607
+    },
+    {
+     "w": "for",
+     "t": 17.747
+    },
+    {
+     "w": "the",
+     "t": 17.907
+    },
+    {
+     "w": "soup,",
+     "t": 18.127
+    },
+    {
+     "w": "Mia.",
+     "t": 18.527
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "speaker": "Victor",
+   "text": "He's here. Everyone, smile.",
+   "from": 20.827,
+   "to": 24.067,
+   "words": [
+    {
+     "w": "He's",
+     "t": 20.827
+    },
+    {
+     "w": "here.",
+     "t": 21.167
+    },
+    {
+     "w": "Everyone,",
+     "t": 22.287
+    },
+    {
+     "w": "smile.",
+     "t": 23.107
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "speaker": "Walter",
+   "text": "Table seven, please. I'm the critic.",
+   "from": 24.247,
+   "to": 27.477,
+   "words": [
+    {
+     "w": "Table",
+     "t": 24.247
+    },
+    {
+     "w": "seven,",
+     "t": 24.747
+    },
+    {
+     "w": "please.",
+     "t": 25.267
+    },
+    {
+     "w": "I'm",
+     "t": 26.267
+    },
+    {
+     "w": "the",
+     "t": 26.487
+    },
+    {
+     "w": "critic.",
+     "t": 26.647
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "speaker": "Victor",
+   "text": "You're the... critic? What\u2014",
+   "from": 27.927,
+   "to": 30.834,
+   "words": [
+    {
+     "w": "You're",
+     "t": 27.927
+    },
+    {
+     "w": "the",
+     "t": 28.247
+    },
+    {
+     "w": "critic?",
+     "t": 29.147
+    },
+    {
+     "w": "What",
+     "t": 30.347
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "shot01",
+   "start": 0.0,
+   "end": 2.9,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Victor: Sir. One tea... for three hours?",
+     "from": 0.06,
+     "to": 2.9
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot02",
+   "start": 2.9,
+   "end": 5.4,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Walter: It's very good tea.",
+     "from": 2.9,
+     "to": 4.69
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot03",
+   "start": 5.4,
+   "end": 8.933,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Victor: A food critic comes at two. I need this table.",
+     "from": 5.56,
+     "to": 8.933
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot04",
+   "start": 8.933,
+   "end": 11.9,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Mia: On me. It's freezing out there.",
+     "from": 9.313,
+     "to": 11.823
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot05",
+   "start": 11.9,
+   "end": 14.767,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Walter: You'll get in trouble, dear.",
+     "from": 12.187,
+     "to": 14.637
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot06",
+   "start": 14.767,
+   "end": 17.067,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Victor: Out. Now.",
+     "from": 14.827,
+     "to": 16.717
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot07",
+   "start": 17.067,
+   "end": 20.767,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Walter: Thank you for the soup, Mia.",
+     "from": 17.287,
+     "to": 19.237
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot08",
+   "start": 20.767,
+   "end": 24.067,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Victor: He's here. Everyone, smile.",
+     "from": 20.827,
+     "to": 24.067
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot09",
+   "start": 24.067,
+   "end": 27.667,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Walter: Table seven, please. I'm the critic.",
+     "from": 24.247,
+     "to": 27.477
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  },
+  {
+   "id": "shot10",
+   "start": 27.667,
+   "end": 30.834,
+   "beats": {},
+   "reads": [
+    {
+     "what": "Victor: You're the... critic? What\u2014",
+     "from": 27.927,
+     "to": 30.834
+    }
+   ],
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "dialogue cut on the line, drama-short rhythm"
+   }
+  }
+ ],
+ "cuts": [
+  2.9,
+  5.4,
+  8.933,
+  11.9,
+  14.767,
+  17.067,
+  20.767,
+  24.067,
+  27.667
+ ],
+ "hero": {
+  "t": 26.067,
+  "what": "Walter: I'm the critic (the reveal)"
+ },
+ "silences": [],
+ "captions": [
+  {
+   "from": 0.06,
+   "to": 2.9,
+   "text": "Sir. One tea... for three hours?",
+   "src": "vo:L1"
+  },
+  {
+   "from": 2.9,
+   "to": 4.69,
+   "text": "It's very good tea.",
+   "src": "vo:L2"
+  },
+  {
+   "from": 5.56,
+   "to": 8.933,
+   "text": "A food critic comes at two. I need this table.",
+   "src": "vo:L3"
+  },
+  {
+   "from": 9.313,
+   "to": 11.823,
+   "text": "On me. It's freezing out there.",
+   "src": "vo:L4"
+  },
+  {
+   "from": 12.187,
+   "to": 14.637,
+   "text": "You'll get in trouble, dear.",
+   "src": "vo:L5"
+  },
+  {
+   "from": 14.827,
+   "to": 16.717,
+   "text": "Out. Now.",
+   "src": "vo:L6"
+  },
+  {
+   "from": 17.287,
+   "to": 19.237,
+   "text": "Thank you for the soup, Mia.",
+   "src": "vo:L7"
+  },
+  {
+   "from": 20.827,
+   "to": 24.067,
+   "text": "He's here. Everyone, smile.",
+   "src": "vo:L8"
+  },
+  {
+   "from": 24.247,
+   "to": 27.477,
+   "text": "Table seven, please. I'm the critic.",
+   "src": "vo:L9"
+  },
+  {
+   "from": 27.927,
+   "to": 30.834,
+   "text": "You're the... critic? What\u2014",
+   "src": "vo:L10"
+  }
+ ],
+ "texts": [],
+ "terms": [],
+ "sfx": [
+  {
+   "t": 19.417,
+   "name": "ts_door_bell",
+   "beat": "shot07"
+  },
+  {
+   "t": 20.787,
+   "name": "ts_door_bell",
+   "beat": "shot08"
+  }
+ ]
+}

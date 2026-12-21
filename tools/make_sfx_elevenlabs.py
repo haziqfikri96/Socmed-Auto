@@ -110,6 +110,8 @@ FOLEY = {
     "pa_shimmer": (0.8, "Delicate crystalline shimmer, tiny glass chimes brushed once, bright sparkling high frequencies, dry close-mic foley, no reverb, one-shot"),
     "pa_reactor_hum": (3.0, "Warm low steady reactor hum, soft electrical transformer drone with gentle low rumble, smooth and even, no music, no metallic ringing", "ambient"),
     "bts_air_whip": (0.5, "Short clean air whip, thin bamboo stick swished fast through the air, tight natural swish, dry close-mic foley, no metallic tail, no reverb, one-shot"),
+    "ts_door_bell": (1.2, "Small brass shop bell above a café door jingling once as the door opens, bright light metallic tinkle with a short natural decay, dry close-mic studio foley, no reverb, one-shot"),
+    "ts_cafe_rain2": (6.0, "Clear steady rain shower hitting a large glass window and pattering on a wooden sill, close and present rain texture, soft indoor room tone, no thunder, no music, no voices, seamless loopable bed", "ambient"),
 }
 SHORT = re.compile(r"click|pop|tap|tick|thud|impact|hit|knock|drop", re.I)    # 0.5–0.8 s
 MEDIUM = re.compile(r"whoosh|sweep|swish|crack|fracture|snap|swipe", re.I)     # 0.8–1.5 s

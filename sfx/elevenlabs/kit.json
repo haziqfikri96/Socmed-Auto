@@ -265,6 +265,20 @@
     "prompt_influence": 0.7,
     "lufs": -16
   },
+  "ts_door_bell": {
+    "seconds": 1.2,
+    "prompt": "Small brass shop bell above a caf\u00e9 door jingling once as the door opens, bright light metallic tinkle with a short natural decay, dry close-mic studio foley, no reverb, one-shot",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
+  "ts_cafe_rain2": {
+    "seconds": 6.0,
+    "prompt": "Clear steady rain shower hitting a large glass window and pattering on a wooden sill, close and present rain texture, soft indoor room tone, no thunder, no music, no voices, seamless loopable bed",
+    "model_id": "eleven_text_to_sound_v3",
+    "prompt_influence": 0.7,
+    "lufs": -16
+  },
   "whoosh_soft": {
     "seconds": 0.8,
     "prompt": "Short soft cinematic whoosh, air swish passing left to right, clean, no reverb tail"
