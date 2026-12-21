@@ -3,7 +3,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "dur": 30.833,
+  "dur": 38.3,
   "clock": "voice",
   "register": "dramatic",
   "loop": false,
@@ -21,7 +21,7 @@
    "speaker": "Victor",
    "text": "Sir. One tea... for three hours?",
    "from": 0.06,
-   "to": 2.9,
+   "to": 2.93,
    "words": [
     {
      "w": "Sir.",
@@ -53,24 +53,24 @@
    "id": "L2",
    "speaker": "Walter",
    "text": "It's very good tea.",
-   "from": 2.9,
-   "to": 4.69,
+   "from": 4.0,
+   "to": 5.79,
    "words": [
     {
      "w": "It's",
-     "t": 2.9
+     "t": 4.0
     },
     {
      "w": "very",
-     "t": 3.26
+     "t": 4.36
     },
     {
      "w": "good",
-     "t": 3.64
+     "t": 4.74
     },
     {
      "w": "tea.",
-     "t": 3.96
+     "t": 5.06
     }
    ]
   },
@@ -78,48 +78,48 @@
    "id": "L3",
    "speaker": "Victor",
    "text": "A food critic comes at two. I need this table.",
-   "from": 5.56,
-   "to": 8.933,
+   "from": 8.36,
+   "to": 11.83,
    "words": [
     {
      "w": "A",
-     "t": 5.56
+     "t": 8.36
     },
     {
      "w": "food",
-     "t": 5.74
+     "t": 8.54
     },
     {
      "w": "critic",
-     "t": 6.04
+     "t": 8.84
     },
     {
      "w": "comes",
-     "t": 6.4
+     "t": 9.2
     },
     {
      "w": "at",
-     "t": 6.64
+     "t": 9.44
     },
     {
      "w": "two.",
-     "t": 6.86
+     "t": 9.66
     },
     {
      "w": "I",
-     "t": 7.74
+     "t": 10.54
     },
     {
      "w": "need",
-     "t": 7.88
+     "t": 10.68
     },
     {
      "w": "this",
-     "t": 8.12
+     "t": 10.92
     },
     {
      "w": "table.",
-     "t": 8.36
+     "t": 11.16
     }
    ]
   },
@@ -127,32 +127,32 @@
    "id": "L4",
    "speaker": "Mia",
    "text": "On me. It's freezing out there.",
-   "from": 9.313,
-   "to": 11.823,
+   "from": 12.98,
+   "to": 15.49,
    "words": [
     {
      "w": "On",
-     "t": 9.313
+     "t": 12.98
     },
     {
      "w": "me.",
-     "t": 9.553
+     "t": 13.22
     },
     {
      "w": "It's",
-     "t": 10.333
+     "t": 14.0
     },
     {
      "w": "freezing",
-     "t": 10.613
+     "t": 14.28
     },
     {
      "w": "out",
-     "t": 11.053
+     "t": 14.72
     },
     {
      "w": "there.",
-     "t": 11.233
+     "t": 14.9
     }
    ]
   },
@@ -160,28 +160,28 @@
    "id": "L5",
    "speaker": "Walter",
    "text": "You'll get in trouble, dear.",
-   "from": 12.187,
-   "to": 14.637,
+   "from": 16.32,
+   "to": 18.77,
    "words": [
     {
      "w": "You'll",
-     "t": 12.187
+     "t": 16.32
     },
     {
      "w": "get",
-     "t": 12.587
+     "t": 16.72
     },
     {
      "w": "in",
-     "t": 12.827
+     "t": 16.96
     },
     {
      "w": "trouble,",
-     "t": 13.127
+     "t": 17.26
     },
     {
      "w": "dear.",
-     "t": 13.767
+     "t": 17.9
     }
    ]
   },
@@ -189,16 +189,16 @@
    "id": "L6",
    "speaker": "Victor",
    "text": "Out. Now.",
-   "from": 14.827,
-   "to": 16.717,
+   "from": 19.56,
+   "to": 21.45,
    "words": [
     {
      "w": "Out.",
-     "t": 14.827
+     "t": 19.56
     },
     {
      "w": "Now.",
-     "t": 15.767
+     "t": 20.5
     }
    ]
   },
@@ -206,32 +206,40 @@
    "id": "L7",
    "speaker": "Walter",
    "text": "Thank you for the soup, Mia.",
-   "from": 17.287,
-   "to": 19.237,
+   "from": 23.22,
+   "to": 27.45,
    "words": [
     {
      "w": "Thank",
-     "t": 17.287
+     "t": 23.22
     },
     {
      "w": "you",
-     "t": 17.607
+     "t": 23.54
     },
     {
      "w": "for",
-     "t": 17.747
+     "t": 23.68
     },
     {
      "w": "the",
-     "t": 17.907
+     "t": 23.84
     },
     {
      "w": "soup,",
-     "t": 18.127
+     "t": 24.06
     },
     {
      "w": "Mia.",
-     "t": 18.527
+     "t": 24.46
+    },
+    {
+     "w": "He's",
+     "t": 26.36
+    },
+    {
+     "w": "here.",
+     "t": 26.7
     }
    ]
   },
@@ -239,24 +247,24 @@
    "id": "L8",
    "speaker": "Victor",
    "text": "He's here. Everyone, smile.",
-   "from": 20.827,
-   "to": 24.067,
+   "from": 26.36,
+   "to": 29.61,
    "words": [
     {
      "w": "He's",
-     "t": 20.827
+     "t": 26.36
     },
     {
      "w": "here.",
-     "t": 21.167
+     "t": 26.7
     },
     {
      "w": "Everyone,",
-     "t": 22.287
+     "t": 27.82
     },
     {
      "w": "smile.",
-     "t": 23.107
+     "t": 28.64
     }
    ]
   },
@@ -264,32 +272,32 @@
    "id": "L9",
    "speaker": "Walter",
    "text": "Table seven, please. I'm the critic.",
-   "from": 24.247,
-   "to": 27.477,
+   "from": 30.58,
+   "to": 33.81,
    "words": [
     {
      "w": "Table",
-     "t": 24.247
+     "t": 30.58
     },
     {
      "w": "seven,",
-     "t": 24.747
+     "t": 31.08
     },
     {
      "w": "please.",
-     "t": 25.267
+     "t": 31.6
     },
     {
      "w": "I'm",
-     "t": 26.267
+     "t": 32.6
     },
     {
      "w": "the",
-     "t": 26.487
+     "t": 32.82
     },
     {
      "w": "critic.",
-     "t": 26.647
+     "t": 32.98
     }
    ]
   },
@@ -297,24 +305,24 @@
    "id": "L10",
    "speaker": "Victor",
    "text": "You're the... critic? What\u2014",
-   "from": 27.927,
-   "to": 30.834,
+   "from": 34.86,
+   "to": 37.97,
    "words": [
     {
      "w": "You're",
-     "t": 27.927
+     "t": 34.86
     },
     {
      "w": "the",
-     "t": 28.247
+     "t": 35.18
     },
     {
      "w": "critic?",
-     "t": 29.147
+     "t": 36.08
     },
     {
      "w": "What",
-     "t": 30.347
+     "t": 37.28
     }
    ]
   }
@@ -323,13 +331,13 @@
   {
    "id": "shot01",
    "start": 0.0,
-   "end": 2.9,
+   "end": 4.0,
    "beats": {},
    "reads": [
     {
      "what": "Victor: Sir. One tea... for three hours?",
      "from": 0.06,
-     "to": 2.9
+     "to": 2.93
     }
    ],
    "transitionOut": {
@@ -340,14 +348,14 @@
   },
   {
    "id": "shot02",
-   "start": 2.9,
-   "end": 5.4,
+   "start": 4.0,
+   "end": 8.0,
    "beats": {},
    "reads": [
     {
      "what": "Walter: It's very good tea.",
-     "from": 2.9,
-     "to": 4.69
+     "from": 4.0,
+     "to": 5.79
     }
    ],
    "transitionOut": {
@@ -358,14 +366,14 @@
   },
   {
    "id": "shot03",
-   "start": 5.4,
-   "end": 8.933,
+   "start": 8.0,
+   "end": 12.0,
    "beats": {},
    "reads": [
     {
      "what": "Victor: A food critic comes at two. I need this table.",
-     "from": 5.56,
-     "to": 8.933
+     "from": 8.36,
+     "to": 11.83
     }
    ],
    "transitionOut": {
@@ -376,14 +384,14 @@
   },
   {
    "id": "shot04",
-   "start": 8.933,
-   "end": 11.9,
+   "start": 12.0,
+   "end": 15.7,
    "beats": {},
    "reads": [
     {
      "what": "Mia: On me. It's freezing out there.",
-     "from": 9.313,
-     "to": 11.823
+     "from": 12.98,
+     "to": 15.49
     }
    ],
    "transitionOut": {
@@ -394,14 +402,14 @@
   },
   {
    "id": "shot05",
-   "start": 11.9,
-   "end": 14.767,
+   "start": 15.7,
+   "end": 19.5,
    "beats": {},
    "reads": [
     {
      "what": "Walter: You'll get in trouble, dear.",
-     "from": 12.187,
-     "to": 14.637
+     "from": 16.32,
+     "to": 18.77
     }
    ],
    "transitionOut": {
@@ -412,14 +420,14 @@
   },
   {
    "id": "shot06",
-   "start": 14.767,
-   "end": 17.067,
+   "start": 19.5,
+   "end": 22.9,
    "beats": {},
    "reads": [
     {
      "what": "Victor: Out. Now.",
-     "from": 14.827,
-     "to": 16.717
+     "from": 19.56,
+     "to": 21.45
     }
    ],
    "transitionOut": {
@@ -430,32 +438,32 @@
   },
   {
    "id": "shot07",
-   "start": 17.067,
-   "end": 20.767,
+   "start": 22.9,
+   "end": 26.9,
    "beats": {},
    "reads": [
     {
      "what": "Walter: Thank you for the soup, Mia.",
-     "from": 17.287,
-     "to": 19.237
+     "from": 23.22,
+     "to": 27.45
     }
    ],
    "transitionOut": {
-    "type": "hard cut",
-    "dur": 0,
-    "why": "dialogue cut on the line, drama-short rhythm"
+    "type": "dissolve",
+    "dur": 0.6,
+    "why": "time skip: Walter leaves, the clock reaches 2:00"
    }
   },
   {
    "id": "shot08",
-   "start": 20.767,
-   "end": 24.067,
+   "start": 26.3,
+   "end": 30.3,
    "beats": {},
    "reads": [
     {
      "what": "Victor: He's here. Everyone, smile.",
-     "from": 20.827,
-     "to": 24.067
+     "from": 26.36,
+     "to": 29.61
     }
    ],
    "transitionOut": {
@@ -466,14 +474,14 @@
   },
   {
    "id": "shot09",
-   "start": 24.067,
-   "end": 27.667,
+   "start": 30.3,
+   "end": 34.3,
    "beats": {},
    "reads": [
     {
      "what": "Walter: Table seven, please. I'm the critic.",
-     "from": 24.247,
-     "to": 27.477
+     "from": 30.58,
+     "to": 33.81
     }
    ],
    "transitionOut": {
@@ -484,14 +492,14 @@
   },
   {
    "id": "shot10",
-   "start": 27.667,
-   "end": 30.834,
+   "start": 34.3,
+   "end": 38.3,
    "beats": {},
    "reads": [
     {
      "what": "Victor: You're the... critic? What\u2014",
-     "from": 27.927,
-     "to": 30.834
+     "from": 34.86,
+     "to": 37.97
     }
    ],
    "transitionOut": {
@@ -502,79 +510,78 @@
   }
  ],
  "cuts": [
-  2.9,
-  5.4,
-  8.933,
-  11.9,
-  14.767,
-  17.067,
-  20.767,
-  24.067,
-  27.667
+  4.0,
+  8.0,
+  12.0,
+  15.7,
+  19.5,
+  22.9,
+  30.3,
+  34.3
  ],
  "hero": {
-  "t": 26.067,
+  "t": 32.3,
   "what": "Walter: I'm the critic (the reveal)"
  },
  "silences": [],
  "captions": [
   {
    "from": 0.06,
-   "to": 2.9,
+   "to": 2.93,
    "text": "Sir. One tea... for three hours?",
    "src": "vo:L1"
   },
   {
-   "from": 2.9,
-   "to": 4.69,
+   "from": 4.0,
+   "to": 5.79,
    "text": "It's very good tea.",
    "src": "vo:L2"
   },
   {
-   "from": 5.56,
-   "to": 8.933,
+   "from": 8.36,
+   "to": 11.83,
    "text": "A food critic comes at two. I need this table.",
    "src": "vo:L3"
   },
   {
-   "from": 9.313,
-   "to": 11.823,
+   "from": 12.98,
+   "to": 15.49,
    "text": "On me. It's freezing out there.",
    "src": "vo:L4"
   },
   {
-   "from": 12.187,
-   "to": 14.637,
+   "from": 16.32,
+   "to": 18.77,
    "text": "You'll get in trouble, dear.",
    "src": "vo:L5"
   },
   {
-   "from": 14.827,
-   "to": 16.717,
+   "from": 19.56,
+   "to": 21.45,
    "text": "Out. Now.",
    "src": "vo:L6"
   },
   {
-   "from": 17.287,
-   "to": 19.237,
+   "from": 23.22,
+   "to": 27.45,
    "text": "Thank you for the soup, Mia.",
    "src": "vo:L7"
   },
   {
-   "from": 20.827,
-   "to": 24.067,
+   "from": 26.36,
+   "to": 29.61,
    "text": "He's here. Everyone, smile.",
    "src": "vo:L8"
   },
   {
-   "from": 24.247,
-   "to": 27.477,
+   "from": 30.58,
+   "to": 33.81,
    "text": "Table seven, please. I'm the critic.",
    "src": "vo:L9"
   },
   {
-   "from": 27.927,
-   "to": 30.834,
+   "from": 34.86,
+   "to": 37.97,
    "text": "You're the... critic? What\u2014",
    "src": "vo:L10"
   }
@@ -583,12 +590,12 @@
  "terms": [],
  "sfx": [
   {
-   "t": 19.417,
+   "t": 25.25,
    "name": "ts_door_bell",
    "beat": "shot07"
   },
   {
-   "t": 20.787,
+   "t": 26.32,
    "name": "ts_door_bell",
    "beat": "shot08"
   }

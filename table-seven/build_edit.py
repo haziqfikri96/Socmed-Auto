@@ -22,22 +22,25 @@ SR = 48000
 
 # shot: (in, out, speaker, line)
 EDIT = [
-    (0.00, 2.90, "Victor", "Sir. One tea... for three hours?"),
-    (0.00, 2.50, "Walter", "It's very good tea."),
-    (0.20, 3.75, "Victor", "A food critic comes at two. I need this table."),
-    (0.90, 3.85, "Mia", "On me. It's freezing out there."),
-    (0.55, 3.40, "Walter", "You'll get in trouble, dear."),
-    (0.00, 2.30, "Victor", "Out. Now."),
-    (0.10, 3.80, "Walter", "Thank you for the soup, Mia."),
-    (0.00, 3.30, "Victor", "He's here. Everyone, smile."),
-    (0.10, 3.70, "Walter", "Table seven, please. I'm the critic."),
-    (0.30, 3.45, "Victor", "You're the... critic? What—"),
+    (0.00, 4.00, "Victor", "Sir. One tea... for three hours?"),
+    (0.00, 4.00, "Walter", "It's very good tea."),
+    (0.00, 4.00, "Victor", "A food critic comes at two. I need this table."),
+    (0.30, 4.00, "Mia", "On me. It's freezing out there."),
+    (0.20, 4.00, "Walter", "You'll get in trouble, dear."),
+    (0.00, 3.40, "Victor", "Out. Now."),
+    (0.00, 4.00, "Walter", "Thank you for the soup, Mia."),
+    (0.00, 4.00, "Victor", "He's here. Everyone, smile."),
+    (0.00, 4.00, "Walter", "Table seven, please. I'm the critic."),
+    (0.00, 4.00, "Victor", "You're the... critic? What—"),
 ]
 FPS = 30
 # snap every trim to the 30 fps output grid so cuts land exactly on frames
 EDIT = [(round(a * FPS) / FPS, round(b * FPS) / FPS, *rest) for a, b, *rest in EDIT]
+XF = 0.6   # dissolve from shot 7 into shot 8 (time skip to 2:00); shot 8 starts XF earlier
 starts, t = [], 0.0
-for a, b, *_ in EDIT:
+for i, (a, b, *_) in enumerate(EDIT, 1):
+    if i == 8:
+        t -= XF
     starts.append(round(t, 3))
     t += b - a
 DUR = round(t, 3)
@@ -47,11 +50,16 @@ def ff(*args):
     subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
 
 
+
+
 def picture():
     parts = []
     for i, (a, b, *_) in enumerate(EDIT, 1):
         parts.append(f"[{i-1}:v]fps={FPS},trim=start_frame={round(a*FPS)}:end_frame={round(b*FPS)},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1[v{i}]")
-    chain = ";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(1, 11)) + "concat=n=10:v=1:a=0[out]"
+    d7 = EDIT[6][1] - EDIT[6][0]
+    chain = (";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(1, 8)) + "concat=n=7:v=1:a=0[pa];"
+             + "".join(f"[v{i}]" for i in range(8, 11)) + "concat=n=3:v=1:a=0[pb];"
+             + f"[pa][pb]xfade=transition=fade:duration={XF}:offset={round(starts[6] + d7 - XF, 3)}[out]")
     ins = []
     for i in range(1, 11):
         ins += ["-i", str(A / "clips" / f"raw{i:02d}.mp4")]
@@ -154,12 +162,13 @@ if __name__ == "__main__":
         caps.append({"from": frm, "to": to, "text": line, "src": f"vo:L{i}"})
         scenes.append({"id": f"shot{i:02d}", "start": starts[i - 1], "end": end, "beats": {},
                        "reads": [{"what": f"{who}: {line}", "from": frm, "to": to}],
-                       "transitionOut": {"type": "hard cut", "dur": 0, "why": "dialogue cut on the line, drama-short rhythm"}})
+                       "transitionOut": ({"type": "dissolve", "dur": XF, "why": "time skip: Walter leaves, the clock reaches 2:00"} if i == 7
+                                         else {"type": "hard cut", "dur": 0, "why": "dialogue cut on the line, drama-short rhythm"})})
     tl = {"meta": {"w": 1080, "h": 1920, "fps": 30, "dur": DUR, "clock": "voice", "register": "dramatic",
                    "loop": False, "grid": "none",
                    "hookWaiver": "Drama short: the hook is the first spoken line (the manager's insult) over a two-shot from frame 1; one-word dialogue captions, no title text, matching the reference format.",
                    "vo": {"status": "RENDERED", "file": "assets/mix.wav", "rateWps": None}},
-          "vo": vo, "scenes": scenes, "cuts": starts[1:],
+          "vo": vo, "scenes": scenes, "cuts": [s for k, s in enumerate(starts[1:], 2) if k != 8],
           "hero": {"t": starts[8] + 2.0, "what": "Walter: I'm the critic (the reveal)"},
           "silences": [], "captions": caps, "texts": [], "terms": [],
           "sfx": [{"t": round(starts[6] + 2.35, 3), "name": "ts_door_bell", "beat": "shot07"},
