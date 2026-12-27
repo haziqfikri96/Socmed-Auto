@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 text = " ".join(Path(sys.argv[1]).read_text().split())
@@ -27,8 +28,9 @@ body = json.dumps({
     "model_id": model,
     "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True, "speed": speed},
 })
+hdr = Path(tempfile.mkdtemp()) / "headers.txt"
 res = subprocess.run(
-    ["curl", "-sS", "-m", "180", "-X", "POST",
+    ["curl", "-sS", "-D", str(hdr), "-m", "180", "-X", "POST",
      f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
      "-H", f"xi-api-key: {key}", "-H", "Content-Type: application/json", "-d", body],
     capture_output=True, check=True,
@@ -64,3 +66,5 @@ if cur:
     words.append({"w": cur, "s": round(start, 3), "e": round(end, 3)})
 out_words.write_text(json.dumps(words) + "\n")
 print(len(words), "words,", words[-1]["e"], "s")
+cost = [l.split(":", 1)[1].strip() for l in hdr.read_text().splitlines() if l.lower().startswith("character-cost:")]
+print("credits", cost[-1] if cost else "unknown")

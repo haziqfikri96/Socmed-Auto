@@ -2,15 +2,15 @@
 # Assemble the crossover parody from manifest.json: shots -> beats -> captions + mix -> QC.
 #
 #   scripts/assemble.sh                        draft from real assets   -> renders/review.mp4
-#   scripts/assemble.sh --placeholder          draft, synthesising every missing shot and stem
+#   scripts/assemble.sh --placeholder          draft, filling in only the missing keyframes and stems
 #   scripts/assemble.sh --beat b05             one beat, silent, no captions -> renders/b05_*.mp4
 #   scripts/assemble.sh --final [--allow-todo] master quality           -> renders/crossover-parody-01.mp4
 #   options: --no-qc   skip the QC pass
 #
-# Shot source order: "hf" (HyperFrames project) > raw/<shot>.mp4 > keyframes/<shot>.png > placeholder.
+# Shot source order: "hf" (HyperFrames project) > keyframes/<shot>.png > placeholder. External clips are not used.
 # HyperFrames hook: set a shot's "hf" in manifest.json to {"project": "<folder at repo root>", "start": 0, "end": 3}.
 # Drafts render that span with tools/hf_render.sh; --final uses its master in videos/<project>.mp4.
-# Needs: bash 4.4+, ffmpeg with libass, python3 (numpy and pillow for QC), fonts named in captionStyles.
+# Needs: bash 4.4+, ffmpeg with libass, python3 (numpy and pillow for QC). Audio stems come from scripts/make_stems.py.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -76,10 +76,11 @@ if fr(end) != M["meta"]["frames"]: errors.append(f"timeline is {fr(end)} frames,
 if only and only not in [sc["id"] for sc in M["scenes"]]: errors.append(f"--beat {only}: no such scene")
 sx, sy, sw, sh = M["safeZone"]["box"]
 for sc in M["scenes"]:
-    for name in ("captionBoxes", "hookBoxes"):
-        for lang, (x, y, w, h) in sc.get(name, {}).items():
+    for name in ("captionBox", "hookBox"):
+        if name in sc:
+            x, y, w, h = sc[name]
             if x < sx or y < sy or x + w > sx + sw or y + h > sy + sh:
-                errors.append(f"{sc['id']} {name}.{lang} leaves the safe zone")
+                errors.append(f"{sc['id']} {name} leaves the safe zone")
 
 # ---- shots
 def steps(kind, t0, n, rising):
@@ -115,7 +116,7 @@ for si, sc in enumerate(scenes):
         idx += 1
         if only and sc["id"] != only: continue
         n = fr(s["end"]) - fr(s["start"]); secs = n / FPS
-        hf, raw, key = s.get("hf"), here / s["raw"], here / s["keyframe"]
+        hf, key = s.get("hf"), here / s["keyframe"]
         still = False
         if hf:
             kind, src, start = "hf", hf["project"], hf["start"]
@@ -123,14 +124,13 @@ for si, sc in enumerate(scenes):
                 errors.append(f"{s['id']}: hf.project must be a HyperFrames folder at the repo root, got '{src}'")
             if hf["end"] - hf["start"] < secs - 0.5 / FPS:
                 errors.append(f"{s['id']}: hf span is shorter than the {secs:.2f} s shot")
-        elif raw.is_file(): kind, src, start = "video", str(raw), s.get("rawIn", 0)
         elif key.is_file(): kind, src, start, still = "still", str(key), 0, True
         elif placeholder:
             c0, c1 = PALETTE[idx % len(PALETTE)].split(":")
             kind, start, still = "lavfi", 0, True
             src = f"gradients=s={W}x{H}:r={FPS}:d={secs + 1:.3f}:c0={c0}:c1={c1}:x0=0:y0=0:x1={W}:y1={H}:speed=0.01"
         else:
-            missing.append(f"{s['raw']} (or {s['keyframe']})"); continue
+            missing.append(s["keyframe"]); continue
         vf = [f"fps={FPS}"]
         if kind == "lavfi":
             vf += ["drawgrid=w=180:h=180:t=3:c=white@0.25",
@@ -139,7 +139,7 @@ for si, sc in enumerate(scenes):
                    f"drawtext=font='Liberation Sans':text='placeholder shot':x=510-tw/2:y=890:fontsize=44:fontcolor=white"]
         else:
             vf += [f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}"]
-        if still:  # real footage and HyperFrames shots carry their own camera move
+        if still:  # HyperFrames shots carry their own camera move
             z0, z1 = s["camera"]["stillPush"]
             vf += [f"scale={2 * W}:{2 * H}",
                    f"zoompan=z='{z0}+({z1 - z0:.4f})*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS}"]
@@ -155,41 +155,36 @@ for si, sc in enumerate(scenes):
     if next_tr and next_tr["type"] not in ("cut", "whip_blur", "focus_blur"):
         errors.append(f"{sc['id']}: unknown transition '{next_tr['type']}'")
 
-# ---- captions: one .ass to burn, plus one per language for the safe-zone check
+# ---- captions: one .ass to burn, plus a text-only one for the safe-zone check
 def tc(t):
     cs = round(t * 100); return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 def color(c): return f"&H00{c[5:7]}{c[3:5]}{c[1:3]}".upper()
-st = M["captionStyles"]
+v = M["captionStyle"]
 boxes = {sc["id"]: sc for sc in scenes}
 head = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding"]
-for lang, v in st.items():
-    head.append(f"Style: {lang},{v['font']},{v['px']},{color(v['color'])},{color(v['color'])},{color(v['outline'])},&H00000000,-1,0,0,0,100,100,0,0,1,{v['outlinePx']},0,5,0,0,0,1")
+head.append(f"Style: en,{v['font']},{v['px']},{color(v['color'])},{color(v['color'])},{color(v['outline'])},&H00000000,-1,0,0,0,100,100,0,0,1,{v['outlinePx']},0,5,0,0,0,1")
 head += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-lines, windows, cards = {l: [] for l in st}, [], []
+lines, windows, cards = [], [], []
 PAD = 24  # wrap inside the box, so the outline never touches its edge
-for t in M["texts"]:  # one card behind the hook, covering both languages
-    b = list(boxes[t["scene"]]["hookBoxes"].values()); card = M["hookCard"]; r = card["radius"]
-    x0, y0 = min(v[0] for v in b), min(v[1] for v in b); cw = max(v[0] + v[2] for v in b) - x0; ch = max(v[1] + v[3] for v in b) - y0
+for t in M["texts"]:  # a card behind the hook
+    x0, y0, cw, ch = boxes[t["scene"]]["hookBox"]; card = M["hookCard"]; r = card["radius"]
     path = (f"m {r} 0 l {cw - r} 0 b {cw} 0 {cw} 0 {cw} {r} l {cw} {ch - r} b {cw} {ch} {cw} {ch} {cw - r} {ch} "
             f"l {r} {ch} b 0 {ch} 0 {ch} 0 {ch - r} l 0 {r} b 0 0 0 0 {r} 0")
     cards.append(f"Dialogue: 0,{tc(t['from'])},{tc(t['to'])},en,,0,0,0,,{{\\an7\\pos({x0},{y0})\\bord0\\1c{color(card['color'])}"
                  f"\\1a&H{round(255 * (1 - card['opacity'])):02X}&\\p1}}{path}")
-for c, kind in [(c, "captionBoxes") for c in M["captions"]] + [(t, "hookBoxes") for t in M["texts"]]:
-    for lang, v in st.items():
-        text = c["text"] if lang == "en" else c["i18n"][lang]
-        x, y, w, h = boxes[c["scene"]][kind][lang]
-        size = v["hookPx"] if kind == "hookBoxes" else v["px"]
-        text = text.replace("\\", "/").replace("{", "(").replace("}", ")").replace("\n", "\\N")
-        lines[lang].append(f"Dialogue: 1,{tc(c['from'])},{tc(c['to'])},{lang},,{x + PAD},{W - x - w + PAD},0,,"
-                           f"{{\\an5\\pos({x + w / 2:g},{y + h / 2:g})\\fs{size}}}{text}")
-        windows.append({"id": c["id"], "lang": lang, "from": c["from"], "to": c["to"], "box": [x, y, w, h]})
+for c, kind in [(c, "captionBox") for c in M["captions"]] + [(t, "hookBox") for t in M["texts"]]:
+    x, y, w, h = boxes[c["scene"]][kind]
+    size = v["hookPx"] if kind == "hookBox" else v["px"]
+    text = c["text"].replace("\\", "/").replace("{", "(").replace("}", ")").replace("\n", "\\N")
+    lines.append(f"Dialogue: 1,{tc(c['from'])},{tc(c['to'])},en,,{x + PAD},{W - x - w + PAD},0,,"
+                 f"{{\\an5\\pos({x + w / 2:g},{y + h / 2:g})\\fs{size}}}{text}")
+    windows.append({"id": c["id"], "from": c["from"], "to": c["to"], "box": [x, y, w, h]})
 write = lambda name, ls: (work / name).write_text("\n".join(head + ls) + "\n", encoding="utf-8")
-write("captions.ass", cards + [l for ls in lines.values() for l in ls])
-for lang, ls in lines.items(): write(f"check.{lang}.ass", ls)
+write("captions.ass", cards + lines)
+write("check.ass", lines)
 (work / "windows.json").write_text(json.dumps(windows))
-(work / "fonts.txt").write_text("".join(f"{v['font']}\t{v.get('aptPackage', 'fonts-liberation')}\n" for v in st.values()))
 
 # ---- audio: one input per stem and cue, bussed, ducked, gated in the planned silences
 SR = M["audio"]["sampleRate"]
@@ -217,9 +212,8 @@ if not only:
             elif placeholder: add(synth(x["bus"], sc), True, x["at"], x["gainDb"], to)
             else: missing.append(x["file"])
     mu = M["music"]
-    if (here / mu["file"]).is_file(): add(str(here / mu["file"]), False, 0, mu["gainDb"], "music", True)
-    elif placeholder: add(str(root / mu["placeholderSrc"]), False, 0, mu["gainDb"], "music", True)
-    else: missing.append(mu["file"])
+    if (root / mu["src"]).is_file(): add(str(root / mu["src"]), False, 0, mu["gainDb"], "music", True)
+    else: missing.append(mu["src"])
     beat_t = {f"{sc['id']}.{k}": t for sc in scenes for k, t in sc["beats"].items()}
     for c in M["sfx"]:
         p = root / c["src"]
@@ -251,12 +245,6 @@ PY
 # shellcheck disable=SC1091
 source "$WORK/config.sh"
 
-if command -v fc-match >/dev/null; then
-  while IFS=$'\t' read -r font pkg; do
-    [[ "$(fc-match -f '%{family}' "$font")" == *"$font"* ]] || die "caption font '$font' is not installed (Debian/Ubuntu: apt-get install $pkg)"
-  done < "$WORK/fonts.txt"
-fi
-
 if [[ $MODE == final ]]; then VENC=(-c:v libx264 -preset slow -crf 16); IENC=(-c:v libx264 -preset fast -crf 10)
 else VENC=(-c:v libx264 -preset veryfast -crf 22); IENC=(-c:v libx264 -preset ultrafast -crf 14); fi
 
@@ -287,7 +275,6 @@ while IFS=$'\t' read -r scene id kind start stop frames src vf <&3; do
     hf) clip="$(hf_clip "$src" "$start" "$stop")"; IFS=$'\t' read -r src start <<<"$clip"
         [[ -f $src ]] || die "HyperFrames did not produce $src"
         in=(-ss "$start" -i "$src") ;;
-    video) in=(-ss "$start" -i "$src") ;;
     still) in=(-loop 1 -framerate "$FPS" -i "$src") ;;
     lavfi) in=(-f lavfi -i "$src") ;;
   esac
@@ -303,20 +290,23 @@ while IFS=$'\t' read -r scene render <&3; do
 done 3< "$WORK/beats.tsv"
 if [[ -n $BEAT ]]; then echo "wrote $wrote"; exit 0; fi
 
-# ---------------------------------------------------------------- audio: mix, then two-pass loudnorm
+# ---------------------------------------------------------------- audio: mix, then two-pass loudness
 echo "audio mix"
 mapfile -d '' -t MIX_ARGS < "$WORK/mix.args"
 ff "${MIX_ARGS[@]}" "$WORK/premix.wav"
-LN="loudnorm=I=$LUFS:TP=$TP:LRA=$LRA"
-ffmpeg -hide_banner -nostdin -i "$WORK/premix.wav" -af "$LN:print_format=json" -f null - 2> "$WORK/loudnorm.log"
-MEASURED="$(python3 - "$WORK/loudnorm.log" <<'PY'
-import json, sys
-s = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-j = json.loads(s[s.rindex("{"):s.rindex("}") + 1])
-print(f"measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
-PY
-)"
-ff -i "$WORK/premix.wav" -af "$LN:$MEASURED:linear=true" -ar "$SR" -c:a pcm_s16le "$HERE/$MIX"
+loudness() { # file -> integrated LUFS
+  ffmpeg -hide_banner -nostdin -i "$1" -af "loudnorm=I=$LUFS:TP=$TP:LRA=$LRA:print_format=json" -f null - 2>&1 | sed -n 's/.*"input_i" : "\(.*\)".*/\1/p'
+}
+# Gain to target into an oversampled limiter, then one correction for what the limiter took off. The ceiling sits
+# 1 dB under the true-peak target because AAC encoding overshoots on sharp transients (the peanut crunch).
+calc() { python3 -c "print(round($1, 2))"; }
+CEIL="$(calc "$TP - 1")"
+GAIN="$(calc "$LUFS - ($(loudness "$WORK/premix.wav"))")"
+for pass in 1 2; do
+  ff -i "$WORK/premix.wav" -af "volume=${GAIN}dB,aresample=192000,alimiter=limit=${CEIL}dB:level=0:attack=1:release=60,aresample=$SR" -ar "$SR" -c:a pcm_s16le "$HERE/$MIX"
+  if [[ $pass == 1 ]]; then GAIN="$(calc "$GAIN + $LUFS - ($(loudness "$HERE/$MIX"))")"; fi
+done
+echo "mix: $(loudness "$HERE/$MIX") LUFS"
 
 # ---------------------------------------------------------------- burn captions, mux
 echo "captions + mux"
@@ -339,24 +329,21 @@ look_pid=""
 if [[ -f $LOOK ]]; then
   python3 "$LOOK" "$HERE/$OUT" --out "$HERE/qc/look" --expect "$DUR" --expect-audio --strict > "$WORK/look.log" 2>&1 & look_pid=$!
 fi
-for ass in "$WORK"/check.*.ass; do
-  ( cd "$WORK" && ffmpeg -hide_banner -nostdin -f lavfi -i "color=black:s=${W}x${H}:r=5:d=$DUR" -vf "ass=$(basename "$ass"),bbox=min_val=40" -f null - 2> "${ass%.ass}.log" )
-done
+( cd "$WORK" && ffmpeg -hide_banner -nostdin -f lavfi -i "color=black:s=${W}x${H}:r=5:d=$DUR" -vf "ass=check.ass,bbox=min_val=40" -f null - 2> check.log )
 python3 - "$WORK" "$HERE/qc/captions.json" <<'PY' || fail=1
 import json, re, sys
 from pathlib import Path
 work = Path(sys.argv[1]); out = []; bad = 0
 wins = json.loads((work / "windows.json").read_text())
-logs = {l: [(float(m[1]), *map(int, m.groups()[1:])) for m in re.finditer(
-        r"pts_time:([\d.]+) x1:(\d+) x2:(\d+) y1:(\d+) y2:(\d+)", (work / f"check.{l}.log").read_text(errors="replace"))]
-        for l in {w["lang"] for w in wins}}
+log = [(float(m[1]), *map(int, m.groups()[1:])) for m in re.finditer(
+        r"pts_time:([\d.]+) x1:(\d+) x2:(\d+) y1:(\d+) y2:(\d+)", (work / "check.log").read_text(errors="replace"))]
 for w in wins:
-    hits = [h for h in logs[w["lang"]] if w["from"] + 0.05 < h[0] < w["to"] - 0.05]
+    hits = [h for h in log if w["from"] + 0.05 < h[0] < w["to"] - 0.05]
     x, y, bw, bh = w["box"]
     ink = [min(h[1] for h in hits), min(h[3] for h in hits), max(h[2] for h in hits), max(h[4] for h in hits)] if hits else None
     ok = bool(ink) and ink[0] >= x and ink[1] >= y and ink[2] < x + bw and ink[3] < y + bh
     bad += not ok; out.append({**w, "ink_x1y1x2y2": ink, "ok": ok})
-    if not ok: print(f"FAIL caption {w['id']}.{w['lang']}: ink {ink} outside box {w['box']}")
+    if not ok: print(f"FAIL caption {w['id']}: ink {ink} outside box {w['box']}")
 Path(sys.argv[2]).write_text(json.dumps(out, indent=1))
 print(f"{'FAIL' if bad else 'PASS'} captions: {len(out) - bad}/{len(out)} inside their boxes")
 sys.exit(bool(bad))

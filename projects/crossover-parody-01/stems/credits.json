@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "voice",
+  "file": "c01_4ad17c4637.wav",
+  "credits": 17,
+  "estimate": 43
+ },
+ {
+  "kind": "voice",
+  "file": "c02_8fdc9c7f7c.wav",
+  "credits": 8,
+  "estimate": 21
+ },
+ {
+  "kind": "voice",
+  "file": "c03_ce1eff77d9.wav",
+  "credits": 8,
+  "estimate": 21
+ },
+ {
+  "kind": "voice",
+  "file": "c04_38afac5522.wav",
+  "credits": 9,
+  "estimate": 22
+ },
+ {
+  "kind": "voice",
+  "file": "c05_0e9802d814.wav",
+  "credits": 10,
+  "estimate": 24
+ },
+ {
+  "kind": "voice",
+  "file": "c06_9ae03ae31a.wav",
+  "credits": 9,
+  "estimate": 23
+ },
+ {
+  "kind": "voice",
+  "file": "c07_d6e7e0f784.wav",
+  "credits": 23,
+  "estimate": 58
+ },
+ {
+  "kind": "voice",
+  "file": "c08_8fd2629e87.wav",
+  "credits": 12,
+  "estimate": 31
+ },
+ {
+  "kind": "voice",
+  "file": "c09_b67f1e866a.wav",
+  "credits": 11,
+  "estimate": 28
+ },
+ {
+  "kind": "voice",
+  "file": "c10_dc1560ae3f.wav",
+  "credits": 2,
+  "estimate": 5
+ },
+ {
+  "kind": "voice",
+  "file": "c11_d34913c4d2.wav",
+  "credits": 9,
+  "estimate": 22
+ },
+ {
+  "kind": "voice",
+  "file": "c12_dcaca900a9.wav",
+  "credits": 8,
+  "estimate": 21
+ },
+ {
+  "kind": "voice",
+  "file": "c13_3739dfdf1d.wav",
+  "credits": 9,
+  "estimate": 23
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b01_street_ambience.wav",
+  "credits": 50,
+  "estimate": 200
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b01_peanut_bonk.wav",
+  "credits": 5,
+  "estimate": 20
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b02_tension_ambience.wav",
+  "credits": 50,
+  "estimate": 200
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b03_cloak_flap.wav",
+  "credits": 12,
+  "estimate": 48
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b04_wind.wav",
+  "credits": 50,
+  "estimate": 200
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b05_sub_hit.wav",
+  "credits": 15,
+  "estimate": 60
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b05_debris.wav",
+  "credits": 15,
+  "estimate": 60
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b06_dust_ambience.wav",
+  "credits": 50,
+  "estimate": 200
+ },
+ {
+  "kind": "sfx",
+  "file": "stems/b06_peanut_crunch.wav",
+  "credits": 8,
+  "estimate": 32
+ }
+]
