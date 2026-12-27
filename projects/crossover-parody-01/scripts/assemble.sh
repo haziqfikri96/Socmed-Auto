@@ -52,7 +52,7 @@ W, H, FPS, DUR = (M["meta"][k] for k in ("w", "h", "fps", "dur"))
 errors, missing = [], []
 fr = lambda t: round(t * FPS)
 
-todo = [t["id"] for t in M.get("todoApproval", [])]
+todo = [t["id"] for t in M.get("todoApproval", []) if t.get("status") != "APPROVED"]
 todo += [c["id"] for c in M["captions"] + M["texts"] if c.get("status") == "TODO_APPROVAL"]
 if todo and mode == "final" and not allow_todo:
     sys.exit(f"ERROR: {len(todo)} items are still TODO_APPROVAL ({', '.join(todo)}).\n"

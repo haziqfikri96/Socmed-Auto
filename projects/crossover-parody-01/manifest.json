@@ -8,31 +8,38 @@
  "todoApproval": [
   {
    "id": "rights",
-   "assumption": "ANYA is taken to mean the peanut-loving character from Spy x Family. The parody uses an original drawing and a stock voice, with no footage, music, logos or imitated voice from the show."
+   "assumption": "ANYA is taken to mean the peanut-loving character from Spy x Family. The parody uses an original drawing and a stock voice, with no footage, music, logos or imitated voice from the show.",
+   "status": "APPROVED"
   },
   {
    "id": "voices",
-   "assumption": "Draft casting from ElevenLabs stock voices: Jessica for ANYA, Harry for RANDOM_GUY."
+   "assumption": "Draft casting from ElevenLabs stock voices: Jessica for ANYA, Harry for RANDOM_GUY.",
+   "status": "APPROVED"
   },
   {
    "id": "dialogue",
-   "assumption": "All lines and the hook are draft copy, voiced once each. Listen before approving."
+   "assumption": "All lines and the hook are draft copy, voiced once each. Listen before approving.",
+   "status": "APPROVED"
   },
   {
    "id": "keyframes",
-   "assumption": "No keyframe art exists yet, and who makes it is undecided."
+   "assumption": "No keyframe art exists yet, and who makes it is undecided.",
+   "status": "TODO_APPROVAL"
   },
   {
    "id": "format_exception",
-   "assumption": "CLAUDE.md says videos are fun facts hosted by characters/puppet/. This parody is treated as an exception."
+   "assumption": "CLAUDE.md says videos are fun facts hosted by characters/puppet/. This parody is treated as an exception.",
+   "status": "APPROVED"
   },
   {
    "id": "safe_zone",
-   "assumption": "x 80-940, y 220-1600 is the strictest box used in this repo, not a TikTok-published figure."
+   "assumption": "x 80-940, y 220-1600 is the strictest box used in this repo, not a TikTok-published figure.",
+   "status": "APPROVED"
   },
   {
    "id": "music",
-   "assumption": "No track is chosen. The repo's science_pulse loop stands in."
+   "assumption": "No track is chosen. The repo's science_pulse loop stands in.",
+   "status": "APPROVED"
   }
  ],
  "meta": {
@@ -78,23 +85,23 @@
   {
    "id": "ANYA",
    "role": "deadpan snacker",
-   "design": "TODO_APPROVAL",
+   "design": "APPROVED_PLACEHOLDER",
    "voice": {
     "name": "Jessica",
     "id": "cgSgspJ2msm6clMCkdW9",
     "speed": 1.0,
-    "status": "TODO_APPROVAL"
+    "status": "APPROVED"
    }
   },
   {
    "id": "RANDOM_GUY",
    "role": "grand, floating, easily offended",
-   "design": "TODO_APPROVAL",
+   "design": "APPROVED_PLACEHOLDER",
    "voice": {
     "name": "Harry",
     "id": "SOYHLrjzK2X1ezoPC6cr",
     "speed": 1.0,
-    "status": "TODO_APPROVAL"
+    "status": "APPROVED"
    }
   }
  ],
