@@ -4,11 +4,11 @@
  "status": "TODO_APPROVAL",
  "schema": "video-director timeline.json plus project fields; validate with .claude/skills/video-director/scripts/check_timeline.py",
  "language": "en",
- "visualPolicy": "No external clips: every shot comes from keyframes/ or a HyperFrames project.",
+ "visualPolicy": "No external clips: every shot is drawn in the HyperFrames project crossover-scenes/. A keyframes/<shot>.png is used only if a shot's hf is null.",
  "todoApproval": [
   {
    "id": "rights",
-   "assumption": "ANYA is taken to mean the peanut-loving character from Spy x Family. The parody uses an original drawing and a stock voice, with no footage, music, logos or imitated voice from the show.",
+   "assumption": "ANYA is a cast label only: the drawn girl is an original design, not the Spy x Family character. Stock voice; no footage, music, logos or imitated voice from any show.",
    "status": "APPROVED"
   },
   {
@@ -23,7 +23,7 @@
   },
   {
    "id": "keyframes",
-   "assumption": "No keyframe art exists yet, and who makes it is undecided.",
+   "assumption": "All 17 shots are now drawn in crossover-scenes/ with original characters. Approve the look before --final.",
    "status": "TODO_APPROVAL"
   },
   {
@@ -85,24 +85,26 @@
   {
    "id": "ANYA",
    "role": "deadpan snacker",
-   "design": "APPROVED_PLACEHOLDER",
+   "design": "ORIGINAL",
    "voice": {
     "name": "Jessica",
     "id": "cgSgspJ2msm6clMCkdW9",
     "speed": 1.0,
     "status": "APPROVED"
-   }
+   },
+   "look": "navy bob, red hair clip, mustard hoodie, bag of peanuts"
   },
   {
    "id": "RANDOM_GUY",
    "role": "grand, floating, easily offended",
-   "design": "APPROVED_PLACEHOLDER",
+   "design": "ORIGINAL",
    "voice": {
     "name": "Harry",
     "id": "SOYHLrjzK2X1ezoPC6cr",
     "speed": 1.0,
     "status": "APPROVED"
-   }
+   },
+   "look": "messy dark hair, white shirt and tie, plum cloak lined in crimson"
   }
  ],
  "scenes": [
@@ -118,7 +120,7 @@
     "toss": 5.2,
     "bonk": 7.0
    },
-   "cameraNotes": "Wide, medium, then profile close-up. Locked off on the bonk so the stillness is the joke.",
+   "cameraNotes": "Wide, medium, then close-up. Locked off on the bonk so the stillness is the joke.",
    "shakeNotes": "None until the bonk, then one tiny 8 px knock.",
    "captionBox": [80, 1400, 860, 180],
    "shots": [
@@ -126,7 +128,7 @@
      "id": "b01_s01",
      "start": 0.0,
      "end": 3.6,
-     "action": "ANYA strolls down an empty shopping street, tossing peanuts into her mouth. RANDOM_GUY stands in her way.",
+     "action": "ANYA strolls up a sunset shopping street, tossing peanuts into her mouth. RANDOM_GUY stands in her way, seen from behind.",
      "camera": {
       "angle": "low, wide 24mm",
       "move": "slow push in",
@@ -135,7 +137,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b01_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 0.0,
+      "end": 3.6
+     }
     },
     {
      "id": "b01_s02",
@@ -150,7 +156,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b01_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 3.6,
+      "end": 6.8
+     }
     },
     {
      "id": "b01_s03",
@@ -158,7 +168,7 @@
      "end": 10.0,
      "action": "The peanut bounces off RANDOM_GUY's forehead. Nobody moves.",
      "camera": {
-      "angle": "profile close-up 85mm",
+      "angle": "front three-quarter close-up 85mm",
       "move": "locked off",
       "stillPush": [1.0, 1.05]
      },
@@ -171,7 +181,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b01_s03.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 6.8,
+      "end": 10.0
+     }
     }
    ],
    "stems": [
@@ -231,7 +245,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b02_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 10.0,
+      "end": 13.4
+     }
     },
     {
      "id": "b02_s02",
@@ -252,7 +270,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b02_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 13.4,
+      "end": 16.0
+     }
     },
     {
      "id": "b02_s03",
@@ -273,7 +295,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b02_s03.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 16.0,
+      "end": 18.6
+     }
     }
    ],
    "stems": [
@@ -326,7 +352,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b03_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 18.6,
+      "end": 21.2
+     }
     },
     {
      "id": "b03_s02",
@@ -347,7 +377,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b03_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 21.2,
+      "end": 26.0
+     }
     }
    ],
    "stems": [
@@ -401,7 +435,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b04_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 26.0,
+      "end": 31.2
+     }
     },
     {
      "id": "b04_s02",
@@ -409,7 +447,7 @@
      "end": 35.6,
      "action": "Profile against a huge moon, cloak streaming.",
      "camera": {
-      "angle": "profile, long lens 100mm",
+      "angle": "full body against the moon, 100mm",
       "move": "slow orbit left",
       "stillPush": [1.0, 1.05]
      },
@@ -422,7 +460,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b04_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 31.2,
+      "end": 35.6
+     }
     },
     {
      "id": "b04_s03",
@@ -443,7 +485,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b04_s03.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 35.6,
+      "end": 39.6
+     }
     }
    ],
    "stems": [
@@ -490,14 +536,18 @@
      "end": 42.0,
      "action": "He points down. Everything holds still and the sound drops out.",
      "camera": {
-      "angle": "high angle, medium 35mm",
+      "angle": "low angle, full figure 50mm",
       "move": "locked off",
       "stillPush": [1.0, 1.05]
      },
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b05_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 39.6,
+      "end": 42.0
+     }
     },
     {
      "id": "b05_s02",
@@ -521,7 +571,11 @@
       "color": "white"
      },
      "keyframe": "keyframes/b05_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 42.0,
+      "end": 45.2
+     }
     },
     {
      "id": "b05_s03",
@@ -542,7 +596,11 @@
      },
      "flash": null,
      "keyframe": "keyframes/b05_s03.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 45.2,
+      "end": 49.2
+     }
     }
    ],
    "stems": [
@@ -602,7 +660,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b06_s01.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 49.2,
+      "end": 52.8
+     }
     },
     {
      "id": "b06_s02",
@@ -617,7 +679,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b06_s02.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 52.8,
+      "end": 56.0
+     }
     },
     {
      "id": "b06_s03",
@@ -632,7 +698,11 @@
      "shake": null,
      "flash": null,
      "keyframe": "keyframes/b06_s03.png",
-     "hf": null
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 56.0,
+      "end": 59.4
+     }
     }
    ],
    "stems": [

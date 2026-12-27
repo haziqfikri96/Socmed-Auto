@@ -128,4 +128,7 @@ if all(take(c).exists() for c in lines):
     s = json.dumps(M, ensure_ascii=False, indent=1)
     s = re.sub(r"\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", s)
     MAN.write_text(s + "\n", encoding="utf-8")
+    who = {c["id"]: c["speaker"] for c in lines}      # the drawn scenes read the same word timings for lip movement
+    vo = [{"who": who[v["id"]], "from": v["from"], "to": v["to"], "w": [w["t"] for w in v["words"]]} for v in M["vo"]]
+    (ROOT / "crossover-scenes/vo.js").write_text("// real word timings, written by projects/crossover-parody-01/scripts/make_stems.py\nconst VO = " + json.dumps(vo) + ";\n")
 print(f"credits this run: {spent}; ledger total: {sum(x['credits'] or 0 for x in ledger)}")

@@ -9,7 +9,8 @@
 #
 # Shot source order: "hf" (HyperFrames project) > keyframes/<shot>.png > placeholder. External clips are not used.
 # HyperFrames hook: set a shot's "hf" in manifest.json to {"project": "<folder at repo root>", "start": 0, "end": 3}.
-# Drafts render that span with tools/hf_render.sh; --final uses its master in videos/<project>.mp4.
+# start/end are seconds inside that project. It is rendered once with tools/hf_render.sh, again only after a change:
+# drafts use <project>/review.mp4, --final uses videos/<project>.mp4.
 # Needs: bash 4.4+, ffmpeg with libass, python3 (numpy and pillow for QC). Audio stems come from scripts/make_stems.py.
 set -euo pipefail
 
@@ -29,7 +30,7 @@ while [[ $# -gt 0 ]]; do
     --allow-todo) ALLOW_TODO=1 ;;
     --no-qc) QC=0 ;;
     --beat) BEAT="${2:?--beat needs a scene id such as b05}"; shift ;;
-    -h|--help) sed -n '2,15p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) die "unknown option $1 (see --help)" ;;
   esac
   shift
@@ -131,7 +132,7 @@ for si, sc in enumerate(scenes):
             src = f"gradients=s={W}x{H}:r={FPS}:d={secs + 1:.3f}:c0={c0}:c1={c1}:x0=0:y0=0:x1={W}:y1={H}:speed=0.01"
         else:
             missing.append(s["keyframe"]); continue
-        vf = [f"fps={FPS}"]
+        vf = ["setpts=PTS-STARTPTS", f"fps={FPS}"]
         if kind == "lavfi":
             vf += ["drawgrid=w=180:h=180:t=3:c=white@0.25",
                    f"drawbox=x=200:y=700:w=620:h=300:c=0x0F0F0F@0.75:t=fill",
@@ -151,7 +152,7 @@ for si, sc in enumerate(scenes):
             m = max(1, fr(next_tr["dur"] / 2)); vf += steps(next_tr["type"], (n - m) / FPS, m, True)
         if s.get("flash"): vf.append(f"fade=t=in:st=0:d={s['flash']['dur']}:color={s['flash']['color']}")
         vf += ["tpad=stop_mode=clone:stop_duration=60", "format=yuv420p"]
-        rows.append("\t".join([sc["id"], s["id"], kind, str(start), str(hf["end"] if hf else 0), str(n), src, ",".join(vf)]))
+        rows.append("\t".join([sc["id"], s["id"], kind, str(start), str(n), src, ",".join(vf)]))
     if next_tr and next_tr["type"] not in ("cut", "whip_blur", "focus_blur"):
         errors.append(f"{sc['id']}: unknown transition '{next_tr['type']}'")
 
@@ -249,17 +250,13 @@ if [[ $MODE == final ]]; then VENC=(-c:v libx264 -preset slow -crf 16); IENC=(-c
 else VENC=(-c:v libx264 -preset veryfast -crf 22); IENC=(-c:v libx264 -preset ultrafast -crf 14); fi
 
 # ---------------------------------------------------------------- HyperFrames hook
-hf_clip() { # project start end -> prints the rendered file and the in-point inside it
-  local p="$1" a="$2" b="$3" out
-  if [[ $MODE == final ]]; then
-    out="$ROOT/videos/$p.mp4"; mkdir -p "$ROOT/videos"
-    if [[ ! -f $out || -n "$(find "$ROOT/$p" -type f ! -name '*.mp4' -newer "$out" -print -quit)" ]]; then "$ROOT/tools/hf_render.sh" "$p" --final >&2; fi
-    printf '%s\t%s\n' "$out" "$a"
-  else
-    out="$ROOT/$p/review-$a-$b.mp4"
-    if [[ ! -f $out || -n "$(find "$ROOT/$p" -type f ! -name '*.mp4' -newer "$out" -print -quit)" ]]; then "$ROOT/tools/hf_render.sh" "$p" "$a" "$b" >&2; fi
-    printf '%s\t0\n' "$out"
+hf_film() { # project -> renders the whole composition if it changed since the last render, prints the file
+  local p="$1" out flag=()
+  if [[ $MODE == final ]]; then out="$ROOT/videos/$p.mp4"; flag=(--final); mkdir -p "$ROOT/videos"; else out="$ROOT/$p/review.mp4"; fi
+  if [[ ! -f $out || -n "$(find "$ROOT/$p" -type f ! -name '*.mp4' ! -path '*/snapshots/*' ! -path '*/.hyperframes/*' -newer "$out" -print -quit)" ]]; then
+    echo "rendering HyperFrames project $p ($MODE)" >&2; "$ROOT/tools/hf_render.sh" "$p" "${flag[@]}" >&2
   fi
+  printf '%s\n' "$out"
 }
 
 # ---------------------------------------------------------------- shots -> beats (cuts, shake, flash, blur)
@@ -270,10 +267,10 @@ render_shot() { # id frames vf input-args...
   got="$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$WORK/$id.mp4")"
   [[ "${got%%,*}" == "$frames" ]] || die "$id has $got frames, expected $frames"
 }
-while IFS=$'\t' read -r scene id kind start stop frames src vf <&3; do
+while IFS=$'\t' read -r scene id kind start frames src vf <&3; do
   case "$kind" in
-    hf) clip="$(hf_clip "$src" "$start" "$stop")"; IFS=$'\t' read -r src start <<<"$clip"
-        [[ -f $src ]] || die "HyperFrames did not produce $src"
+    hf) src="$(hf_film "$src")"; [[ -f $src ]] || die "HyperFrames did not produce $src"
+        start="$(python3 -c "print(max(0, $start - 0.5 / $FPS))")"   # half a frame early, so rounding never skips the first frame
         in=(-ss "$start" -i "$src") ;;
     still) in=(-loop 1 -framerate "$FPS" -i "$src") ;;
     lavfi) in=(-f lavfi -i "$src") ;;
