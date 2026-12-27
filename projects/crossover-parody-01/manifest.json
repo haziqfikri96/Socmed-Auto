@@ -1,0 +1,1373 @@
+{
+ "project": "crossover-parody-01",
+ "title": "Crossover Parody 01",
+ "status": "TODO_APPROVAL",
+ "schema": "video-director timeline.json plus project fields; validate with .claude/skills/video-director/scripts/check_timeline.py",
+ "language": "en",
+ "visualPolicy": "No external clips: every shot is drawn in the HyperFrames project crossover-scenes/. A keyframes/<shot>.png is used only if a shot's hf is null.",
+ "todoApproval": [
+  {
+   "id": "rights",
+   "assumption": "ANYA is a cast label only: the drawn girl is an original design, not the Spy x Family character. Stock voice; no footage, music, logos or imitated voice from any show.",
+   "status": "APPROVED"
+  },
+  {
+   "id": "voices",
+   "assumption": "Draft casting from ElevenLabs stock voices: Jessica for ANYA, Harry for RANDOM_GUY.",
+   "status": "APPROVED"
+  },
+  {
+   "id": "dialogue",
+   "assumption": "All lines and the hook are draft copy, voiced once each. Listen before approving.",
+   "status": "APPROVED"
+  },
+  {
+   "id": "keyframes",
+   "assumption": "All 17 shots are now drawn in crossover-scenes/ with original characters. Approve the look before --final.",
+   "status": "TODO_APPROVAL"
+  },
+  {
+   "id": "format_exception",
+   "assumption": "CLAUDE.md says videos are fun facts hosted by characters/puppet/. This parody is treated as an exception.",
+   "status": "APPROVED"
+  },
+  {
+   "id": "safe_zone",
+   "assumption": "x 80-940, y 220-1600 is the strictest box used in this repo, not a TikTok-published figure.",
+   "status": "APPROVED"
+  },
+  {
+   "id": "music",
+   "assumption": "No track is chosen. The repo's science_pulse loop stands in.",
+   "status": "APPROVED"
+  }
+ ],
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 59.4,
+  "frames": 1782,
+  "aspect": "9:16",
+  "clock": "voice",
+  "register": "kinetic",
+  "loop": false,
+  "grid": "none",
+  "vo": {
+   "status": "RENDERED",
+   "file": null,
+   "rateWps": null
+  }
+ },
+ "safeZone": {
+  "box": [80, 220, 860, 1380],
+  "format": "[x, y, w, h] px at 1080x1920",
+  "avoid": {
+   "topBar": [0, 0, 1080, 220],
+   "rightActionRail": [940, 220, 140, 1380],
+   "bottomCaptionAndNav": [0, 1600, 1080, 320]
+  }
+ },
+ "captionStyle": {
+  "font": "Liberation Sans",
+  "px": 60,
+  "hookPx": 100,
+  "color": "#FFFFFF",
+  "outline": "#0F0F0F",
+  "outlinePx": 5
+ },
+ "hookCard": {
+  "color": "#0F0F0F",
+  "opacity": 0.82,
+  "radius": 28
+ },
+ "cast": [
+  {
+   "id": "ANYA",
+   "role": "deadpan snacker",
+   "design": "ORIGINAL",
+   "voice": {
+    "name": "Jessica",
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "speed": 1.0,
+    "status": "APPROVED"
+   },
+   "look": "navy bob, red hair clip, mustard hoodie, bag of peanuts"
+  },
+  {
+   "id": "RANDOM_GUY",
+   "role": "grand, floating, easily offended",
+   "design": "ORIGINAL",
+   "voice": {
+    "name": "Harry",
+    "id": "SOYHLrjzK2X1ezoPC6cr",
+    "speed": 1.0,
+    "status": "APPROVED"
+   },
+   "look": "messy dark hair, white shirt and tie, plum cloak lined in crimson"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "b01",
+   "slug": "street_peanut",
+   "title": "Street setup & peanut gag",
+   "start": 0.0,
+   "end": 10.0,
+   "duration": 10.0,
+   "frames": [0, 300],
+   "beats": {
+    "toss": 5.2,
+    "bonk": 7.0
+   },
+   "cameraNotes": "Wide, medium, then close-up. Locked off on the bonk so the stillness is the joke.",
+   "shakeNotes": "None until the bonk, then one tiny 8 px knock.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b01_s01",
+     "start": 0.0,
+     "end": 3.6,
+     "action": "ANYA strolls up a sunset shopping street, tossing peanuts into her mouth. RANDOM_GUY stands in her way, seen from behind.",
+     "camera": {
+      "angle": "low, wide 24mm",
+      "move": "slow push in",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b01_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 0.0,
+      "end": 3.6
+     }
+    },
+    {
+     "id": "b01_s02",
+     "start": 3.6,
+     "end": 6.8,
+     "action": "She flicks one peanut high for a trick catch.",
+     "camera": {
+      "angle": "eye level, medium 50mm",
+      "move": "tilt up with the peanut",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b01_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 3.6,
+      "end": 6.8
+     }
+    },
+    {
+     "id": "b01_s03",
+     "start": 6.8,
+     "end": 10.0,
+     "action": "The peanut bounces off RANDOM_GUY's forehead. Nobody moves.",
+     "camera": {
+      "angle": "front three-quarter close-up 85mm",
+      "move": "locked off",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "impact",
+      "at": 7.0,
+      "dur": 0.3,
+      "ampPx": 8,
+      "hz": 7.5
+     },
+     "flash": null,
+     "keyframe": "keyframes/b01_s03.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 6.8,
+      "end": 10.0
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b01_dialogue.wav",
+     "at": 0.0,
+     "gainDb": 0
+    },
+    {
+     "bus": "ambience",
+     "file": "stems/b01_street_ambience.wav",
+     "at": 0.0,
+     "gainDb": -24
+    },
+    {
+     "bus": "foley",
+     "file": "stems/b01_peanut_bonk.wav",
+     "at": 7.0,
+     "gainDb": -6
+    }
+   ],
+   "render": "renders/b01_street_peanut.mp4",
+   "hookBox": [80, 230, 860, 250],
+   "transitionOut": {
+    "type": "cut",
+    "dur": 0.0,
+    "why": "The stare snaps straight into the argument."
+   }
+  },
+  {
+   "id": "b02",
+   "slug": "escalation_eye",
+   "title": "Escalation / eye close-up",
+   "start": 10.0,
+   "end": 18.6,
+   "duration": 8.6,
+   "frames": [300, 558],
+   "beats": {
+    "faceoff": 10.4,
+    "eye": 16.0
+   },
+   "cameraNotes": "Each cut is tighter than the last, ending on the eye. Keep the pupil above y 1350, clear of captions.",
+   "shakeNotes": "4 px handheld drift, then a 14 px hit on the crash zoom.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b02_s01",
+     "start": 10.0,
+     "end": 13.4,
+     "action": "RANDOM_GUY steps in. ANYA keeps chewing.",
+     "camera": {
+      "angle": "over the shoulder 50mm",
+      "move": "slow push in",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b02_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 10.0,
+      "end": 13.4
+     }
+    },
+    {
+     "id": "b02_s02",
+     "start": 13.4,
+     "end": 16.0,
+     "action": "Reverse angle: ANYA shrugs with the bag.",
+     "camera": {
+      "angle": "reverse medium 50mm",
+      "move": "slow push in",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "handheld",
+      "at": null,
+      "dur": null,
+      "ampPx": 4,
+      "hz": 1.6
+     },
+     "flash": null,
+     "keyframe": "keyframes/b02_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 13.4,
+      "end": 16.0
+     }
+    },
+    {
+     "id": "b02_s03",
+     "start": 16.0,
+     "end": 18.6,
+     "action": "RANDOM_GUY's eye fills the frame and the iris lights up.",
+     "camera": {
+      "angle": "extreme close-up 135mm",
+      "move": "crash zoom, then hold",
+      "stillPush": [1.0, 1.12]
+     },
+     "shake": {
+      "type": "impact",
+      "at": 16.0,
+      "dur": 0.35,
+      "ampPx": 14,
+      "hz": 7.5
+     },
+     "flash": null,
+     "keyframe": "keyframes/b02_s03.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 16.0,
+      "end": 18.6
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b02_dialogue.wav",
+     "at": 10.0,
+     "gainDb": 0
+    },
+    {
+     "bus": "ambience",
+     "file": "stems/b02_tension_ambience.wav",
+     "at": 10.0,
+     "gainDb": -24
+    }
+   ],
+   "render": "renders/b02_escalation_eye.mp4",
+   "transitionOut": {
+    "type": "whip_blur",
+    "dur": 0.4,
+    "why": "The camera whips off the eye into the cloak."
+   }
+  },
+  {
+   "id": "b03",
+   "slug": "cloak_float",
+   "title": "Cloak/float transition",
+   "start": 18.6,
+   "end": 26.0,
+   "duration": 7.4,
+   "frames": [558, 780],
+   "beats": {
+    "sweep": 18.8,
+    "lift": 21.2
+   },
+   "cameraNotes": "The cloth is the wipe: match its direction to the whip pan.",
+   "shakeNotes": "No hits. 3 px slow drift sells the float.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b03_s01",
+     "start": 18.6,
+     "end": 21.2,
+     "action": "The cloak sweeps across the lens and fills the frame.",
+     "camera": {
+      "angle": "medium 35mm",
+      "move": "whip pan right, follows the cloth",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b03_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 18.6,
+      "end": 21.2
+     }
+    },
+    {
+     "id": "b03_s02",
+     "start": 21.2,
+     "end": 26.0,
+     "action": "The cloth clears: RANDOM_GUY hangs above the rooftops.",
+     "camera": {
+      "angle": "low angle, wide 24mm",
+      "move": "slow crane up",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "handheld",
+      "at": null,
+      "dur": null,
+      "ampPx": 3,
+      "hz": 0.5
+     },
+     "flash": null,
+     "keyframe": "keyframes/b03_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 21.2,
+      "end": 26.0
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b03_dialogue.wav",
+     "at": 18.6,
+     "gainDb": 0
+    },
+    {
+     "bus": "foley",
+     "file": "stems/b03_cloak_flap.wav",
+     "at": 18.6,
+     "gainDb": -10
+    }
+   ],
+   "render": "renders/b03_cloak_float.mp4",
+   "transitionOut": {
+    "type": "focus_blur",
+    "dur": 0.4,
+    "why": "Focus drops off the sky and finds his face for the speech."
+   }
+  },
+  {
+   "id": "b04",
+   "slug": "monologue",
+   "title": "Monologue buildup",
+   "start": 26.0,
+   "end": 39.6,
+   "duration": 13.6,
+   "frames": [780, 1188],
+   "beats": {
+    "line1": 26.4,
+    "line2": 31.4,
+    "turn": 35.8
+   },
+   "cameraNotes": "Three sizes, each closer, one continuous acceleration toward the face.",
+   "shakeNotes": "Builds from 3 px to 6 px over the last 2.6 s.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b04_s01",
+     "start": 26.0,
+     "end": 31.2,
+     "action": "RANDOM_GUY spreads his arms and begins the speech.",
+     "camera": {
+      "angle": "low angle, medium 35mm",
+      "move": "slow push in",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b04_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 26.0,
+      "end": 31.2
+     }
+    },
+    {
+     "id": "b04_s02",
+     "start": 31.2,
+     "end": 35.6,
+     "action": "Profile against a huge moon, cloak streaming.",
+     "camera": {
+      "angle": "full body against the moon, 100mm",
+      "move": "slow orbit left",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "handheld",
+      "at": null,
+      "dur": null,
+      "ampPx": 3,
+      "hz": 0.8
+     },
+     "flash": null,
+     "keyframe": "keyframes/b04_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 31.2,
+      "end": 35.6
+     }
+    },
+    {
+     "id": "b04_s03",
+     "start": 35.6,
+     "end": 39.6,
+     "action": "Tight on his face as he remembers the snack.",
+     "camera": {
+      "angle": "front close-up 85mm",
+      "move": "push in, faster",
+      "stillPush": [1.0, 1.1]
+     },
+     "shake": {
+      "type": "handheld",
+      "at": 37.0,
+      "dur": 2.6,
+      "ampPx": 6,
+      "hz": 2.5
+     },
+     "flash": null,
+     "keyframe": "keyframes/b04_s03.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 35.6,
+      "end": 39.6
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b04_dialogue.wav",
+     "at": 26.0,
+     "gainDb": 0
+    },
+    {
+     "bus": "ambience",
+     "file": "stems/b04_wind.wav",
+     "at": 26.0,
+     "gainDb": -22
+    }
+   ],
+   "render": "renders/b04_monologue.mp4",
+   "transitionOut": {
+    "type": "cut",
+    "dur": 0.0,
+    "why": "The insult ends the speech; cut on the last syllable."
+   }
+  },
+  {
+   "id": "b05",
+   "slug": "impact_crater",
+   "title": "Impact / crater burst & sub-bass hit",
+   "start": 39.6,
+   "end": 49.2,
+   "duration": 9.6,
+   "frames": [1188, 1476],
+   "beats": {
+    "drop": 39.8,
+    "impact": 42.0,
+    "settle": 45.2
+   },
+   "cameraNotes": "Still before, violent after, then calm from above. Impact lands on the cut at 42.000 s (frame 1260).",
+   "shakeNotes": "46 px at 5 Hz, decaying over 1.6 s. The largest shake in the film.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b05_s01",
+     "start": 39.6,
+     "end": 42.0,
+     "action": "He points down. Everything holds still and the sound drops out.",
+     "camera": {
+      "angle": "low angle, full figure 50mm",
+      "move": "locked off",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b05_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 39.6,
+      "end": 42.0
+     }
+    },
+    {
+     "id": "b05_s02",
+     "start": 42.0,
+     "end": 45.2,
+     "action": "The street bursts into a crater; slabs and dust fly outward.",
+     "camera": {
+      "angle": "wide 18mm, ground level",
+      "move": "punched back by the blast",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "impact",
+      "at": 42.0,
+      "dur": 1.6,
+      "ampPx": 46,
+      "hz": 5
+     },
+     "flash": {
+      "dur": 0.27,
+      "color": "white"
+     },
+     "keyframe": "keyframes/b05_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 42.0,
+      "end": 45.2
+     }
+    },
+    {
+     "id": "b05_s03",
+     "start": 45.2,
+     "end": 49.2,
+     "action": "Overhead: dust rolls off a perfect circle.",
+     "camera": {
+      "angle": "top-down, wide 24mm",
+      "move": "slow pull up",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": {
+      "type": "handheld",
+      "at": null,
+      "dur": null,
+      "ampPx": 4,
+      "hz": 1.2
+     },
+     "flash": null,
+     "keyframe": "keyframes/b05_s03.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 45.2,
+      "end": 49.2
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b05_dialogue.wav",
+     "at": 39.6,
+     "gainDb": 0
+    },
+    {
+     "bus": "sub",
+     "file": "stems/b05_sub_hit.wav",
+     "at": 42.0,
+     "gainDb": -1
+    },
+    {
+     "bus": "foley",
+     "file": "stems/b05_debris.wav",
+     "at": 42.2,
+     "gainDb": -10
+    }
+   ],
+   "render": "renders/b05_impact_crater.mp4",
+   "transitionOut": {
+    "type": "cut",
+    "dur": 0.0,
+    "why": "Deadpan: no effect at all between the blast and her face."
+   }
+  },
+  {
+   "id": "b06",
+   "slug": "second_peanut",
+   "title": "Deadpan second peanut punchline",
+   "start": 49.2,
+   "end": 59.4,
+   "duration": 10.2,
+   "frames": [1476, 1782],
+   "beats": {
+    "reveal": 49.4,
+    "second": 53.2,
+    "crunch": 56.4
+   },
+   "cameraNotes": "Flat, patient framing. The camera refuses to react.",
+   "shakeNotes": "None. Zero shake is the punchline.",
+   "captionBox": [80, 1400, 860, 180],
+   "shots": [
+    {
+     "id": "b06_s01",
+     "start": 49.2,
+     "end": 52.8,
+     "action": "ANYA stands untouched on the only intact paving slab.",
+     "camera": {
+      "angle": "eye level, wide 35mm",
+      "move": "locked off",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b06_s01.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 49.2,
+      "end": 52.8
+     }
+    },
+    {
+     "id": "b06_s02",
+     "start": 52.8,
+     "end": 56.0,
+     "action": "She lifts a second peanut out of the bag.",
+     "camera": {
+      "angle": "insert close-up 85mm",
+      "move": "small push in",
+      "stillPush": [1.0, 1.05]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b06_s02.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 52.8,
+      "end": 56.0
+     }
+    },
+    {
+     "id": "b06_s03",
+     "start": 56.0,
+     "end": 59.4,
+     "action": "She eats it, looking at the lens. RANDOM_GUY drifts down behind her, out of focus.",
+     "camera": {
+      "angle": "front medium 50mm",
+      "move": "locked off, hold to the end",
+      "stillPush": [1.0, 1.03]
+     },
+     "shake": null,
+     "flash": null,
+     "keyframe": "keyframes/b06_s03.png",
+     "hf": {
+      "project": "crossover-scenes",
+      "start": 56.0,
+      "end": 59.4
+     }
+    }
+   ],
+   "stems": [
+    {
+     "bus": "dialogue",
+     "file": "stems/b06_dialogue.wav",
+     "at": 49.2,
+     "gainDb": 0
+    },
+    {
+     "bus": "ambience",
+     "file": "stems/b06_dust_ambience.wav",
+     "at": 49.2,
+     "gainDb": -26
+    },
+    {
+     "bus": "foley",
+     "file": "stems/b06_peanut_crunch.wav",
+     "at": 56.4,
+     "gainDb": -4
+    }
+   ],
+   "render": "renders/b06_second_peanut.mp4"
+  }
+ ],
+ "cuts": [3.6, 6.8, 10.0, 13.4, 16.0, 18.6, 21.2, 26.0, 31.2, 35.6, 39.6, 42.0, 45.2, 49.2, 52.8, 56.0],
+ "hero": {
+  "t": 42.0,
+  "what": "Crater burst with the sub-bass hit"
+ },
+ "silences": [
+  {
+   "from": 41.4,
+   "to": 42.0
+  }
+ ],
+ "music": {
+  "src": "sfx/elevenlabs/science_pulse.wav",
+  "gainDb": -20,
+  "duckUnderDialogue": true
+ },
+ "sfx": [
+  {
+   "at": "b01.bonk",
+   "offset": 0.0,
+   "src": "sfx/elevenlabs/gm_boing.wav",
+   "gainDb": -12,
+   "why": "Peanut off the forehead"
+  },
+  {
+   "at": "b02.eye",
+   "offset": -0.03,
+   "src": "sfx/elevenlabs/sting.wav",
+   "gainDb": -10,
+   "why": "Eye crash zoom"
+  },
+  {
+   "at": "b03.sweep",
+   "offset": -0.24,
+   "src": "sfx/elevenlabs/bts_soft_whoosh.wav",
+   "gainDb": -9,
+   "why": "Whip into the cloak"
+  },
+  {
+   "at": "b03.lift",
+   "offset": -0.28,
+   "src": "sfx/elevenlabs/foley_whoosh.wav",
+   "gainDb": -10,
+   "why": "Lift off"
+  },
+  {
+   "at": "b05.impact",
+   "offset": -2.95,
+   "src": "sfx/elevenlabs/riser.wav",
+   "gainDb": -12,
+   "why": "Tension, ends before the silence"
+  },
+  {
+   "at": "b05.impact",
+   "offset": 0.0,
+   "src": "sfx/elevenlabs/impact_deep.wav",
+   "gainDb": 0,
+   "why": "Main hit"
+  },
+  {
+   "at": "b05.impact",
+   "offset": 0.0,
+   "src": "sfx/elevenlabs/foley_sub_impact.wav",
+   "gainDb": 0,
+   "why": "Sub layer"
+  },
+  {
+   "at": "b05.impact",
+   "offset": 0.1,
+   "src": "sfx/elevenlabs/eruption.wav",
+   "gainDb": -10,
+   "why": "Crater debris rumble"
+  }
+ ],
+ "captions": [
+  {
+   "id": "c01",
+   "scene": "b01",
+   "from": 3.8,
+   "to": 6.42,
+   "speaker": "ANYA",
+   "text": "Watch this. One throw, one catch.",
+   "src": "stems/b01_dialogue.wav",
+   "voiceTag": "[excited]",
+   "slot": [3.8, 6.4]
+  },
+  {
+   "id": "c02",
+   "scene": "b01",
+   "from": 7.4,
+   "to": 9.6,
+   "speaker": "RANDOM_GUY",
+   "text": "That was my forehead.",
+   "src": "stems/b01_dialogue.wav",
+   "slot": [7.4, 9.6]
+  },
+  {
+   "id": "c03",
+   "scene": "b02",
+   "from": 10.4,
+   "to": 13.0,
+   "speaker": "RANDOM_GUY",
+   "text": "Apologise to me. Now.",
+   "src": "stems/b02_dialogue.wav",
+   "slot": [10.4, 13.0]
+  },
+  {
+   "id": "c04",
+   "scene": "b02",
+   "from": 13.6,
+   "to": 15.8,
+   "speaker": "ANYA",
+   "text": "To you, or the peanut?",
+   "src": "stems/b02_dialogue.wav",
+   "slot": [13.6, 15.8]
+  },
+  {
+   "id": "c05",
+   "scene": "b02",
+   "from": 16.2,
+   "to": 18.2,
+   "speaker": "RANDOM_GUY",
+   "text": "You have made a mistake.",
+   "src": "stems/b02_dialogue.wav",
+   "slot": [16.2, 18.2]
+  },
+  {
+   "id": "c06",
+   "scene": "b03",
+   "from": 21.6,
+   "to": 25.4,
+   "speaker": "RANDOM_GUY",
+   "text": "The wind knows my name.",
+   "src": "stems/b03_dialogue.wav",
+   "slot": [21.6, 25.4]
+  },
+  {
+   "id": "c07",
+   "scene": "b04",
+   "from": 26.4,
+   "to": 30.8,
+   "speaker": "RANDOM_GUY",
+   "text": "I have crossed a thousand worlds to stand here.",
+   "src": "stems/b04_dialogue.wav",
+   "voiceTag": "[dramatic]",
+   "slot": [26.4, 30.8]
+  },
+  {
+   "id": "c08",
+   "scene": "b04",
+   "from": 31.4,
+   "to": 35.2,
+   "speaker": "RANDOM_GUY",
+   "text": "Every star I passed went quiet.",
+   "src": "stems/b04_dialogue.wav",
+   "slot": [31.4, 35.2]
+  },
+  {
+   "id": "c09",
+   "scene": "b04",
+   "from": 35.8,
+   "to": 39.2,
+   "speaker": "RANDOM_GUY",
+   "text": "And you threw a snack at me.",
+   "src": "stems/b04_dialogue.wav",
+   "slot": [35.8, 39.2]
+  },
+  {
+   "id": "c10",
+   "scene": "b05",
+   "from": 39.8,
+   "to": 41.2,
+   "speaker": "RANDOM_GUY",
+   "text": "Fall.",
+   "src": "stems/b05_dialogue.wav",
+   "slot": [39.8, 41.2]
+  },
+  {
+   "id": "c11",
+   "scene": "b05",
+   "from": 45.6,
+   "to": 48.8,
+   "speaker": "RANDOM_GUY",
+   "text": "Is it over?",
+   "src": "stems/b05_dialogue.wav",
+   "voiceTag": "[whispers]",
+   "slot": [45.6, 48.8]
+  },
+  {
+   "id": "c12",
+   "scene": "b06",
+   "from": 49.8,
+   "to": 52.4,
+   "speaker": "ANYA",
+   "text": "You missed.",
+   "src": "stems/b06_dialogue.wav",
+   "voiceTag": "[deadpan]",
+   "slot": [49.8, 52.4]
+  },
+  {
+   "id": "c13",
+   "scene": "b06",
+   "from": 53.2,
+   "to": 55.6,
+   "speaker": "ANYA",
+   "text": "I have a second peanut.",
+   "src": "stems/b06_dialogue.wav",
+   "slot": [53.2, 55.6]
+  },
+  {
+   "id": "c14",
+   "scene": "b06",
+   "from": 56.4,
+   "to": 59.0,
+   "speaker": null,
+   "text": "(crunch)",
+   "src": "beat"
+  }
+ ],
+ "texts": [
+  {
+   "id": "hook",
+   "scene": "b01",
+   "text": "She only wanted a peanut",
+   "from": 0.0,
+   "to": 3.5,
+   "role": "hook",
+   "px": 100,
+   "box": [80, 230, 860, 250]
+  }
+ ],
+ "terms": [
+  "peanut"
+ ],
+ "audio": {
+  "sampleRate": 48000,
+  "lufs": -14,
+  "truePeakDb": -1.5,
+  "lra": 9
+ },
+ "stemPrompts": {
+  "stems/b01_street_ambience.wav": {
+   "seconds": 5.0,
+   "loop": true,
+   "prompt": "Quiet empty shopping street at midday, light breeze, faint distant city hum, a few far birds, steady even background, no music, no voices, no cars passing"
+  },
+  "stems/b01_peanut_bonk.wav": {
+   "seconds": 0.5,
+   "prompt": "Tiny dry peanut shell bouncing off a forehead, light hollow comedic tok, dry close-mic studio foley, crisp transient, no reverb, one-shot"
+  },
+  "stems/b02_tension_ambience.wav": {
+   "seconds": 5.0,
+   "loop": true,
+   "prompt": "Low uneasy standoff room tone, soft airy drone with slow breathing wind, steady even background, no music, no melody, no voices"
+  },
+  "stems/b03_cloak_flap.wav": {
+   "seconds": 1.2,
+   "prompt": "Heavy wool cloak whipping past in one big sweep, thick fabric flap and snap in the wind, dry close-mic studio foley, crisp transient, no reverb, one-shot"
+  },
+  "stems/b04_wind.wav": {
+   "seconds": 5.0,
+   "loop": true,
+   "prompt": "Steady high altitude wind above rooftops at night, open and wide, loose fabric fluttering softly, no music, no voices, no whistling"
+  },
+  "stems/b05_sub_hit.wav": {
+   "seconds": 1.5,
+   "prompt": "Massive clean sub bass boom, very deep 40 hertz punch with a short smooth decay, no distortion, no reverb tail, one-shot"
+  },
+  "stems/b05_debris.wav": {
+   "seconds": 1.5,
+   "prompt": "Broken concrete slabs and small rocks crashing down and scattering on a street, chunky and gritty, dry close-mic studio foley, crisp transient, no reverb, one-shot"
+  },
+  "stems/b06_dust_ambience.wav": {
+   "seconds": 5.0,
+   "loop": true,
+   "prompt": "Very quiet aftermath, fine dust settling and tiny pebbles trickling now and then, soft still air, no music, no voices"
+  },
+  "stems/b06_peanut_crunch.wav": {
+   "seconds": 0.8,
+   "prompt": "Single crunchy bite into a roasted peanut, crisp loud crunch then two small chews, dry close-mic studio foley, crisp transient, no reverb, one-shot"
+  }
+ },
+ "outputs": {
+  "draft": "renders/review.mp4",
+  "final": "renders/crossover-parody-01.mp4",
+  "mix": "renders/mix.wav",
+  "qc": "qc/"
+ },
+ "vo": [
+  {
+   "id": "c01",
+   "text": "Watch this. One throw, one catch.",
+   "from": 3.8,
+   "to": 6.42,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 3.863
+    },
+    {
+     "w": "this.",
+     "t": 4.155
+    },
+    {
+     "w": "One",
+     "t": 4.812
+    },
+    {
+     "w": "throw,",
+     "t": 5.031
+    },
+    {
+     "w": "one",
+     "t": 5.688
+    },
+    {
+     "w": "catch.",
+     "t": 5.907
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "That was my forehead.",
+   "from": 7.4,
+   "to": 8.741,
+   "words": [
+    {
+     "w": "That",
+     "t": 7.4
+    },
+    {
+     "w": "was",
+     "t": 7.747
+    },
+    {
+     "w": "my",
+     "t": 7.907
+    },
+    {
+     "w": "forehead.",
+     "t": 8.147
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "Apologise to me. Now.",
+   "from": 10.4,
+   "to": 12.445,
+   "words": [
+    {
+     "w": "Apologise",
+     "t": 10.4
+    },
+    {
+     "w": "to",
+     "t": 11.218
+    },
+    {
+     "w": "me.",
+     "t": 11.338
+    },
+    {
+     "w": "Now.",
+     "t": 12.058
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "To you, or the peanut?",
+   "from": 13.6,
+   "to": 15.541,
+   "words": [
+    {
+     "w": "To",
+     "t": 13.6
+    },
+    {
+     "w": "you,",
+     "t": 13.898
+    },
+    {
+     "w": "or",
+     "t": 14.458
+    },
+    {
+     "w": "the",
+     "t": 14.778
+    },
+    {
+     "w": "peanut?",
+     "t": 14.938
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "You have made a mistake.",
+   "from": 16.2,
+   "to": 17.71,
+   "words": [
+    {
+     "w": "You",
+     "t": 16.2
+    },
+    {
+     "w": "have",
+     "t": 16.415
+    },
+    {
+     "w": "made",
+     "t": 16.655
+    },
+    {
+     "w": "a",
+     "t": 16.895
+    },
+    {
+     "w": "mistake.",
+     "t": 16.975
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "The wind knows my name.",
+   "from": 21.6,
+   "to": 23.22,
+   "words": [
+    {
+     "w": "The",
+     "t": 21.6
+    },
+    {
+     "w": "wind",
+     "t": 21.78
+    },
+    {
+     "w": "knows",
+     "t": 22.26
+    },
+    {
+     "w": "my",
+     "t": 22.58
+    },
+    {
+     "w": "name.",
+     "t": 22.94
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "I have crossed a thousand worlds to stand here.",
+   "from": 26.4,
+   "to": 29.422,
+   "words": [
+    {
+     "w": "I",
+     "t": 26.4
+    },
+    {
+     "w": "have",
+     "t": 26.63
+    },
+    {
+     "w": "crossed",
+     "t": 26.79
+    },
+    {
+     "w": "a",
+     "t": 27.23
+    },
+    {
+     "w": "thousand",
+     "t": 27.43
+    },
+    {
+     "w": "worlds",
+     "t": 27.99
+    },
+    {
+     "w": "to",
+     "t": 28.55
+    },
+    {
+     "w": "stand",
+     "t": 28.71
+    },
+    {
+     "w": "here.",
+     "t": 29.19
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "Every star I passed went quiet.",
+   "from": 31.4,
+   "to": 33.73,
+   "words": [
+    {
+     "w": "Every",
+     "t": 31.4
+    },
+    {
+     "w": "star",
+     "t": 31.795
+    },
+    {
+     "w": "I",
+     "t": 32.195
+    },
+    {
+     "w": "passed",
+     "t": 32.355
+    },
+    {
+     "w": "went",
+     "t": 32.995
+    },
+    {
+     "w": "quiet.",
+     "t": 33.315
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "And you threw a snack at me.",
+   "from": 35.8,
+   "to": 37.492,
+   "words": [
+    {
+     "w": "And",
+     "t": 35.8
+    },
+    {
+     "w": "you",
+     "t": 36.109
+    },
+    {
+     "w": "threw",
+     "t": 36.269
+    },
+    {
+     "w": "a",
+     "t": 36.509
+    },
+    {
+     "w": "snack",
+     "t": 36.669
+    },
+    {
+     "w": "at",
+     "t": 37.149
+    },
+    {
+     "w": "me.",
+     "t": 37.309
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Fall.",
+   "from": 39.8,
+   "to": 40.181,
+   "words": [
+    {
+     "w": "Fall.",
+     "t": 39.8
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Is it over?",
+   "from": 45.6,
+   "to": 46.512,
+   "words": [
+    {
+     "w": "Is",
+     "t": 45.6
+    },
+    {
+     "w": "it",
+     "t": 45.806
+    },
+    {
+     "w": "over?",
+     "t": 45.966
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "You missed.",
+   "from": 49.8,
+   "to": 50.648,
+   "words": [
+    {
+     "w": "You",
+     "t": 49.898
+    },
+    {
+     "w": "missed.",
+     "t": 50.058
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "I have a second peanut.",
+   "from": 53.2,
+   "to": 54.592,
+   "words": [
+    {
+     "w": "I",
+     "t": 53.2
+    },
+    {
+     "w": "have",
+     "t": 53.429
+    },
+    {
+     "w": "a",
+     "t": 53.562
+    },
+    {
+     "w": "second",
+     "t": 53.669
+    },
+    {
+     "w": "peanut.",
+     "t": 53.989
+    }
+   ]
+  }
+ ]
+}

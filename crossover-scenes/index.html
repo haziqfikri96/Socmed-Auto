@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>crossover-scenes</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1420; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- Pictures only: captions, hook card, shake, flash, blur and sound are added by
+         projects/crossover-parody-01/scripts/assemble.sh. Shot times match its manifest.json. -->
+    <div id="root" data-composition-id="crossover-scenes" data-start="0" data-duration="59.4" data-width="1080" data-height="1920">
+      <canvas id="stage" class="clip" width="1080" height="1920" data-start="0" data-duration="59.4" data-track-index="0"></canvas>
+    </div>
+    <script src="vo.js"></script>
+    <script src="draw.js"></script>
+    <script src="cast.js"></script>
+    <script src="sets.js"></script>
+    <script src="shots.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const clock = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(clock, { t: 59.4, duration: 59.4, ease: "none", onUpdate: () => drawFrame(clock.t) }, 0);
+      drawFrame(0);
+      window.__timelines["crossover-scenes"] = tl;
+    </script>
+  </body>
+</html>
